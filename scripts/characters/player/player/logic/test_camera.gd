@@ -6,8 +6,8 @@ enum ZoomState {
 	TOP_SPEED,
 }
 
-@onready var camera: Camera3D = $"../Camera3D"
-@onready var parent_player: CharacterBody3D = $".."
+@onready var camera: Camera3D = $"../../Camera3D"
+@onready var parent_player: CharacterBody3D = $"../.."
 @onready var top_speed_timer: Timer = $TopSpeedTimer
 
 @export var min_scale_in_fov: float = 55.0

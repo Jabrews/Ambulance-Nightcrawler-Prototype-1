@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://dxje3lm2hopk4"]
 
-[ext_resource type="Script" uid="uid://duo71icn72p31" path="res://scripts/characters/player/player.gd" id="1_7uws0"]
-[ext_resource type="Script" uid="uid://bl782n16p7bad" path="res://scripts/characters/player/test_movement.gd" id="2_t61fv"]
-[ext_resource type="Texture2D" uid="uid://ccdgy1iemh3cs" path="res://models/TestEnv/TestAmbulance/test_ambulance.png" id="3_686vu"]
-[ext_resource type="Script" uid="uid://bypgimt4khcys" path="res://scripts/characters/player/test_camera.gd" id="3_qd3e3"]
-[ext_resource type="Script" uid="uid://qmnkc45oshkn" path="res://scripts/characters/player/ambulance_lights.gd" id="4_6avc5"]
-[ext_resource type="Texture2D" uid="uid://cvwukisoq8yew" path="res://models/TestEnv/TestAmbulance/test_ambulance_normal.png" id="4_hss88"]
-[ext_resource type="Texture2D" uid="uid://b3afychu6puxj" path="res://models/TestEnv/TestAmbulance/test_ambulance-export.png" id="7_mk55u"]
+[ext_resource type="Script" uid="uid://duo71icn72p31" path="res://scripts/characters/player/player/player.gd" id="1_7uws0"]
+[ext_resource type="Script" uid="uid://bl782n16p7bad" path="res://scripts/characters/player/player/logic/test_movement/test_movement.gd" id="2_t61fv"]
+[ext_resource type="Texture2D" uid="uid://ccdgy1iemh3cs" path="res://models/TestAmbulance/test_ambulance.png" id="3_686vu"]
+[ext_resource type="Script" uid="uid://bypgimt4khcys" path="res://scripts/characters/player/player/logic/test_camera.gd" id="3_qd3e3"]
+[ext_resource type="Script" uid="uid://c0bevjta7n4ij" path="res://scripts/characters/player/player/logic/test_movement/speed_cloud_spawner.gd" id="4_3xnwo"]
+[ext_resource type="Script" uid="uid://qmnkc45oshkn" path="res://scripts/characters/player/player/ambulance_lights.gd" id="4_6avc5"]
+[ext_resource type="Script" uid="uid://drm1d8r7mrpxb" path="res://scripts/characters/player/player/logic/test_movement/tire_mark_spawner.gd" id="4_42irl"]
+[ext_resource type="Texture2D" uid="uid://cvwukisoq8yew" path="res://models/TestAmbulance/test_ambulance_normal.png" id="4_hss88"]
+[ext_resource type="Script" uid="uid://bhprhvbffr2lj" path="res://scripts/characters/player/player/reverse_lights.gd" id="5_xuses"]
+[ext_resource type="Texture2D" uid="uid://b3afychu6puxj" path="res://models/TestAmbulance/test_ambulance-export.png" id="7_mk55u"]
+[ext_resource type="Texture2D" uid="uid://rap8o5rx1hdq" path="res://models/TestAmbulance/speed_cloud/speed_cloud_1.png" id="8_djydg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6avc5"]
 albedo_color = Color(0.8, 0.4, 0.4, 1)
@@ -22,13 +26,44 @@ albedo_color = Color(0, 0, 1, 1)
 material = SubResource("StandardMaterial3D_qd3e3")
 size = Vector2(3, 0.83)
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_xuses"]
+material = SubResource("StandardMaterial3D_6avc5")
+size = Vector2(2.135, 0.545)
+
+[sub_resource type="Curve" id="Curve_djydg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_djydg"]
+curve = SubResource("Curve_djydg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_blysn"]
+emission_shape_scale = Vector3(5.615, 0.695, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 0, 5)
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_djydg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bsn6e"]
+transparency = 1
+albedo_texture = ExtResource("8_djydg")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_djydg"]
+material = SubResource("StandardMaterial3D_bsn6e")
+size = Vector2(2, 2)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_7uws0"]
-size = Vector3(12.032532, 10.6, 20.353638)
+size = Vector3(11.091019, 10.6, 19.850586)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_686vu"]
 transparency = 1
 albedo_texture = ExtResource("3_686vu")
-metallic = 0.35
 metallic_specular = 0.0
 normal_enabled = true
 normal_texture = ExtResource("4_hss88")
@@ -38,23 +73,46 @@ texture_filter = 0
 wall_min_slide_angle = 1.5707964
 script = ExtResource("1_7uws0")
 
-[node name="TestMovement" type="Node" parent="." unique_id=1905881613]
+[node name="Logic" type="Node" parent="." unique_id=76130237]
+
+[node name="TestMovement" type="Node" parent="Logic" unique_id=1905881613]
 script = ExtResource("2_t61fv")
+max_speed = 90.0
+acceleration = 15.0
 turn_speed = 2.0
 burnout_max_speed = 1.0
 
-[node name="TestCamera" type="Node" parent="." unique_id=2015927942]
-script = ExtResource("3_qd3e3")
-min_scale_in_fov = 50.0
-camera_speed = 4.0
+[node name="TireMarkSpawner" type="Node" parent="Logic/TestMovement" unique_id=130597531]
+script = ExtResource("4_42irl")
+speed_threshold = 60.0
+side_pressure_threshold = 45.0
 
-[node name="TopSpeedTimer" type="Timer" parent="TestCamera" unique_id=915374844]
+[node name="TireMarkParentNode" type="Node" parent="Logic/TestMovement/TireMarkSpawner" unique_id=692436196]
+
+[node name="SpawnMarkDelay" type="Timer" parent="Logic/TestMovement/TireMarkSpawner" unique_id=1516498162]
+wait_time = 0.00999999999999999
+
+[node name="SpeedCloudSpawner" type="Node" parent="Logic/TestMovement" unique_id=818055437]
+script = ExtResource("4_3xnwo")
+tier_1_ground_threshold = 50.0
+tier_2_ground_threshold = 60.0
+tier_3_ground_threshold = 85.0
+
+[node name="TestCamera" type="Node" parent="Logic" unique_id=2015927942]
+script = ExtResource("3_qd3e3")
+min_scale_in_fov = 45.0
+default_fov = 55.0
+max_scale_out_fov = 85.0
+camera_speed = 4.0
+max_driving_speed = 90.0
+
+[node name="TopSpeedTimer" type="Timer" parent="Logic/TestCamera" unique_id=915374844]
 wait_time = 3.0
 
 [node name="Headlights" type="Node3D" parent="." unique_id=442034001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.347813)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Headlights" unique_id=1676507436]
+[node name="LeftHeadLight" type="SpotLight3D" parent="Headlights" unique_id=1676507436]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3571892, 0, 0)
 light_color = Color(0.9921721, 0.94918746, 0.21542688, 1)
 light_energy = 10.0
@@ -63,7 +121,7 @@ spot_range = 20.0
 spot_attenuation = 0.5
 spot_angle = 34.861263
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="Headlights" unique_id=1915740857]
+[node name="RightHeadLight" type="SpotLight3D" parent="Headlights" unique_id=1915740857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1960716, 0, 0)
 light_color = Color(0.9921721, 0.94918746, 0.21542688, 1)
 light_energy = 10.0
@@ -105,8 +163,58 @@ omni_attenuation = 0.01
 wait_time = 0.3
 autostart = true
 
+[node name="ReverseLights" type="Node3D" parent="." unique_id=5313221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 8.2)
+script = ExtResource("5_xuses")
+
+[node name="LeftMesh" type="MeshInstance3D" parent="ReverseLights" unique_id=2124521389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1447105, 0, 0.012022972)
+mesh = SubResource("PlaneMesh_xuses")
+
+[node name="LeftLight" type="OmniLight3D" parent="ReverseLights" unique_id=347436508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, 0)
+visible = false
+light_color = Color(0.62557507, 1.4318898e-06, 5.7756904e-07, 1)
+light_energy = 6.0
+shadow_enabled = true
+omni_range = 3.0
+omni_attenuation = 0.01
+
+[node name="RightMesh" type="MeshInstance3D" parent="ReverseLights" unique_id=2054029987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0552893, 0, 0.012022972)
+mesh = SubResource("PlaneMesh_xuses")
+
+[node name="RightLight" type="OmniLight3D" parent="ReverseLights" unique_id=1718069018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0, 0)
+visible = false
+light_color = Color(0.62557507, 1.4318898e-06, 5.7756904e-07, 1)
+light_energy = 6.0
+shadow_enabled = true
+omni_range = 3.0
+omni_attenuation = 0.01
+
+[node name="WheelSpawnPos" type="Node3D" parent="." unique_id=85366275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5047476, 1)
+
+[node name="LeftSpawnPos" type="Node3D" parent="WheelSpawnPos" unique_id=458417450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 7)
+
+[node name="RightSpawnPos" type="Node3D" parent="WheelSpawnPos" unique_id=1935527457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.067959, 0, 7)
+
+[node name="SpeedCloudParticle" type="Node3D" parent="." unique_id=2073453628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68602204, 1)
+
+[node name="Particles" type="GPUParticles3D" parent="SpeedCloudParticle" unique_id=1654147004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01895523, 0, 8.090398)
+emitting = false
+amount = 10
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_blysn")
+draw_pass_1 = SubResource("QuadMesh_djydg")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1826489303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0932312, 4.8, -2.0682983)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.059440613, 4.8, -1.9661865)
 shape = SubResource("BoxShape3D_7uws0")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1182157346]

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cahilo7cnxa5g"]
+
+[ext_resource type="Texture2D" uid="uid://dn113jootqv1l" path="res://models/TestAmbulance/tire_mark/tire_mark.png" id="1_og11h"]
+[ext_resource type="Script" uid="uid://d3cwr4nlrse71" path="res://scripts/characters/player/tire_mark_decal/tire_mark_decal.gd" id="2_gwajd"]
+
+[node name="TireMarkDecal" type="Decal" unique_id=621312705]
+texture_albedo = ExtResource("1_og11h")
+script = ExtResource("2_gwajd")
+increment_wait_time = 1.0
+
+[node name="DissapearIncrement" type="Timer" parent="." unique_id=931915894]
+autostart = true

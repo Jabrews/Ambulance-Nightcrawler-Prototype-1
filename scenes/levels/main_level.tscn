@@ -7,17 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://c5pfxgjwqal1t" path="res://models/TestEnv/TestBuilding/BuildingTest_uv_specular.png" id="4_geiq8"]
 [ext_resource type="PackedScene" uid="uid://d3y7oimdric26" path="res://scenes/ui/ui.tscn" id="6_tkkka"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fke1l"]
-sky_top_color = Color(0.6066767, 0.5698, 0.74, 1)
-sky_horizon_color = Color(0.76166993, 0.7566, 0.78, 1)
-
-[sub_resource type="Sky" id="Sky_hn3as"]
-sky_material = SubResource("ProceduralSkyMaterial_fke1l")
-
-[sub_resource type="Environment" id="Environment_fke1l"]
-background_mode = 2
-background_energy_multiplier = 2.0
-sky = SubResource("Sky_hn3as")
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_tkkka"]
+data = PackedVector3Array(-128, 0, 128, 128, 0, -128, 128, 0, 128, -128, 0, 128, -128, 0, -128, 128, 0, -128)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qjgta"]
 resource_name = "Material.002"
@@ -61,8 +52,17 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_bcecr")
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_tkkka"]
-data = PackedVector3Array(-128, 0, 128, 128, 0, -128, 128, 0, 128, -128, 0, 128, -128, 0, -128, 128, 0, -128)
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fke1l"]
+sky_top_color = Color(0.6066767, 0.5698, 0.74, 1)
+sky_horizon_color = Color(0.76166993, 0.7566, 0.78, 1)
+
+[sub_resource type="Sky" id="Sky_hn3as"]
+sky_material = SubResource("ProceduralSkyMaterial_fke1l")
+
+[sub_resource type="Environment" id="Environment_fke1l"]
+background_mode = 2
+background_energy_multiplier = 2.0
+sky = SubResource("Sky_hn3as")
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_h35hl"]
 data = PackedVector3Array(16, 213.5, -15.985001, -16, 213.5, 15.985001, -16, 213.5, -15.985001, 16, 213.5, -15.985001, 16, 213.5, 15.985001, -16, 213.5, 15.985001, 16, 0, 15.985001, -16, 213.5, 15.985001, 16, 213.5, 15.985001, 16, 0, 15.985001, -16, 0, 15.985001, -16, 213.5, 15.985001, -16, 0, 15.985001, -16, 213.5, -15.985001, -16, 213.5, 15.985001, -16, 0, 15.985001, -16, 0, -15.985001, -16, 213.5, -15.985001, -16, 0, -15.985001, 16, 0, 15.985001, 16, 0, -15.985001, -16, 0, -15.985001, -16, 0, 15.985001, 16, 0, 15.985001, 16, 0, -15.985001, 16, 213.5, 15.985001, 16, 213.5, -15.985001, 16, 0, -15.985001, 16, 0, 15.985001, 16, 213.5, 15.985001, -16, 0, -15.985001, 16, 213.5, -15.985001, -16, 213.5, -15.985001, -16, 0, -15.985001, 16, 0, -15.985001, 16, 213.5, -15.985001)
@@ -114,16 +114,17 @@ shadow_mesh = SubResource("ArrayMesh_3q4ba")
 [node name="Env" type="Node3D" parent="." unique_id=423452759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0051788725, 0)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=2015092090]
-environment = SubResource("Environment_fke1l")
+[node name="Floor2" type="StaticBody3D" parent="Env" unique_id=1923087936]
+collision_mask = 0
 
-[node name="Floor" type="MeshInstance3D" parent="Env" unique_id=963891692]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/Floor2" unique_id=32711875]
+shape = SubResource("ConcavePolygonShape3D_tkkka")
+
+[node name="Floor" type="MeshInstance3D" parent="Env/Floor2" unique_id=963891692]
 mesh = SubResource("ArrayMesh_geiq8")
 
-[node name="Floor" type="StaticBody3D" parent="Env/Floor" unique_id=1923087936]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/Floor/Floor" unique_id=32711875]
-shape = SubResource("ConcavePolygonShape3D_tkkka")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=2015092090]
+environment = SubResource("Environment_fke1l")
 
 [node name="BuildingTests" type="Node3D" parent="Env" unique_id=39043905]
 
