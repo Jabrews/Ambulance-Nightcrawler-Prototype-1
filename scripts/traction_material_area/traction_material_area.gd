@@ -4,12 +4,14 @@ extends Area3D
 
 
 func _ready() -> void:
-	body_entered.connect(_on_body_entered)
-	#body_exited.connect(_on_body_exited)
+	area_entered.connect(_on_area_entered)
+	area_exited.connect(_on_area_exited)
 
-func _on_body_entered(body : Node3D) :
-	if body.is_in_group('player') : 	
+func _on_area_entered(area: Area3D) :
+	if area.is_in_group('player_traction_material_detect') : 	
 		GLPlayerBus.emit_signal('player_entered_material', material_type)
 	
-#func _on_body_exited(body : Node3D) : 
-	#pass
+
+func _on_area_exited(area : Area3D) : 
+	if area.is_in_group('player_traction_material_detect') : 	
+		GLPlayerBus.emit_signal('player_exited_material', material_type)

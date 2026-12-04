@@ -12,7 +12,6 @@
 [ext_resource type="Script" uid="uid://dejgbswyl0w1t" path="res://scripts/characters/player/player/logic/traction_material_manager.gd" id="6_bsn6e"]
 [ext_resource type="Texture2D" uid="uid://b3afychu6puxj" path="res://models/test_ambulance/test_ambulance-export.png" id="7_mk55u"]
 [ext_resource type="Texture2D" uid="uid://rap8o5rx1hdq" path="res://models/test_ambulance/speed_cloud/speed_cloud_1.png" id="8_djydg"]
-[ext_resource type="FontFile" uid="uid://by0mrpfeda725" path="res://models/fonts/munro.ttf" id="13_blysn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6avc5"]
 albedo_color = Color(0.8, 0.4, 0.4, 1)
@@ -71,6 +70,9 @@ normal_enabled = true
 normal_texture = ExtResource("4_hss88")
 texture_filter = 0
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_blysn"]
+size = Vector3(5, 5, 5)
+
 [node name="Player" type="CharacterBody3D" unique_id=550118187 groups=["player"]]
 collision_layer = 2
 wall_min_slide_angle = 1.5707964
@@ -88,12 +90,12 @@ burnout_max_speed = 1.0
 [node name="TireMarkSpawner" type="Node" parent="Logic/TestMovement" unique_id=130597531]
 script = ExtResource("4_42irl")
 speed_threshold = 60.0
-side_pressure_threshold = 45.0
+side_pressure_threshold = 50.0
+tire_mark_duration = 1.0
 
 [node name="TireMarkParentNode" type="Node" parent="Logic/TestMovement/TireMarkSpawner" unique_id=692436196]
 
-[node name="SpawnMarkDelay" type="Timer" parent="Logic/TestMovement/TireMarkSpawner" unique_id=1516498162]
-wait_time = 0.00999999999999999
+[node name="SpawnMarkDuration" type="Timer" parent="Logic/TestMovement/TireMarkSpawner" unique_id=317426463]
 
 [node name="SpeedCloudSpawner" type="Node" parent="Logic/TestMovement" unique_id=818055437]
 script = ExtResource("4_3xnwo")
@@ -114,6 +116,10 @@ wait_time = 3.0
 
 [node name="TractionMaterialManager" type="Node" parent="Logic" unique_id=2027846069]
 script = ExtResource("6_bsn6e")
+building_line_max_speed = 72.0
+building_line_acceleration = 11.0
+
+[node name="MaterialRefreshTimer" type="Timer" parent="Logic/TractionMaterialManager" unique_id=1675926054]
 
 [node name="Headlights" type="Node3D" parent="." unique_id=442034001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.347813)
@@ -236,12 +242,10 @@ alpha_antialiasing_mode = 1
 texture_filter = 0
 texture = ExtResource("7_mk55u")
 
-[node name="TESTLABEL" type="Label3D" parent="." unique_id=1921187065]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22073364, 10.816125, 12.692479)
-pixel_size = 0.2
-billboard = 1
-texture_filter = 0
-modulate = Color(1, 0, 0, 1)
-outline_modulate = Color(1, 1, 1, 0)
-text = "road"
-font = ExtResource("13_blysn")
+[node name="TractionMaterialDetect" type="Area3D" parent="." unique_id=1384340537 groups=["player_traction_material_detect"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0667057, -3.4252002)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TractionMaterialDetect" unique_id=639158956]
+shape = SubResource("BoxShape3D_blysn")
