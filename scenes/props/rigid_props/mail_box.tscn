@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dhx2gin1pa8ox"]
+
+[ext_resource type="Texture2D" uid="uid://nx2o1ouqv5wv" path="res://models/props/rigid_props/mail_box/mail_box.png" id="1_o5s7c"]
+[ext_resource type="Texture2D" uid="uid://yo5rd5jgfy1a" path="res://models/props/rigid_props/mail_box/mail_box_normal.png" id="2_cm6ir"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lsoj2"]
+transparency = 1
+albedo_color = Color(0.92, 0.8188, 0.92, 1)
+albedo_texture = ExtResource("1_o5s7c")
+metallic_specular = 0.0
+normal_enabled = true
+normal_texture = ExtResource("2_cm6ir")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_njiib"]
+material = SubResource("StandardMaterial3D_lsoj2")
+size = Vector2(8, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v7qyw"]
+size = Vector3(8.230667, 13.831802, 8)
+
+[node name="MailBox" type="RigidBody3D" unique_id=792027808]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2003812402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9877143, 0)
+mesh = SubResource("QuadMesh_njiib")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=988953507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013114929, -1.5913315, 0)
+shape = SubResource("BoxShape3D_v7qyw")

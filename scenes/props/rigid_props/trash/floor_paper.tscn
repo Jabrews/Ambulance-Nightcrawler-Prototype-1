@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cawx02epm34se"]
+
+[ext_resource type="Texture2D" uid="uid://sqs0cypuhkwc" path="res://models/props/rigid_props/trash/floor_paper/floor_paper.png" id="1_i7acl"]
+[ext_resource type="Texture2D" uid="uid://divf7ymgm6l53" path="res://models/props/rigid_props/trash/floor_paper/floor_paper_normal.png" id="2_tst6m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tukvk"]
+transparency = 1
+albedo_texture = ExtResource("1_i7acl")
+metallic_specular = 0.0
+normal_enabled = true
+normal_texture = ExtResource("2_tst6m")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_2av7a"]
+material = SubResource("StandardMaterial3D_tukvk")
+size = Vector2(6, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hf8rb"]
+size = Vector3(4.800228, 1.8473206, 3.7578278)
+
+[node name="FloorPaper" type="RigidBody3D" unique_id=875238014]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=813802312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9877143, 0)
+mesh = SubResource("QuadMesh_2av7a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=235661754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0266819, -0.95402694, 0.06699371)
+shape = SubResource("BoxShape3D_hf8rb")

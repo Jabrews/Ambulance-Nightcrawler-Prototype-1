@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dg4lpxey6m7dj"]
+
+[ext_resource type="Texture2D" uid="uid://dqp68j0uxfnmw" path="res://models/props/rigid_props/trash/crumbled_paper/crumbled_paper_uv.png" id="1_c6u0u"]
+[ext_resource type="Texture2D" uid="uid://d4d6amua4xcj2" path="res://models/props/rigid_props/trash/crumbled_paper/crumbled_paper_normal.png" id="2_3808w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4jlwl"]
+transparency = 1
+albedo_texture = ExtResource("1_c6u0u")
+metallic_specular = 0.0
+normal_enabled = true
+normal_texture = ExtResource("2_3808w")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_x5cf0"]
+material = SubResource("StandardMaterial3D_4jlwl")
+size = Vector2(4.5, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qo0i2"]
+size = Vector3(4.1692963, 1.8473206, 3.0716896)
+
+[node name="Saw" type="RigidBody3D" unique_id=250727165]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=725483218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9877143, 0)
+mesh = SubResource("QuadMesh_x5cf0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2082894188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08229828, -0.95402694, 0.076883316)
+shape = SubResource("BoxShape3D_qo0i2")

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bbpjh01ajon5v"]
+
+[ext_resource type="Texture2D" uid="uid://df70xivk71wlg" path="res://models/props/rigid_props/trash/crumbled_can/crumbled_can.png" id="1_7iwtu"]
+[ext_resource type="Texture2D" uid="uid://c4hptc7qv1rq8" path="res://models/props/rigid_props/trash/crumbled_can/crumbled_can_normal.png" id="2_bncgw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q782p"]
+transparency = 1
+albedo_texture = ExtResource("1_7iwtu")
+metallic_specular = 0.0
+normal_enabled = true
+normal_texture = ExtResource("2_bncgw")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_0ux4h"]
+material = SubResource("StandardMaterial3D_q782p")
+size = Vector2(3, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mtbr4"]
+size = Vector3(1.7633667, 1.8473206, 2.0493774)
+
+[node name="CrumbledSoda" type="RigidBody3D" unique_id=2079962944]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1370253236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9877143, 0)
+mesh = SubResource("QuadMesh_0ux4h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1604137808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010223389, -0.95402694, -0.0843811)
+shape = SubResource("BoxShape3D_mtbr4")

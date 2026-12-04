@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dju4xjkyvvktm"]
+
+[ext_resource type="Texture2D" uid="uid://cpqlhgrfl8cvv" path="res://models/props/rigid_props/trash/trash_can/trash_can_uv.png" id="1_qlnb1"]
+[ext_resource type="Texture2D" uid="uid://brolfywg4ap0e" path="res://models/props/rigid_props/trash/trash_can/trash_can_normal.png" id="2_ii6bm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ii6bm"]
+transparency = 1
+albedo_texture = ExtResource("1_qlnb1")
+metallic_specular = 0.0
+normal_enabled = true
+normal_texture = ExtResource("2_ii6bm")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_q782p"]
+material = SubResource("StandardMaterial3D_ii6bm")
+size = Vector2(10, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q782p"]
+size = Vector3(8, 10.386719, 8)
+
+[node name="Trashcan" type="RigidBody3D" unique_id=90526294]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1720659214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9877143, 0)
+mesh = SubResource("QuadMesh_q782p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1400374482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8066406, 0)
+shape = SubResource("BoxShape3D_q782p")

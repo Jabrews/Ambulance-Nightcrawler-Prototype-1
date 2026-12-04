@@ -6,7 +6,16 @@
 [ext_resource type="Texture2D" uid="uid://biql6vibqrejy" path="res://models/test_env/test_building/Test_Building_2_BuildingTest_uv.png" id="3_geiq8"]
 [ext_resource type="Texture2D" uid="uid://c5pfxgjwqal1t" path="res://models/test_env/test_building/BuildingTest_uv_specular.png" id="4_geiq8"]
 [ext_resource type="Script" uid="uid://dd7rd4vsraeib" path="res://scripts/traction_material_area/traction_material_area.gd" id="5_8lk3y"]
+[ext_resource type="PackedScene" uid="uid://dju4xjkyvvktm" path="res://scenes/props/rigid_props/trash/trashcan.tscn" id="6_h35hl"]
 [ext_resource type="PackedScene" uid="uid://d3y7oimdric26" path="res://scenes/ui/ui.tscn" id="6_tkkka"]
+[ext_resource type="PackedScene" uid="uid://duk3dhpfkfihy" path="res://scenes/props/rigid_props/trash/crumbled_paper.tscn" id="7_kwk8y"]
+[ext_resource type="PackedScene" uid="uid://bbpjh01ajon5v" path="res://scenes/props/rigid_props/trash/crumbled_soda.tscn" id="8_c7w6w"]
+[ext_resource type="PackedScene" uid="uid://cawx02epm34se" path="res://scenes/props/rigid_props/trash/floor_paper.tscn" id="9_erkku"]
+[ext_resource type="PackedScene" uid="uid://o2pdpkpdvdh2" path="res://scenes/props/rigid_props/trash/trash_bag_single.tscn" id="10_63vgv"]
+[ext_resource type="PackedScene" uid="uid://fsg8xwsrhwr7" path="res://scenes/props/rigid_props/trash/trash_bag_double.tscn" id="11_g2oho"]
+[ext_resource type="PackedScene" uid="uid://kff7hb7cotyi" path="res://scenes/props/rigid_props/construction/traffic_cone.tscn" id="12_c0gn3"]
+[ext_resource type="PackedScene" uid="uid://dhx2gin1pa8ox" path="res://scenes/props/rigid_props/mail_box.tscn" id="13_pmkt5"]
+[ext_resource type="PackedScene" uid="uid://bu8tvtxt4qpfi" path="res://scenes/props/rigid_props/construction/tool_box.tscn" id="14_413c4"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_h35hl"]
 data = PackedVector3Array(16, 213.5, -15.985001, -16, 213.5, 15.985001, -16, 213.5, -15.985001, 16, 213.5, -15.985001, 16, 213.5, 15.985001, -16, 213.5, 15.985001, 16, 0, 15.985001, -16, 213.5, 15.985001, 16, 213.5, 15.985001, 16, 0, 15.985001, -16, 0, 15.985001, -16, 213.5, 15.985001, -16, 0, 15.985001, -16, 213.5, -15.985001, -16, 213.5, 15.985001, -16, 0, 15.985001, -16, 0, -15.985001, -16, 213.5, -15.985001, -16, 0, -15.985001, 16, 0, 15.985001, 16, 0, -15.985001, -16, 0, -15.985001, -16, 0, 15.985001, 16, 0, 15.985001, 16, 0, -15.985001, 16, 213.5, 15.985001, 16, 213.5, -15.985001, 16, 0, -15.985001, 16, 0, 15.985001, 16, 213.5, 15.985001, -16, 0, -15.985001, 16, 213.5, -15.985001, -16, 213.5, -15.985001, -16, 0, -15.985001, 16, 0, -15.985001, 16, 213.5, -15.985001)
@@ -435,6 +444,50 @@ material_type = "road"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
 shape = SubResource("BoxShape3D_c7w6w")
 debug_color = Color(0.19305822, 0.1688079, 0.24434358, 1)
+
+[node name="Props" type="Node3D" parent="Env/IntersectionBlock" unique_id=1533169974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+
+[node name="RigidProps" type="Node3D" parent="Env/IntersectionBlock/Props" unique_id=1350766882]
+
+[node name="Trashcan" parent="Env/IntersectionBlock/Props/RigidProps" unique_id=334362329 instance=ExtResource("6_h35hl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, -0.9000001, -40)
+
+[node name="CrumbledPaper" parent="Env/IntersectionBlock/Props/RigidProps" unique_id=897912895 instance=ExtResource("7_kwk8y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, -5, -35.7)
+
+[node name="CrumbledPaper2" parent="Env/IntersectionBlock/Props/RigidProps" unique_id=768008139 instance=ExtResource("7_kwk8y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.4, -5, -41.300003)
+
+[node name="CrumbledSoda" parent="Env/IntersectionBlock/Props/RigidProps" unique_id=2079962944 instance=ExtResource("8_c7w6w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.600002, -5, -35.1)
+
+[node name="FloorPaper" parent="Env/IntersectionBlock/Props/RigidProps" unique_id=875238014 instance=ExtResource("9_erkku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.100002, -4.704838, -45.221107)
+
+[node name="TrashBagSingle" parent="Env/IntersectionBlock/Props/RigidProps" unique_id=595877373 instance=ExtResource("10_63vgv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, -1.3000002, -51)
+
+[node name="TrashBagSingle2" parent="Env/IntersectionBlock/Props/RigidProps" unique_id=1189459040 instance=ExtResource("10_63vgv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, -1.3000002, -41)
+
+[node name="TrashBagDouble" parent="Env/IntersectionBlock/Props/RigidProps" unique_id=539281606 instance=ExtResource("11_g2oho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.4, -2, -39.7)
+
+[node name="TrafficCone" parent="Env/IntersectionBlock/Props/RigidProps" unique_id=291494032 instance=ExtResource("12_c0gn3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57, 0, 25)
+
+[node name="TrafficCone2" parent="Env/IntersectionBlock/Props/RigidProps" unique_id=1602114378 instance=ExtResource("12_c0gn3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 25)
+
+[node name="TrafficCone3" parent="Env/IntersectionBlock/Props/RigidProps" unique_id=1252798902 instance=ExtResource("12_c0gn3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, 25)
+
+[node name="MailBox" parent="Env/IntersectionBlock/Props/RigidProps" unique_id=792027808 instance=ExtResource("13_pmkt5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 38)
+
+[node name="ToolBox" parent="Env/IntersectionBlock/Props/RigidProps" unique_id=642807571 instance=ExtResource("14_413c4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 99, -2.5000005, -37.91915)
 
 [node name="IntersectionBlock2" type="Node3D" parent="Env" unique_id=956213708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256.1, 0, 0)
