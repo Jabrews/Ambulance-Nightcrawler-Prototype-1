@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccdgy1iemh3cs"
-path.s3tc="res://.godot/imported/test_ambulance.png-b13dfa64806bca89fca727a66612d784.s3tc.ctex"
+uid="uid://b36l2youmf5y6"
+path.s3tc="res://.godot/imported/Test_Floor_test_floor_uv.png-e084a69460815514a4d568671d61c571.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "9960086dc846947ff8488fc7af63f494"
+}
 
 [deps]
 
-source_file="res://models/TestAmbulance/test_ambulance.png"
-dest_files=["res://.godot/imported/test_ambulance.png-b13dfa64806bca89fca727a66612d784.s3tc.ctex"]
+source_file="res://models/test_env/test_floor/Test_Floor_test_floor_uv.png"
+dest_files=["res://.godot/imported/Test_Floor_test_floor_uv.png-e084a69460815514a4d568671d61c571.s3tc.ctex"]
 
 [params]
 

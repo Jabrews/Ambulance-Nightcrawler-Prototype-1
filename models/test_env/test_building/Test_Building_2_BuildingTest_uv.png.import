@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rap8o5rx1hdq"
-path.s3tc="res://.godot/imported/speed_cloud_1.png-93d84d90b544e267d952c9a75a9b2f80.s3tc.ctex"
+uid="uid://biql6vibqrejy"
+path.s3tc="res://.godot/imported/Test_Building_2_BuildingTest_uv.png-4345765b73d93e3d20b915e5bf44760f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "47d12dd778af84cfe82853e82ed84f26"
+}
 
 [deps]
 
-source_file="res://models/TestAmbulance/speed_cloud/speed_cloud_1.png"
-dest_files=["res://.godot/imported/speed_cloud_1.png-93d84d90b544e267d952c9a75a9b2f80.s3tc.ctex"]
+source_file="res://models/test_env/test_building/Test_Building_2_BuildingTest_uv.png"
+dest_files=["res://.godot/imported/Test_Building_2_BuildingTest_uv.png-4345765b73d93e3d20b915e5bf44760f.s3tc.ctex"]
 
 [params]
 

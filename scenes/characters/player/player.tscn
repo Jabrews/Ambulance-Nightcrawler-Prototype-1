@@ -2,15 +2,17 @@
 
 [ext_resource type="Script" uid="uid://duo71icn72p31" path="res://scripts/characters/player/player/player.gd" id="1_7uws0"]
 [ext_resource type="Script" uid="uid://bl782n16p7bad" path="res://scripts/characters/player/player/logic/test_movement/test_movement.gd" id="2_t61fv"]
-[ext_resource type="Texture2D" uid="uid://ccdgy1iemh3cs" path="res://models/TestAmbulance/test_ambulance.png" id="3_686vu"]
+[ext_resource type="Texture2D" uid="uid://ccdgy1iemh3cs" path="res://models/test_ambulance/test_ambulance.png" id="3_686vu"]
 [ext_resource type="Script" uid="uid://bypgimt4khcys" path="res://scripts/characters/player/player/logic/test_camera.gd" id="3_qd3e3"]
 [ext_resource type="Script" uid="uid://c0bevjta7n4ij" path="res://scripts/characters/player/player/logic/test_movement/speed_cloud_spawner.gd" id="4_3xnwo"]
 [ext_resource type="Script" uid="uid://qmnkc45oshkn" path="res://scripts/characters/player/player/ambulance_lights.gd" id="4_6avc5"]
 [ext_resource type="Script" uid="uid://drm1d8r7mrpxb" path="res://scripts/characters/player/player/logic/test_movement/tire_mark_spawner.gd" id="4_42irl"]
-[ext_resource type="Texture2D" uid="uid://cvwukisoq8yew" path="res://models/TestAmbulance/test_ambulance_normal.png" id="4_hss88"]
+[ext_resource type="Texture2D" uid="uid://cvwukisoq8yew" path="res://models/test_ambulance/test_ambulance_normal.png" id="4_hss88"]
 [ext_resource type="Script" uid="uid://bhprhvbffr2lj" path="res://scripts/characters/player/player/reverse_lights.gd" id="5_xuses"]
-[ext_resource type="Texture2D" uid="uid://b3afychu6puxj" path="res://models/TestAmbulance/test_ambulance-export.png" id="7_mk55u"]
-[ext_resource type="Texture2D" uid="uid://rap8o5rx1hdq" path="res://models/TestAmbulance/speed_cloud/speed_cloud_1.png" id="8_djydg"]
+[ext_resource type="Script" uid="uid://dejgbswyl0w1t" path="res://scripts/characters/player/player/logic/traction_material_manager.gd" id="6_bsn6e"]
+[ext_resource type="Texture2D" uid="uid://b3afychu6puxj" path="res://models/test_ambulance/test_ambulance-export.png" id="7_mk55u"]
+[ext_resource type="Texture2D" uid="uid://rap8o5rx1hdq" path="res://models/test_ambulance/speed_cloud/speed_cloud_1.png" id="8_djydg"]
+[ext_resource type="FontFile" uid="uid://by0mrpfeda725" path="res://models/fonts/munro.ttf" id="13_blysn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6avc5"]
 albedo_color = Color(0.8, 0.4, 0.4, 1)
@@ -69,7 +71,8 @@ normal_enabled = true
 normal_texture = ExtResource("4_hss88")
 texture_filter = 0
 
-[node name="Player" type="CharacterBody3D" unique_id=550118187]
+[node name="Player" type="CharacterBody3D" unique_id=550118187 groups=["player"]]
+collision_layer = 2
 wall_min_slide_angle = 1.5707964
 script = ExtResource("1_7uws0")
 
@@ -108,6 +111,9 @@ max_driving_speed = 90.0
 
 [node name="TopSpeedTimer" type="Timer" parent="Logic/TestCamera" unique_id=915374844]
 wait_time = 3.0
+
+[node name="TractionMaterialManager" type="Node" parent="Logic" unique_id=2027846069]
+script = ExtResource("6_bsn6e")
 
 [node name="Headlights" type="Node3D" parent="." unique_id=442034001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.347813)
@@ -216,6 +222,7 @@ draw_pass_1 = SubResource("QuadMesh_djydg")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1826489303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.059440613, 4.8, -1.9661865)
 shape = SubResource("BoxShape3D_7uws0")
+debug_color = Color(0.9940278, 0, 0.23568305, 0.41960785)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1182157346]
 transform = Transform3D(1, 1.7484555e-07, 7.642742e-15, 0, -4.371139e-08, 1, 1.7484555e-07, -1, -4.371139e-08, -0.008916855, 258.32248, -2.5759535)
@@ -228,3 +235,13 @@ shaded = true
 alpha_antialiasing_mode = 1
 texture_filter = 0
 texture = ExtResource("7_mk55u")
+
+[node name="TESTLABEL" type="Label3D" parent="." unique_id=1921187065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22073364, 10.816125, 12.692479)
+pixel_size = 0.2
+billboard = 1
+texture_filter = 0
+modulate = Color(1, 0, 0, 1)
+outline_modulate = Color(1, 1, 1, 0)
+text = "road"
+font = ExtResource("13_blysn")

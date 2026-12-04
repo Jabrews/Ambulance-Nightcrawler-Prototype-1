@@ -2,29 +2,28 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5pfxgjwqal1t"
-path.s3tc="res://.godot/imported/BuildingTest_uv_specular.png-1a139d0e6d9c6d37cc7ae7124818293c.s3tc.ctex"
+uid="uid://dn113jootqv1l"
+path="res://.godot/imported/tire_mark.png-e8cdd050ca7ff55d3bda868abdc6747e.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://models/TestEnv/TestBuilding/BuildingTest_uv_specular.png"
-dest_files=["res://.godot/imported/BuildingTest_uv_specular.png-1a139d0e6d9c6d37cc7ae7124818293c.s3tc.ctex"]
+source_file="res://models/test_ambulance/tire_mark/tire_mark.png"
+dest_files=["res://.godot/imported/tire_mark.png-e8cdd050ca7ff55d3bda868abdc6747e.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -38,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

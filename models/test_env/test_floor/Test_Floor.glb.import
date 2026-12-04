@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://g6qjvv8rb3ql"
-path="res://.godot/imported/Test_Floor.glb-611664df865e47fc6a8a32c9ef2ab8f9.scn"
+path="res://.godot/imported/Test_Floor.glb-a3fae12840430b201a24ee8ccb53758d.scn"
 
 [deps]
 
-source_file="res://models/TestEnv/TestFloor/Test_Floor.glb"
-dest_files=["res://.godot/imported/Test_Floor.glb-611664df865e47fc6a8a32c9ef2ab8f9.scn"]
+source_file="res://models/test_env/test_floor/Test_Floor.glb"
+dest_files=["res://.godot/imported/Test_Floor.glb-a3fae12840430b201a24ee8ccb53758d.scn"]
 
 [params]
 

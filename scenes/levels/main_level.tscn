@@ -1,68 +1,12 @@
 [gd_scene format=4 uid="uid://njwl51xo76qj"]
 
-[ext_resource type="Texture2D" uid="uid://b36l2youmf5y6" path="res://models/TestEnv/TestFloor/Test_Floor_test_floor_uv.png" id="1_fke1l"]
+[ext_resource type="Texture2D" uid="uid://b36l2youmf5y6" path="res://models/test_env/test_floor/Test_Floor_test_floor_uv.png" id="1_fke1l"]
 [ext_resource type="PackedScene" uid="uid://dxje3lm2hopk4" path="res://scenes/characters/player/player.tscn" id="1_lx3qq"]
-[ext_resource type="Texture2D" uid="uid://cglcscu0ng176" path="res://models/TestEnv/TestFloor/test_floor_uv_normal.png" id="2_fke1l"]
-[ext_resource type="Texture2D" uid="uid://biql6vibqrejy" path="res://models/TestEnv/TestBuilding/Test_Building_2_BuildingTest_uv.png" id="3_geiq8"]
-[ext_resource type="Texture2D" uid="uid://c5pfxgjwqal1t" path="res://models/TestEnv/TestBuilding/BuildingTest_uv_specular.png" id="4_geiq8"]
+[ext_resource type="Texture2D" uid="uid://cglcscu0ng176" path="res://models/test_env/test_floor/test_floor_uv_normal.png" id="2_fke1l"]
+[ext_resource type="Texture2D" uid="uid://biql6vibqrejy" path="res://models/test_env/test_building/Test_Building_2_BuildingTest_uv.png" id="3_geiq8"]
+[ext_resource type="Texture2D" uid="uid://c5pfxgjwqal1t" path="res://models/test_env/test_building/BuildingTest_uv_specular.png" id="4_geiq8"]
+[ext_resource type="Script" uid="uid://dd7rd4vsraeib" path="res://scripts/traction_material_area/traction_material_area.gd" id="5_8lk3y"]
 [ext_resource type="PackedScene" uid="uid://d3y7oimdric26" path="res://scenes/ui/ui.tscn" id="6_tkkka"]
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_tkkka"]
-data = PackedVector3Array(-128, 0, 128, 128, 0, -128, 128, 0, 128, -128, 0, 128, -128, 0, -128, 128, 0, -128)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qjgta"]
-resource_name = "Material.002"
-cull_mode = 2
-albedo_texture = ExtResource("1_fke1l")
-metallic_specular = 0.0
-normal_enabled = true
-normal_texture = ExtResource("2_fke1l")
-texture_filter = 0
-metadata/_gltf_primary_texture_coord = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_bcecr"]
-_surfaces = [{
-"aabb": AABB(-128, 0, -128, 256, 1e-05, 256),
-"format": 34896613377,
-"index_count": 6,
-"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
-"name": "Material.002",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 4,
-"vertex_data": PackedByteArray("AAAAAP//AAD//wAAAAAAAP//AAD//wAAAAAAAAAAAAA=")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_geiq8"]
-resource_name = "Test_Floor_Plane"
-_surfaces = [{
-"aabb": AABB(-128, 0, -128, 256, 1e-05, 256),
-"attribute_data": PackedByteArray("BgD4//j/BgD4//j/BgAGAA=="),
-"format": 34896613399,
-"index_count": 6,
-"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
-"material": SubResource("StandardMaterial3D_qjgta"),
-"name": "Material.002",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 4,
-"vertex_data": PackedByteArray("AAAAAP///7///wAAAAD/v///AAD///+/AAAAAAAA/7////9/////f////3/+//9/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_bcecr")
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fke1l"]
-sky_top_color = Color(0.6066767, 0.5698, 0.74, 1)
-sky_horizon_color = Color(0.76166993, 0.7566, 0.78, 1)
-
-[sub_resource type="Sky" id="Sky_hn3as"]
-sky_material = SubResource("ProceduralSkyMaterial_fke1l")
-
-[sub_resource type="Environment" id="Environment_fke1l"]
-background_mode = 2
-background_energy_multiplier = 2.0
-sky = SubResource("Sky_hn3as")
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_h35hl"]
 data = PackedVector3Array(16, 213.5, -15.985001, -16, 213.5, 15.985001, -16, 213.5, -15.985001, 16, 213.5, -15.985001, 16, 213.5, 15.985001, -16, 213.5, 15.985001, 16, 0, 15.985001, -16, 213.5, 15.985001, 16, 213.5, 15.985001, 16, 0, 15.985001, -16, 0, 15.985001, -16, 213.5, 15.985001, -16, 0, 15.985001, -16, 213.5, -15.985001, -16, 213.5, 15.985001, -16, 0, 15.985001, -16, 0, -15.985001, -16, 213.5, -15.985001, -16, 0, -15.985001, 16, 0, 15.985001, 16, 0, -15.985001, -16, 0, -15.985001, -16, 0, 15.985001, 16, 0, 15.985001, 16, 0, -15.985001, 16, 213.5, 15.985001, 16, 213.5, -15.985001, 16, 0, -15.985001, 16, 0, 15.985001, 16, 213.5, 15.985001, -16, 0, -15.985001, 16, 213.5, -15.985001, -16, 213.5, -15.985001, -16, 0, -15.985001, 16, 0, -15.985001, 16, 213.5, -15.985001)
@@ -109,116 +53,391 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_3q4ba")
 
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_tkkka"]
+data = PackedVector3Array(-128, 0, 128, 128, 0, -128, 128, 0, 128, -128, 0, 128, -128, 0, -128, 128, 0, -128)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qjgta"]
+resource_name = "Material.002"
+cull_mode = 2
+albedo_texture = ExtResource("1_fke1l")
+metallic_specular = 0.0
+normal_enabled = true
+normal_texture = ExtResource("2_fke1l")
+texture_filter = 0
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_bcecr"]
+_surfaces = [{
+"aabb": AABB(-128, 0, -128, 256, 1e-05, 256),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "Material.002",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP//AAD//wAAAAAAAP//AAD//wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_geiq8"]
+resource_name = "Test_Floor_Plane"
+_surfaces = [{
+"aabb": AABB(-128, 0, -128, 256, 1e-05, 256),
+"attribute_data": PackedByteArray("BgD4//j/BgD4//j/BgAGAA=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_qjgta"),
+"name": "Material.002",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP///7///wAAAAD/v///AAD///+/AAAAAAAA/7////9/////f////3/+//9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_bcecr")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tkkka"]
+size = Vector3(109, 6, 13)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8lk3y"]
+size = Vector3(13, 6, 96)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h35hl"]
+size = Vector3(96, 6, 96)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kwk8y"]
+size = Vector3(38, 6, 256)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c7w6w"]
+size = Vector3(109, 6, 37)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fke1l"]
+sky_top_color = Color(0.6066767, 0.5698, 0.74, 1)
+sky_horizon_color = Color(0.76166993, 0.7566, 0.78, 1)
+
+[sub_resource type="Sky" id="Sky_hn3as"]
+sky_material = SubResource("ProceduralSkyMaterial_fke1l")
+
+[sub_resource type="Environment" id="Environment_fke1l"]
+background_mode = 2
+background_energy_multiplier = 2.0
+sky = SubResource("Sky_hn3as")
+
 [node name="MainLevel" type="Node3D" unique_id=1521658203]
 
 [node name="Env" type="Node3D" parent="." unique_id=423452759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0051788725, 0)
 
-[node name="Floor2" type="StaticBody3D" parent="Env" unique_id=1923087936]
-collision_mask = 0
+[node name="IntersectionBlock" type="Node3D" parent="Env" unique_id=1630481710]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/Floor2" unique_id=32711875]
-shape = SubResource("ConcavePolygonShape3D_tkkka")
+[node name="BuildingTests" type="Node3D" parent="Env/IntersectionBlock" unique_id=39043905]
 
-[node name="Floor" type="MeshInstance3D" parent="Env/Floor2" unique_id=963891692]
-mesh = SubResource("ArrayMesh_geiq8")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=2015092090]
-environment = SubResource("Environment_fke1l")
-
-[node name="BuildingTests" type="Node3D" parent="Env" unique_id=39043905]
-
-[node name="BuildingTest2" type="StaticBody3D" parent="Env/BuildingTests" unique_id=2001878149]
+[node name="BuildingTest2" type="StaticBody3D" parent="Env/IntersectionBlock/BuildingTests" unique_id=2001878149 groups=["solid_tiles"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.5, 0, -64.284996)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/BuildingTests/BuildingTest2" unique_id=1282047844]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest2" unique_id=1282047844]
 shape = SubResource("ConcavePolygonShape3D_h35hl")
 
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/BuildingTests/BuildingTest2" unique_id=1061011239]
+[node name="BuildingTest" type="MeshInstance3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest2" unique_id=1061011239]
 mesh = SubResource("ArrayMesh_8lk3y")
 
-[node name="BuildingTest3" type="StaticBody3D" parent="Env/BuildingTests" unique_id=686844738]
+[node name="BuildingTest3" type="StaticBody3D" parent="Env/IntersectionBlock/BuildingTests" unique_id=686844738 groups=["solid_tiles"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.5, 0, -111.284996)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/BuildingTests/BuildingTest3" unique_id=1470207305]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest3" unique_id=1470207305]
 shape = SubResource("ConcavePolygonShape3D_h35hl")
 
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/BuildingTests/BuildingTest3" unique_id=1317362228]
+[node name="BuildingTest" type="MeshInstance3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest3" unique_id=1317362228]
 mesh = SubResource("ArrayMesh_8lk3y")
 
-[node name="BuildingTest4" type="StaticBody3D" parent="Env/BuildingTests" unique_id=514238396]
+[node name="BuildingTest4" type="StaticBody3D" parent="Env/IntersectionBlock/BuildingTests" unique_id=514238396 groups=["solid_tiles"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.5, 0, -80.284996)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/BuildingTests/BuildingTest4" unique_id=1732049803]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest4" unique_id=1732049803]
 shape = SubResource("ConcavePolygonShape3D_h35hl")
 
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/BuildingTests/BuildingTest4" unique_id=870524691]
+[node name="BuildingTest" type="MeshInstance3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest4" unique_id=870524691]
 mesh = SubResource("ArrayMesh_8lk3y")
 
-[node name="BuildingTest5" type="StaticBody3D" parent="Env/BuildingTests" unique_id=1079852848]
+[node name="BuildingTest5" type="StaticBody3D" parent="Env/IntersectionBlock/BuildingTests" unique_id=1079852848 groups=["solid_tiles"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.5, 0, -112.284996)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/BuildingTests/BuildingTest5" unique_id=594931208]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest5" unique_id=594931208]
 shape = SubResource("ConcavePolygonShape3D_h35hl")
 
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/BuildingTests/BuildingTest5" unique_id=1302259540]
+[node name="BuildingTest" type="MeshInstance3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest5" unique_id=1302259540]
 mesh = SubResource("ArrayMesh_8lk3y")
 
-[node name="BuildingTest6" type="StaticBody3D" parent="Env/BuildingTests" unique_id=1687617753]
+[node name="BuildingTest6" type="StaticBody3D" parent="Env/IntersectionBlock/BuildingTests" unique_id=1687617753 groups=["solid_tiles"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.5, 0, 47.715004)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/BuildingTests/BuildingTest6" unique_id=247511989]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest6" unique_id=247511989]
 shape = SubResource("ConcavePolygonShape3D_h35hl")
 
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/BuildingTests/BuildingTest6" unique_id=1981399837]
+[node name="BuildingTest" type="MeshInstance3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest6" unique_id=1981399837]
 mesh = SubResource("ArrayMesh_8lk3y")
 
-[node name="BuildingTest7" type="StaticBody3D" parent="Env/BuildingTests" unique_id=1541149556]
+[node name="BuildingTest7" type="StaticBody3D" parent="Env/IntersectionBlock/BuildingTests" unique_id=1541149556 groups=["solid_tiles"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.5, 0, 63.715004)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/BuildingTests/BuildingTest7" unique_id=983223106]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest7" unique_id=983223106]
 shape = SubResource("ConcavePolygonShape3D_h35hl")
 
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/BuildingTests/BuildingTest7" unique_id=237300953]
+[node name="BuildingTest" type="MeshInstance3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest7" unique_id=237300953]
 mesh = SubResource("ArrayMesh_8lk3y")
 
-[node name="BuildingTest8" type="StaticBody3D" parent="Env/BuildingTests" unique_id=1964696531]
+[node name="BuildingTest8" type="StaticBody3D" parent="Env/IntersectionBlock/BuildingTests" unique_id=1964696531 groups=["solid_tiles"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.5, 0, 111.715004)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/BuildingTests/BuildingTest8" unique_id=1350210086]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest8" unique_id=1350210086]
 shape = SubResource("ConcavePolygonShape3D_h35hl")
 
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/BuildingTests/BuildingTest8" unique_id=202875901]
+[node name="BuildingTest" type="MeshInstance3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest8" unique_id=202875901]
 mesh = SubResource("ArrayMesh_8lk3y")
 
-[node name="BuildingTest9" type="StaticBody3D" parent="Env/BuildingTests" unique_id=336270936]
+[node name="BuildingTest9" type="StaticBody3D" parent="Env/IntersectionBlock/BuildingTests" unique_id=336270936 groups=["solid_tiles"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.5, 0, 126.715004)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/BuildingTests/BuildingTest9" unique_id=2060931804]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest9" unique_id=2060931804]
 shape = SubResource("ConcavePolygonShape3D_h35hl")
 
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/BuildingTests/BuildingTest9" unique_id=982156580]
+[node name="BuildingTest" type="MeshInstance3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest9" unique_id=982156580]
 mesh = SubResource("ArrayMesh_8lk3y")
 
-[node name="BuildingTest10" type="StaticBody3D" parent="Env/BuildingTests" unique_id=1050293752]
+[node name="BuildingTest10" type="StaticBody3D" parent="Env/IntersectionBlock/BuildingTests" unique_id=1050293752 groups=["solid_tiles"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96.5, 0, 79.715004)
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/BuildingTests/BuildingTest10" unique_id=312926863]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest10" unique_id=312926863]
 shape = SubResource("ConcavePolygonShape3D_h35hl")
 
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/BuildingTests/BuildingTest10" unique_id=1915832649]
+[node name="BuildingTest" type="MeshInstance3D" parent="Env/IntersectionBlock/BuildingTests/BuildingTest10" unique_id=1915832649]
 mesh = SubResource("ArrayMesh_8lk3y")
 
-[node name="StreetLights" type="Node3D" parent="Env" unique_id=148549471]
+[node name="Floor" type="StaticBody3D" parent="Env/IntersectionBlock" unique_id=1923087936 groups=["solid_tiles"]]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/Floor" unique_id=32711875]
+shape = SubResource("ConcavePolygonShape3D_tkkka")
+
+[node name="Floor" type="MeshInstance3D" parent="Env/IntersectionBlock/Floor" unique_id=963891692]
+mesh = SubResource("ArrayMesh_geiq8")
+
+[node name="TractionMaterialAreas" type="Node3D" parent="Env/IntersectionBlock" unique_id=1105821032]
+
+[node name="SideWalkDetect" type="Node3D" parent="Env/IntersectionBlock/TractionMaterialAreas" unique_id=1215240250]
+
+[node name="Piece1" type="Node3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect" unique_id=627472710]
+
+[node name="Detect1" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece1" unique_id=585139211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77, 0, -26)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece1/Detect1" unique_id=621233687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.612503, 0, 0.33749962)
+shape = SubResource("BoxShape3D_tkkka")
+debug_color = Color(0.65374535, 0.5771526, 0.7616073, 1)
+
+[node name="Detect2" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece1" unique_id=611519521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -74)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece1/Detect2" unique_id=877570075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61250305, 0, -6.1624985)
+shape = SubResource("BoxShape3D_8lk3y")
+debug_color = Color(0.65374535, 0.5771526, 0.7616073, 1)
+
+[node name="Piece2" type="Node3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect" unique_id=2019519512]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 1, 0, 0)
+
+[node name="Detect1" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece2" unique_id=1744854529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77, 0, -26)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece2/Detect1" unique_id=245701982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.612503, 0, 0.33749962)
+shape = SubResource("BoxShape3D_tkkka")
+debug_color = Color(0.65374535, 0.5771526, 0.7616073, 1)
+
+[node name="Detect2" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece2" unique_id=130214423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -74)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece2/Detect2" unique_id=952974753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61250305, 0, -6.1624985)
+shape = SubResource("BoxShape3D_8lk3y")
+debug_color = Color(0.65374535, 0.5771526, 0.7616073, 1)
+
+[node name="Piece3" type="Node3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect" unique_id=368442164]
+transform = Transform3D(-1, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -1, 0, 0, 0)
+
+[node name="Detect1" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece3" unique_id=551604368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77, 0, -26)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece3/Detect1" unique_id=1604471247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.612503, 0, 0.33749962)
+shape = SubResource("BoxShape3D_tkkka")
+debug_color = Color(0.65374535, 0.5771526, 0.7616073, 1)
+
+[node name="Detect2" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece3" unique_id=1262138279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -74)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece3/Detect2" unique_id=1505539688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61250305, 0, -6.1624985)
+shape = SubResource("BoxShape3D_8lk3y")
+debug_color = Color(0.65374535, 0.5771526, 0.7616073, 1)
+
+[node name="Piece4" type="Node3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect" unique_id=803350556]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Detect1" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece4" unique_id=913571280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77, 0, -26)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece4/Detect1" unique_id=192684239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.612503, 0, 0.33749962)
+shape = SubResource("BoxShape3D_tkkka")
+debug_color = Color(0.65374535, 0.5771526, 0.7616073, 1)
+
+[node name="Detect2" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece4" unique_id=1577275705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, -74)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/SideWalkDetect/Piece4/Detect2" unique_id=315930447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61250305, 0, -6.1624985)
+shape = SubResource("BoxShape3D_8lk3y")
+debug_color = Color(0.65374535, 0.5771526, 0.7616073, 1)
+
+[node name="BuildingLineDetect" type="Node3D" parent="Env/IntersectionBlock/TractionMaterialAreas" unique_id=1066934745]
+
+[node name="Piece1" type="Node3D" parent="Env/IntersectionBlock/TractionMaterialAreas/BuildingLineDetect" unique_id=1111035374]
+
+[node name="Detect1" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/BuildingLineDetect/Piece1" unique_id=177435145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 0, -79)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+material_type = "building_line"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/BuildingLineDetect/Piece1/Detect1" unique_id=1078806662]
+shape = SubResource("BoxShape3D_h35hl")
+debug_color = Color(0.36833754, 0.3136187, 0.47043565, 1)
+
+[node name="Piece2" type="Node3D" parent="Env/IntersectionBlock/TractionMaterialAreas/BuildingLineDetect" unique_id=1199103390]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Detect1" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/BuildingLineDetect/Piece2" unique_id=261584717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 0, -79)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+material_type = "building_line"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/BuildingLineDetect/Piece2/Detect1" unique_id=1297532085]
+shape = SubResource("BoxShape3D_h35hl")
+debug_color = Color(0.36833754, 0.3136187, 0.47043565, 1)
+
+[node name="Piece3" type="Node3D" parent="Env/IntersectionBlock/TractionMaterialAreas/BuildingLineDetect" unique_id=892930980]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Detect1" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/BuildingLineDetect/Piece3" unique_id=9295444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 0, -79)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+material_type = "building_line"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/BuildingLineDetect/Piece3/Detect1" unique_id=1085829485]
+shape = SubResource("BoxShape3D_h35hl")
+debug_color = Color(0.36833754, 0.3136187, 0.47043565, 1)
+
+[node name="Piece4" type="Node3D" parent="Env/IntersectionBlock/TractionMaterialAreas/BuildingLineDetect" unique_id=1333736375]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0, 0, 0)
+
+[node name="Detect1" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/BuildingLineDetect/Piece4" unique_id=562965297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 0, -79)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+material_type = "building_line"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/BuildingLineDetect/Piece4/Detect1" unique_id=1873052249]
+shape = SubResource("BoxShape3D_h35hl")
+debug_color = Color(0.36833754, 0.3136187, 0.47043565, 1)
+
+[node name="RoadDetect" type="Node3D" parent="Env/IntersectionBlock/TractionMaterialAreas" unique_id=1479624896]
+
+[node name="Piece1" type="Node3D" parent="Env/IntersectionBlock/TractionMaterialAreas/RoadDetect" unique_id=1040370251]
+
+[node name="Detect1" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/RoadDetect/Piece1" unique_id=1697237452]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+material_type = "road"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/RoadDetect/Piece1/Detect1" unique_id=1591454440]
+shape = SubResource("BoxShape3D_kwk8y")
+debug_color = Color(0.19305822, 0.1688079, 0.24434358, 1)
+
+[node name="Piece2" type="Node3D" parent="Env/IntersectionBlock/TractionMaterialAreas/RoadDetect" unique_id=1619789900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74, 0, 0)
+
+[node name="Detect1" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/RoadDetect/Piece2" unique_id=1012474281]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+material_type = "road"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/RoadDetect/Piece2/Detect1" unique_id=1623425847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+shape = SubResource("BoxShape3D_c7w6w")
+debug_color = Color(0.19305822, 0.1688079, 0.24434358, 1)
+
+[node name="Piece3" type="Node3D" parent="Env/IntersectionBlock/TractionMaterialAreas/RoadDetect" unique_id=557250991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74, 0, 0)
+
+[node name="Detect1" type="Area3D" parent="Env/IntersectionBlock/TractionMaterialAreas/RoadDetect/Piece3" unique_id=319215205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147.2, 0, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_8lk3y")
+material_type = "road"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/IntersectionBlock/TractionMaterialAreas/RoadDetect/Piece3/Detect1" unique_id=1936184043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+shape = SubResource("BoxShape3D_c7w6w")
+debug_color = Color(0.19305822, 0.1688079, 0.24434358, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=2015092090]
+environment = SubResource("Environment_fke1l")
 
 [node name="Characters" type="Node" parent="." unique_id=893245380]
 

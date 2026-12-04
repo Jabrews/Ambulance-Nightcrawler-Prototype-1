@@ -2,20 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ds13d6346odxn"
-path="res://.godot/imported/speed_cloud_4.png-34bea22d80dc3b656ef54c3f8dc98e3d.ctex"
+uid="uid://b3afychu6puxj"
+path.s3tc="res://.godot/imported/test_ambulance-export.png-5e951bbf3cebf5c4e7a8c007fe827f15.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://models/TestAmbulance/speed_cloud/speed_cloud_4.png"
-dest_files=["res://.godot/imported/speed_cloud_4.png-34bea22d80dc3b656ef54c3f8dc98e3d.ctex"]
+source_file="res://models/test_ambulance/test_ambulance-export.png"
+dest_files=["res://.godot/imported/test_ambulance-export.png-5e951bbf3cebf5c4e7a8c007fe827f15.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +38,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
