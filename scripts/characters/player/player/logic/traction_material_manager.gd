@@ -1,13 +1,13 @@
 extends Node
 
-# Components
+# components
 @onready var parent_player: CharacterBody3D = $"../.."
 @onready var parent_test_movement: Node = $"../TestMovement"
 @onready var material_refresh_timer: Timer = $MaterialRefreshTimer
 
 var current_material: String = "road"
 
-# Default movement values
+# default movement values
 var DEFAULT_MAX_SPEED: float
 var DEFAULT_ACCELERATION: float
 

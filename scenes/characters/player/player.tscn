@@ -10,8 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://cvwukisoq8yew" path="res://models/test_ambulance/test_ambulance_normal.png" id="4_hss88"]
 [ext_resource type="Script" uid="uid://bhprhvbffr2lj" path="res://scripts/characters/player/player/reverse_lights.gd" id="5_xuses"]
 [ext_resource type="Script" uid="uid://dejgbswyl0w1t" path="res://scripts/characters/player/player/logic/traction_material_manager.gd" id="6_bsn6e"]
+[ext_resource type="Script" uid="uid://paqe2vjd2lxv" path="res://scripts/characters/player/player/logic/crash_managers/solid_tiles_manager.gd" id="7_blysn"]
 [ext_resource type="Texture2D" uid="uid://b3afychu6puxj" path="res://models/test_ambulance/test_ambulance-export.png" id="7_mk55u"]
 [ext_resource type="Texture2D" uid="uid://rap8o5rx1hdq" path="res://models/test_ambulance/speed_cloud/speed_cloud_1.png" id="8_djydg"]
+[ext_resource type="Script" uid="uid://cotmhrvye25gl" path="res://scripts/characters/player/player/camera.gd" id="11_hv5x3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6avc5"]
 albedo_color = Color(0.8, 0.4, 0.4, 1)
@@ -59,8 +61,14 @@ billboard_keep_scale = true
 material = SubResource("StandardMaterial3D_bsn6e")
 size = Vector2(2, 2)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_blysn"]
+size = Vector3(5, 5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hv5x3"]
+size = Vector3(10.769215, 10.6, 5.4709473)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_7uws0"]
-size = Vector3(11.091019, 10.6, 19.850586)
+size = Vector3(11.091019, 10.6, 20.847656)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_686vu"]
 transparency = 1
@@ -69,9 +77,6 @@ metallic_specular = 0.0
 normal_enabled = true
 normal_texture = ExtResource("4_hss88")
 texture_filter = 0
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_blysn"]
-size = Vector3(5, 5, 5)
 
 [node name="Player" type="CharacterBody3D" unique_id=550118187 groups=["player"]]
 collision_layer = 2
@@ -103,6 +108,13 @@ tier_1_ground_threshold = 50.0
 tier_2_ground_threshold = 60.0
 tier_3_ground_threshold = 85.0
 
+[node name="CrashManagers" type="Node" parent="Logic" unique_id=378109161]
+
+[node name="SolidTilesManager" type="Node" parent="Logic/CrashManagers" unique_id=155687995]
+script = ExtResource("7_blysn")
+
+[node name="CrashParticleParentNode" type="Node" parent="Logic/CrashManagers/SolidTilesManager" unique_id=1235109164]
+
 [node name="TestCamera" type="Node" parent="Logic" unique_id=2015927942]
 script = ExtResource("3_qd3e3")
 min_scale_in_fov = 45.0
@@ -121,40 +133,21 @@ building_line_acceleration = 11.0
 
 [node name="MaterialRefreshTimer" type="Timer" parent="Logic/TractionMaterialManager" unique_id=1675926054]
 
-[node name="Headlights" type="Node3D" parent="." unique_id=442034001]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.347813)
+[node name="Lights" type="Node3D" parent="." unique_id=1221527558]
 
-[node name="LeftHeadLight" type="SpotLight3D" parent="Headlights" unique_id=1676507436]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3571892, 0, 0)
-light_color = Color(0.9921721, 0.94918746, 0.21542688, 1)
-light_energy = 10.0
-shadow_enabled = true
-spot_range = 20.0
-spot_attenuation = 0.5
-spot_angle = 34.861263
-
-[node name="RightHeadLight" type="SpotLight3D" parent="Headlights" unique_id=1915740857]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1960716, 0, 0)
-light_color = Color(0.9921721, 0.94918746, 0.21542688, 1)
-light_energy = 10.0
-shadow_enabled = true
-spot_range = 20.0
-spot_attenuation = 0.5
-spot_angle = 34.861263
-
-[node name="AmbulanceLights" type="Node3D" parent="." unique_id=217397221]
+[node name="AmbulanceLights" type="Node3D" parent="Lights" unique_id=217397221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.7000003, 0)
 script = ExtResource("4_6avc5")
 
-[node name="RedMesh" type="MeshInstance3D" parent="AmbulanceLights" unique_id=673770824]
+[node name="RedMesh" type="MeshInstance3D" parent="Lights/AmbulanceLights" unique_id=673770824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.205523, 10.475445, -8.539438)
 mesh = SubResource("PlaneMesh_mk55u")
 
-[node name="BlueMesh" type="MeshInstance3D" parent="AmbulanceLights" unique_id=1782651920]
+[node name="BlueMesh" type="MeshInstance3D" parent="Lights/AmbulanceLights" unique_id=1782651920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9741111, 10.475445, -8.539438)
 mesh = SubResource("PlaneMesh_qd3e3")
 
-[node name="RedLight" type="OmniLight3D" parent="AmbulanceLights" unique_id=1451641601]
+[node name="RedLight" type="OmniLight3D" parent="Lights/AmbulanceLights" unique_id=1451641601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 10.8, -8.5)
 visible = false
 light_color = Color(1, 0, 0, 1)
@@ -163,7 +156,7 @@ shadow_enabled = true
 omni_range = 4.1
 omni_attenuation = 0.01
 
-[node name="BlueLight" type="OmniLight3D" parent="AmbulanceLights" unique_id=663272536]
+[node name="BlueLight" type="OmniLight3D" parent="Lights/AmbulanceLights" unique_id=663272536]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9000001, 10.8, -8.5)
 light_color = Color(0, 0.4333334, 1, 1)
 light_energy = 4.0
@@ -171,19 +164,19 @@ shadow_enabled = true
 omni_range = 4.1
 omni_attenuation = 0.01
 
-[node name="IntervalSwitchTimer" type="Timer" parent="AmbulanceLights" unique_id=204524604]
+[node name="IntervalSwitchTimer" type="Timer" parent="Lights/AmbulanceLights" unique_id=204524604]
 wait_time = 0.3
 autostart = true
 
-[node name="ReverseLights" type="Node3D" parent="." unique_id=5313221]
+[node name="ReverseLights" type="Node3D" parent="Lights" unique_id=5313221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 8.2)
 script = ExtResource("5_xuses")
 
-[node name="LeftMesh" type="MeshInstance3D" parent="ReverseLights" unique_id=2124521389]
+[node name="LeftMesh" type="MeshInstance3D" parent="Lights/ReverseLights" unique_id=2124521389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1447105, 0, 0.012022972)
 mesh = SubResource("PlaneMesh_xuses")
 
-[node name="LeftLight" type="OmniLight3D" parent="ReverseLights" unique_id=347436508]
+[node name="LeftLight" type="OmniLight3D" parent="Lights/ReverseLights" unique_id=347436508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, 0)
 visible = false
 light_color = Color(0.62557507, 1.4318898e-06, 5.7756904e-07, 1)
@@ -192,11 +185,11 @@ shadow_enabled = true
 omni_range = 3.0
 omni_attenuation = 0.01
 
-[node name="RightMesh" type="MeshInstance3D" parent="ReverseLights" unique_id=2054029987]
+[node name="RightMesh" type="MeshInstance3D" parent="Lights/ReverseLights" unique_id=2054029987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0552893, 0, 0.012022972)
 mesh = SubResource("PlaneMesh_xuses")
 
-[node name="RightLight" type="OmniLight3D" parent="ReverseLights" unique_id=1718069018]
+[node name="RightLight" type="OmniLight3D" parent="Lights/ReverseLights" unique_id=1718069018]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0, 0)
 visible = false
 light_color = Color(0.62557507, 1.4318898e-06, 5.7756904e-07, 1)
@@ -204,6 +197,27 @@ light_energy = 6.0
 shadow_enabled = true
 omni_range = 3.0
 omni_attenuation = 0.01
+
+[node name="Headlights" type="Node3D" parent="Lights" unique_id=442034001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.347813)
+
+[node name="LeftHeadLight" type="SpotLight3D" parent="Lights/Headlights" unique_id=1676507436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3571892, 0, 0)
+light_color = Color(0.9921721, 0.94918746, 0.21542688, 1)
+light_energy = 10.0
+shadow_enabled = true
+spot_range = 20.0
+spot_attenuation = 0.5
+spot_angle = 34.861263
+
+[node name="RightHeadLight" type="SpotLight3D" parent="Lights/Headlights" unique_id=1915740857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1960716, 0, 0)
+light_color = Color(0.9921721, 0.94918746, 0.21542688, 1)
+light_energy = 10.0
+shadow_enabled = true
+spot_range = 20.0
+spot_attenuation = 0.5
+spot_angle = 34.861263
 
 [node name="WheelSpawnPos" type="Node3D" parent="." unique_id=85366275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5047476, 1)
@@ -225,22 +239,8 @@ lifetime = 0.5
 process_material = SubResource("ParticleProcessMaterial_blysn")
 draw_pass_1 = SubResource("QuadMesh_djydg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1826489303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.059440613, 4.8, -1.9661865)
-shape = SubResource("BoxShape3D_7uws0")
-debug_color = Color(0.9940278, 0, 0.23568305, 0.41960785)
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1182157346]
-transform = Transform3D(1, 1.7484555e-07, 7.642742e-15, 0, -4.371139e-08, 1, 1.7484555e-07, -1, -4.371139e-08, -0.008916855, 258.32248, -2.5759535)
-fov = 60.0
-
-[node name="TestAmbulance" type="Sprite3D" parent="." unique_id=1030641594]
-transform = Transform3D(9.075, 0, 0, 0, -3.9668083e-07, 9.075, 0, -9.075, -3.9668083e-07, 0, 5.100444, -2.3267994)
-material_override = SubResource("StandardMaterial3D_686vu")
-shaded = true
-alpha_antialiasing_mode = 1
-texture_filter = 0
-texture = ExtResource("7_mk55u")
+[node name="CrashParticlePos" type="Node3D" parent="." unique_id=452124462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.085651)
 
 [node name="TractionMaterialDetect" type="Area3D" parent="." unique_id=1384340537 groups=["player_traction_material_detect"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0667057, -3.4252002)
@@ -249,3 +249,29 @@ collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TractionMaterialDetect" unique_id=639158956]
 shape = SubResource("BoxShape3D_blysn")
+
+[node name="CrashDetect" type="Area3D" parent="." unique_id=61588554]
+collision_layer = 0
+
+[node name="CollBox" type="CollisionShape3D" parent="CrashDetect" unique_id=2121683090]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -0.053967193, 4.8, -10.895928)
+shape = SubResource("BoxShape3D_hv5x3")
+debug_color = Color(0.7477156, 0.45991325, 7.70092e-07, 0.41960785)
+
+[node name="CollBox" type="CollisionShape3D" parent="." unique_id=1826489303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.059440613, 4.8, -2.4647217)
+shape = SubResource("BoxShape3D_7uws0")
+debug_color = Color(0.9940278, 0, 0.23568305, 0.41960785)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1182157346]
+transform = Transform3D(1, 1.7484555e-07, 7.642742e-15, 0, -4.371139e-08, 1, 1.7484555e-07, -1, -4.371139e-08, -0.008916855, 258.32248, -2.5759535)
+fov = 60.0
+script = ExtResource("11_hv5x3")
+
+[node name="TestAmbulance" type="Sprite3D" parent="." unique_id=1030641594]
+transform = Transform3D(9.075, 0, 0, 0, -3.9668083e-07, 9.075, 0, -9.075, -3.9668083e-07, 0, 5.100444, -2.3267994)
+material_override = SubResource("StandardMaterial3D_686vu")
+shaded = true
+alpha_antialiasing_mode = 1
+texture_filter = 0
+texture = ExtResource("7_mk55u")

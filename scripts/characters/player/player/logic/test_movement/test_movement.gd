@@ -4,6 +4,8 @@ extends Node
 @onready var parent_player: CharacterBody3D = $"../.."
 @onready var tire_mark_spawner : Node = $TireMarkSpawner
 @onready var speed_cloud_spawner : Node = $SpeedCloudSpawner
+# crash managers
+@onready var solid_tiles_manager : Node = $"../CrashManagers/SolidTilesManager"
 
 @export var max_speed: float = 80.0
 @export var max_reverse_speed: float = 30.0
@@ -63,11 +65,21 @@ func _physics_process(delta: float) -> void:
 	parent_player.velocity = Vector3(ground_velocity.x, velocity.y, ground_velocity.z)
 	parent_player.move_and_slide()
 	
-	var moved_velocity := parent_player.velocity
-	var ground_speed := Vector2(moved_velocity.x, moved_velocity.z).length()
-	
+
+	var ground_speed : float = get_ground_speed()
+
 	## tire mark spawner
 	tire_mark_spawner.update_tire_marks(ground_speed, delta)
 	
-	# speed cloud spawner
+	## speed cloud spawner
 	speed_cloud_spawner.update_speed_cloud(ground_speed, delta)
+	
+	### Crash Managers
+	## solid tiles
+	solid_tiles_manager.check_slide_collisions()
+	solid_tiles_manager.apply_push_velocity(delta)
+
+
+func get_ground_speed() -> float : 
+	var moved_velocity := parent_player.velocity
+	return Vector2(moved_velocity.x, moved_velocity.z).length()
