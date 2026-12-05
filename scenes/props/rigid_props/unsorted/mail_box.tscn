@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhx2gin1pa8ox"]
 
-[ext_resource type="Texture2D" uid="uid://nx2o1ouqv5wv" path="res://models/props/rigid_props/mail_box/mail_box.png" id="1_o5s7c"]
-[ext_resource type="Texture2D" uid="uid://yo5rd5jgfy1a" path="res://models/props/rigid_props/mail_box/mail_box_normal.png" id="2_cm6ir"]
+[ext_resource type="Texture2D" uid="uid://nx2o1ouqv5wv" path="res://models/props/rigid_props/un_sorted/mail_box/mail_box.png" id="1_o5s7c"]
+[ext_resource type="Texture2D" uid="uid://yo5rd5jgfy1a" path="res://models/props/rigid_props/un_sorted/mail_box/mail_box_normal.png" id="2_cm6ir"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lsoj2"]
 transparency = 1

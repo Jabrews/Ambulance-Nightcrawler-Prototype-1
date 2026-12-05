@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nx2o1ouqv5wv"
-path.s3tc="res://.godot/imported/mail_box.png-d36abb23824f928b7d4e00f008fdf12d.s3tc.ctex"
+uid="uid://dkx8bkuc46t20"
+path.s3tc="res://.godot/imported/civ_trash_can.png-c3fffd9a202a5089220f359153202151.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://models/props/rigid_props/mail_box/mail_box.png"
-dest_files=["res://.godot/imported/mail_box.png-d36abb23824f928b7d4e00f008fdf12d.s3tc.ctex"]
+source_file="res://models/props/rigid_props/trash/civ_trash_can/civ_trash_can.png"
+dest_files=["res://.godot/imported/civ_trash_can.png-c3fffd9a202a5089220f359153202151.s3tc.ctex"]
 
 [params]
 

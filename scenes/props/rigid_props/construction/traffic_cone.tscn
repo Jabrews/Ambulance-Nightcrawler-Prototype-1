@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://kff7hb7cotyi"]
 
+[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_0cas5"]
 [ext_resource type="Texture2D" uid="uid://h4xabog5d0w2" path="res://models/props/rigid_props/construction/traffic_cone/traffic_cone.png" id="1_4jajo"]
 [ext_resource type="Texture2D" uid="uid://bi6csaawd2481" path="res://models/props/rigid_props/construction/traffic_cone/traffic_cone_normal.png" id="2_i8mb7"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0cas5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ii6bm"]
 transparency = 1
@@ -22,7 +25,12 @@ size = Vector2(6, 8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_hwvpk"]
 size = Vector3(5.662842, 8.137146, 5.663086)
 
-[node name="TrafficCone" type="RigidBody3D" unique_id=291494032]
+[node name="TrafficCone" type="RigidBody3D" unique_id=291494032 groups=["rigid_props"]]
+collision_layer = 4
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_0cas5")
+script = ExtResource("1_0cas5")
+prop_mass = 0.5
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1663349473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0885599, 0)

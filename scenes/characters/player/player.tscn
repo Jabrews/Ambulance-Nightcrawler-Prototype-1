@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cvwukisoq8yew" path="res://models/test_ambulance/test_ambulance_normal.png" id="4_hss88"]
 [ext_resource type="Script" uid="uid://bhprhvbffr2lj" path="res://scripts/characters/player/player/lights/reverse_lights.gd" id="5_xuses"]
 [ext_resource type="Script" uid="uid://dejgbswyl0w1t" path="res://scripts/characters/player/player/logic/traction_material_manager.gd" id="6_bsn6e"]
+[ext_resource type="Script" uid="uid://ry2km3qwgxie" path="res://scripts/characters/player/player/logic/crash_managers/rigid_props_manager.gd" id="6_ykrpk"]
 [ext_resource type="Script" uid="uid://paqe2vjd2lxv" path="res://scripts/characters/player/player/logic/crash_managers/solid_tiles_manager.gd" id="7_blysn"]
 [ext_resource type="Texture2D" uid="uid://b3afychu6puxj" path="res://models/test_ambulance/test_ambulance-export.png" id="7_mk55u"]
 [ext_resource type="Texture2D" uid="uid://rap8o5rx1hdq" path="res://models/test_ambulance/speed_cloud/speed_cloud_1.png" id="8_djydg"]
@@ -80,6 +81,7 @@ texture_filter = 0
 
 [node name="Player" type="CharacterBody3D" unique_id=550118187 groups=["player"]]
 collision_layer = 2
+collision_mask = 5
 wall_min_slide_angle = 1.5707964
 script = ExtResource("1_7uws0")
 
@@ -114,6 +116,9 @@ tier_3_ground_threshold = 85.0
 script = ExtResource("7_blysn")
 
 [node name="CrashParticleParentNode" type="Node" parent="Logic/CrashManagers/SolidTilesManager" unique_id=1235109164]
+
+[node name="RigidPropsManager" type="Node" parent="Logic/CrashManagers" unique_id=626433601]
+script = ExtResource("6_ykrpk")
 
 [node name="TestCamera" type="Node" parent="Logic" unique_id=2015927942]
 script = ExtResource("3_qd3e3")
@@ -242,18 +247,20 @@ draw_pass_1 = SubResource("QuadMesh_djydg")
 [node name="CrashParticlePos" type="Node3D" parent="." unique_id=452124462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.085651)
 
-[node name="TractionMaterialDetect" type="Area3D" parent="." unique_id=1384340537 groups=["player_traction_material_detect"]]
+[node name="DetectAreas" type="Node3D" parent="." unique_id=665226195]
+
+[node name="TractionMaterialDetect" type="Area3D" parent="DetectAreas" unique_id=1384340537 groups=["player_traction_material_detect"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0667057, -3.4252002)
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TractionMaterialDetect" unique_id=639158956]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectAreas/TractionMaterialDetect" unique_id=639158956]
 shape = SubResource("BoxShape3D_blysn")
 
-[node name="CrashDetect" type="Area3D" parent="." unique_id=61588554]
+[node name="CrashDetect" type="Area3D" parent="DetectAreas" unique_id=61588554]
 collision_layer = 0
 
-[node name="CollBox" type="CollisionShape3D" parent="CrashDetect" unique_id=2121683090]
+[node name="CollBox" type="CollisionShape3D" parent="DetectAreas/CrashDetect" unique_id=2121683090]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -0.053967193, 4.8, -10.895928)
 shape = SubResource("BoxShape3D_hv5x3")
 debug_color = Color(0.7477156, 0.45991325, 7.70092e-07, 0.41960785)

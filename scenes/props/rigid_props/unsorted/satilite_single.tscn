@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c3nksipw5benp"]
+
+[ext_resource type="Texture2D" uid="uid://odl6i2ypdljy" path="res://models/props/rigid_props/un_sorted/satilite_single/satilite_singe.png" id="1_kb5uv"]
+[ext_resource type="Texture2D" uid="uid://dmmxas1mt4eii" path="res://models/props/rigid_props/un_sorted/satilite_single/satilite_single_normal.png" id="2_flsf6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_srxpd"]
+transparency = 1
+albedo_color = Color(0.8784314, 0.9098039, 0.7921569, 1)
+albedo_texture = ExtResource("1_kb5uv")
+metallic_specular = 0.0
+normal_enabled = true
+normal_texture = ExtResource("2_flsf6")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_5lwe4"]
+material = SubResource("StandardMaterial3D_srxpd")
+size = Vector2(11, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_esk8m"]
+size = Vector3(8, 14, 6)
+
+[node name="SatiliteSingle" type="RigidBody3D" unique_id=1772405465]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=883845357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9877143, 0)
+mesh = SubResource("QuadMesh_5lwe4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=999167254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4000006, -1)
+shape = SubResource("BoxShape3D_esk8m")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cl4kn7yey5cui"]
 
-[ext_resource type="Texture2D" uid="uid://dqp68j0uxfnmw" path="res://models/props/rigid_props/trash/crumbled_paper/crumbled_paper_uv.png" id="1_nq2li"]
-[ext_resource type="Texture2D" uid="uid://d4d6amua4xcj2" path="res://models/props/rigid_props/trash/crumbled_paper/crumbled_paper_normal.png" id="2_4ido4"]
+[ext_resource type="Texture2D" uid="uid://bd4u246v4e6x3" path="res://models/props/rigid_props/construction/hammer/hammer.png" id="1_nq2li"]
+[ext_resource type="Texture2D" uid="uid://blvlgkyvrpfsv" path="res://models/props/rigid_props/construction/hammer/hammer_normal.png" id="2_4ido4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_holoe"]
 transparency = 1
@@ -15,10 +15,10 @@ billboard_keep_scale = true
 
 [sub_resource type="QuadMesh" id="QuadMesh_fqsoa"]
 material = SubResource("StandardMaterial3D_holoe")
-size = Vector2(4.5, 3)
+size = Vector2(7, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qo0i2"]
-size = Vector3(4.1692963, 1.8473206, 3.0716896)
+size = Vector3(6.7703514, 3.7772598, 3.0716896)
 
 [node name="Hammer" type="RigidBody3D" unique_id=394448472]
 
@@ -27,5 +27,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9877143, 0)
 mesh = SubResource("QuadMesh_fqsoa")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1387119780]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010223389, -0.95402694, -0.0843811)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06733513, -1.0312173, -0.0843811)
 shape = SubResource("BoxShape3D_qo0i2")

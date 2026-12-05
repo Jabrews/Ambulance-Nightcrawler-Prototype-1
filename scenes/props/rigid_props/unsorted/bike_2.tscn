@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d26ifddodh6r4"]
+
+[ext_resource type="Texture2D" uid="uid://bjr51aj2amwn7" path="res://models/props/rigid_props/un_sorted/bikes/bike_2.png" id="1_phawo"]
+[ext_resource type="Texture2D" uid="uid://5komfr3f24j0" path="res://models/props/rigid_props/un_sorted/bikes/bike_normal.png" id="2_mdike"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w60f4"]
+transparency = 1
+albedo_texture = ExtResource("1_phawo")
+metallic_specular = 0.0
+normal_enabled = true
+normal_texture = ExtResource("2_mdike")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_sxx4y"]
+material = SubResource("StandardMaterial3D_w60f4")
+size = Vector2(20, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2d4fy"]
+size = Vector3(17, 7.9, 6)
+
+[node name="Bike2" type="RigidBody3D" unique_id=161700416]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=2052292019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9877143, 0)
+mesh = SubResource("QuadMesh_sxx4y")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=625395635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10000038, -0.9632814, 0)
+shape = SubResource("BoxShape3D_2d4fy")

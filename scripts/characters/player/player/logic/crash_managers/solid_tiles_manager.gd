@@ -3,7 +3,7 @@ extends Node
 # components
 @onready var parent_player: CharacterBody3D = $"../../.."
 @onready var parent_test_movement: Node = $"../../TestMovement"
-@onready var crash_detect_area: Area3D = $"../../../CrashDetect"
+@onready var crash_detect_area: Area3D = $"../../../DetectAreas/CrashDetect"
 
 # particle stuff
 @onready var crash_particle_parent_node: Node = $CrashParticleParentNode
