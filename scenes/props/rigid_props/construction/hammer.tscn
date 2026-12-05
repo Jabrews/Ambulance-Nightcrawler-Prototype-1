@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cl4kn7yey5cui"]
 
+[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_fqsoa"]
 [ext_resource type="Texture2D" uid="uid://bd4u246v4e6x3" path="res://models/props/rigid_props/construction/hammer/hammer.png" id="1_nq2li"]
 [ext_resource type="Texture2D" uid="uid://blvlgkyvrpfsv" path="res://models/props/rigid_props/construction/hammer/hammer_normal.png" id="2_4ido4"]
+[ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="3_4ido4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_holoe"]
 transparency = 1
@@ -20,7 +22,51 @@ size = Vector2(7, 5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_qo0i2"]
 size = Vector3(6.7703514, 3.7772598, 3.0716896)
 
-[node name="Hammer" type="RigidBody3D" unique_id=394448472]
+[sub_resource type="Curve" id="Curve_fqsoa"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_djydg"]
+curve = SubResource("Curve_fqsoa")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_l5upx"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_djydg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bsn6e"]
+transparency = 1
+albedo_texture = ExtResource("3_4ido4")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_88rad"]
+material = SubResource("StandardMaterial3D_bsn6e")
+size = Vector2(2, 2)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sx0mw"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_djydg")
+
+[node name="Hammer" type="RigidBody3D" unique_id=394448472 groups=["rigid_props"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_fqsoa")
+prop_health = 20
+push_multiplier = 3.0
+directional_blend = 1.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1210399612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9877143, 0)
@@ -29,3 +75,21 @@ mesh = SubResource("QuadMesh_fqsoa")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1387119780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06733513, -1.0312173, -0.0843811)
 shape = SubResource("BoxShape3D_qo0i2")
+
+[node name="CrashParticles" type="GPUParticles3D" parent="." unique_id=134866221]
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_l5upx")
+draw_pass_1 = SubResource("QuadMesh_88rad")
+
+[node name="BreakParticle" type="GPUParticles3D" parent="." unique_id=1897878870]
+emitting = false
+amount = 30
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_sx0mw")
+draw_pass_1 = SubResource("QuadMesh_88rad")

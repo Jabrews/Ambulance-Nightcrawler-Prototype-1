@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://bfb6hnl7m2his"]
 
 [ext_resource type="Texture2D" uid="uid://tg02f3suqbag" path="res://models/props/rigid_props/un_sorted/bikes/bike_1.png" id="1_cqqhn"]
+[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_o41bo"]
 [ext_resource type="Texture2D" uid="uid://5komfr3f24j0" path="res://models/props/rigid_props/un_sorted/bikes/bike_normal.png" id="2_hydds"]
+[ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="4_h6o44"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w60f4"]
 transparency = 1
@@ -18,14 +20,73 @@ material = SubResource("StandardMaterial3D_w60f4")
 size = Vector2(20, 15)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h6o44"]
-size = Vector3(17, 7.9, 6)
+size = Vector3(17, 7.9, 8.2)
 
-[node name="Bike1" type="RigidBody3D" unique_id=128433951]
+[sub_resource type="Curve" id="Curve_qml1a"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=575038347]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9877143, 0)
+[sub_resource type="CurveTexture" id="CurveTexture_dv60p"]
+curve = SubResource("Curve_qml1a")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d0opd"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_dv60p")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dm4tk"]
+transparency = 1
+albedo_texture = ExtResource("4_h6o44")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_uki5g"]
+material = SubResource("StandardMaterial3D_dm4tk")
+size = Vector2(2, 2)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d7nk0"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_dv60p")
+
+[node name="Bike1" type="RigidBody3D" unique_id=128433951 groups=["rigid_props"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_o41bo")
+prop_health = 150
+prop_mass = 0.7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=575038347]
 mesh = SubResource("QuadMesh_o41bo")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=152816830]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10000038, -0.9632814, 0)
 shape = SubResource("BoxShape3D_h6o44")
+
+[node name="CrashParticles" type="GPUParticles3D" parent="." unique_id=636363480]
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_d0opd")
+draw_pass_1 = SubResource("QuadMesh_uki5g")
+
+[node name="BreakParticle" type="GPUParticles3D" parent="." unique_id=934002303]
+emitting = false
+amount = 30
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_d7nk0")
+draw_pass_1 = SubResource("QuadMesh_uki5g")

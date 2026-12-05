@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cawx02epm34se"]
 
+[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_33w0t"]
 [ext_resource type="Texture2D" uid="uid://sqs0cypuhkwc" path="res://models/props/rigid_props/trash/floor_paper/floor_paper.png" id="1_i7acl"]
 [ext_resource type="Texture2D" uid="uid://divf7ymgm6l53" path="res://models/props/rigid_props/trash/floor_paper/floor_paper_normal.png" id="2_tst6m"]
+[ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="4_opcjs"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tukvk"]
 transparency = 1
@@ -18,14 +20,75 @@ material = SubResource("StandardMaterial3D_tukvk")
 size = Vector2(6, 4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hf8rb"]
-size = Vector3(4.800228, 1.8473206, 3.7578278)
+size = Vector3(6.2000003, 3.9, 3.7578278)
 
-[node name="FloorPaper" type="RigidBody3D" unique_id=875238014]
+[sub_resource type="Curve" id="Curve_hkcvb"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_7gbal"]
+curve = SubResource("Curve_hkcvb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_et6bd"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_7gbal")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_274f8"]
+transparency = 1
+albedo_texture = ExtResource("4_opcjs")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_mjo5n"]
+material = SubResource("StandardMaterial3D_274f8")
+size = Vector2(2, 2)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_q32d1"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_7gbal")
+
+[node name="FloorPaper" type="RigidBody3D" unique_id=875238014 groups=["rigid_props"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_33w0t")
+prop_health = 10
+push_multiplier = 3.0
+directional_blend = 1.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=813802312]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9877143, 0)
 mesh = SubResource("QuadMesh_2av7a")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=235661754]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0266819, -0.95402694, 0.06699371)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07343221, 0.07231283, 0.06699371)
 shape = SubResource("BoxShape3D_hf8rb")
+
+[node name="CrashParticles" type="GPUParticles3D" parent="." unique_id=2131858050 groups=["rigid_props"]]
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_et6bd")
+draw_pass_1 = SubResource("QuadMesh_mjo5n")
+
+[node name="BreakParticle" type="GPUParticles3D" parent="." unique_id=1143943602 groups=["rigid_props"]]
+emitting = false
+amount = 30
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_q32d1")
+draw_pass_1 = SubResource("QuadMesh_mjo5n")

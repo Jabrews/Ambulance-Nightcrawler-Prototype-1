@@ -43,15 +43,9 @@ var spin_tween: Tween
 var push_velocity: Vector3 = Vector3.ZERO
 var applying_knockback: bool = false
 
-# cached movement before collision
-var cached_ground_speed: float = 0.0
-var cached_ground_velocity: Vector3 = Vector3.ZERO
-
 
 func _ready() -> void:
-	crash_detect_area.body_entered.connect(
-		_handle_crash_detect_body_entered
-	)
+	crash_detect_area.body_entered.connect(_handle_crash_detect_body_entered)
 
 
 func _handle_crash_detect_body_entered(body: Node3D) -> void:
@@ -80,7 +74,7 @@ func _handle_collision( body: Node3D, collision_normal: Vector3 = Vector3.ZERO) 
 	if not body.is_in_group("solid_tiles"):
 		return
 
-	var ground_speed: float = cached_ground_speed
+	var ground_speed: float = parent_test_movement.cached_ground_speed
 
 	# Tier 4
 	if ground_speed >= tier_4_ground_threshold:
@@ -88,6 +82,7 @@ func _handle_collision( body: Node3D, collision_normal: Vector3 = Vector3.ZERO) 
 		push_player(tier_4_solid_tile_push_force)
 		spin_player(tier_4_spin_degrees, body, collision_normal)
 		GLPlayerBus.emit_signal("apply_camera_shake", tier_4_cam_shake_amount)
+		crash_destroy_rigid_props()
 
 	# Tier 3
 	elif ground_speed >= tier_3_ground_threshold:
@@ -95,18 +90,21 @@ func _handle_collision( body: Node3D, collision_normal: Vector3 = Vector3.ZERO) 
 		push_player(tier_3_solid_tile_push_force)
 		spin_player(tier_3_spin_degrees, body, collision_normal)
 		GLPlayerBus.emit_signal("apply_camera_shake", tier_3_cam_shake_amount)
+		crash_destroy_rigid_props()
 
 	# Tier 2
 	elif ground_speed >= tier_2_ground_threshold:
 		spawn_collision_particle()
 		push_player(tier_2_solid_tile_push_force)
 		GLPlayerBus.emit_signal("apply_camera_shake", tier_2_cam_shake_amount)
+		crash_destroy_rigid_props()
 
 	# Tier 1
 	elif ground_speed >= tier_1_ground_threshold:
 		spawn_collision_particle()
 		push_player(tier_1_solid_tile_push_force)
 		GLPlayerBus.emit_signal("apply_camera_shake", tier_1_cam_shake_amount)
+		crash_destroy_rigid_props()
 
 
 func spawn_collision_particle() -> void:
@@ -117,10 +115,12 @@ func spawn_collision_particle() -> void:
 
 
 func push_player(push_force: float) -> void:
-	if cached_ground_velocity.is_zero_approx():
+	var ground_velocity: Vector3 = parent_test_movement.cached_ground_velocity
+
+	if ground_velocity.is_zero_approx():
 		return
 
-	var push_direction := -cached_ground_velocity.normalized()
+	var push_direction := -ground_velocity.normalized()
 
 	push_velocity = push_direction * push_force
 
@@ -180,16 +180,6 @@ func apply_push_velocity(delta: float) -> void:
 	applying_knockback = not push_velocity.is_zero_approx()
 
 	if not applying_knockback:
-
-		# cache movement before collision
-		cached_ground_velocity = Vector3(
-			parent_player.velocity.x,
-			0.0,
-			parent_player.velocity.z
-		)
-
-		cached_ground_speed = cached_ground_velocity.length()
-
 		return
 
 	# temporarily override horizontal movement
@@ -201,3 +191,10 @@ func apply_push_velocity(delta: float) -> void:
 		Vector3.ZERO,
 		push_decay * delta
 	)
+
+func crash_destroy_rigid_props() : 
+	for node : Node3D in crash_detect_area.get_overlapping_bodies()	 : 
+		if node.is_in_group('rigid_props') : 		
+			node.break_object()
+		
+		

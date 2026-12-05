@@ -81,7 +81,6 @@ texture_filter = 0
 
 [node name="Player" type="CharacterBody3D" unique_id=550118187 groups=["player"]]
 collision_layer = 2
-collision_mask = 5
 wall_min_slide_angle = 1.5707964
 script = ExtResource("1_7uws0")
 
@@ -204,7 +203,7 @@ omni_range = 3.0
 omni_attenuation = 0.01
 
 [node name="Headlights" type="Node3D" parent="Lights" unique_id=442034001]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.347813)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63762045, -12.347813)
 
 [node name="LeftHeadLight" type="SpotLight3D" parent="Lights/Headlights" unique_id=1676507436]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3571892, 0, 0)
@@ -259,6 +258,7 @@ shape = SubResource("BoxShape3D_blysn")
 
 [node name="CrashDetect" type="Area3D" parent="DetectAreas" unique_id=61588554]
 collision_layer = 0
+collision_mask = 5
 
 [node name="CollBox" type="CollisionShape3D" parent="DetectAreas/CrashDetect" unique_id=2121683090]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -0.053967193, 4.8, -10.895928)

@@ -16,6 +16,10 @@ extends Node
 @export var side_grip: float = 1.5
 @export var burnout_max_speed: float = 2.0
 
+# cached movement before collision
+var cached_ground_speed: float = 0.0
+var cached_ground_velocity: Vector3 = Vector3.ZERO
+
 func _physics_process(delta: float) -> void:
 	var throttle := Input.get_axis("backward", "forward")
 	var steering := Input.get_axis("right", "left")
@@ -62,24 +66,38 @@ func _physics_process(delta: float) -> void:
 		sideways_speed *= exp(-side_grip * delta)
 		ground_velocity = forward * forward_speed + right * sideways_speed
 
-	parent_player.velocity = Vector3(ground_velocity.x, velocity.y, ground_velocity.z)
-	parent_player.move_and_slide()
-	
+		parent_player.velocity = Vector3(ground_velocity.x,velocity.y,ground_velocity.z)
+		
+		# apply existing knockback
+		solid_tiles_manager.apply_push_velocity(delta)
 
-	var ground_speed : float = get_ground_speed()
+		# cache movement before collision
+		cache_ground_movement()
 
-	## tire mark spawner
-	tire_mark_spawner.update_tire_marks(ground_speed, delta)
-	
-	## speed cloud spawner
-	speed_cloud_spawner.update_speed_cloud(ground_speed, delta)
-	
-	### Crash Managers
-	## solid tiles
-	solid_tiles_manager.check_slide_collisions()
-	solid_tiles_manager.apply_push_velocity(delta)
+		# move player
+		parent_player.move_and_slide()
+
+		var ground_speed: float = get_ground_speed()
+
+		# tire mark spawner
+		tire_mark_spawner.update_tire_marks(ground_speed, delta)
+
+		# speed cloud spawner
+		speed_cloud_spawner.update_speed_cloud(ground_speed, delta)
+
+		# crash managers
+		solid_tiles_manager.check_slide_collisions()
 
 
 func get_ground_speed() -> float : 
 	var moved_velocity := parent_player.velocity
 	return Vector2(moved_velocity.x, moved_velocity.z).length()
+
+func cache_ground_movement() -> void:
+	cached_ground_velocity = Vector3(
+		parent_player.velocity.x,
+		0.0,
+		parent_player.velocity.z
+	)
+
+	cached_ground_speed = cached_ground_velocity.length()

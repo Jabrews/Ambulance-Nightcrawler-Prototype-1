@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dhx2gin1pa8ox"]
 
+[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_32kuq"]
 [ext_resource type="Texture2D" uid="uid://nx2o1ouqv5wv" path="res://models/props/rigid_props/un_sorted/mail_box/mail_box.png" id="1_o5s7c"]
 [ext_resource type="Texture2D" uid="uid://yo5rd5jgfy1a" path="res://models/props/rigid_props/un_sorted/mail_box/mail_box_normal.png" id="2_cm6ir"]
+[ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="3_w4ny4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lsoj2"]
 transparency = 1
@@ -19,14 +21,73 @@ material = SubResource("StandardMaterial3D_lsoj2")
 size = Vector2(8, 15)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v7qyw"]
-size = Vector3(8.230667, 13.831802, 8)
+size = Vector3(8.230667, 14.1, 14)
 
-[node name="MailBox" type="RigidBody3D" unique_id=792027808]
+[sub_resource type="Curve" id="Curve_32kuq"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_f6kqf"]
+curve = SubResource("Curve_32kuq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wxo1x"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_f6kqf")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fhap7"]
+transparency = 1
+albedo_texture = ExtResource("3_w4ny4")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_2pcc1"]
+material = SubResource("StandardMaterial3D_fhap7")
+size = Vector2(2, 2)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vkcn1"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_f6kqf")
+
+[node name="MailBox" type="RigidBody3D" unique_id=792027808 groups=["rigid_props"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_32kuq")
+prop_health = 150
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2003812402]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9877143, 0)
 mesh = SubResource("QuadMesh_njiib")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=988953507]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013114929, -1.5913315, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5500002, 0.6500001)
 shape = SubResource("BoxShape3D_v7qyw")
+
+[node name="CrashParticles" type="GPUParticles3D" parent="." unique_id=2042399177]
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_wxo1x")
+draw_pass_1 = SubResource("QuadMesh_2pcc1")
+
+[node name="BreakParticle" type="GPUParticles3D" parent="." unique_id=897863132]
+emitting = false
+amount = 30
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_vkcn1")
+draw_pass_1 = SubResource("QuadMesh_2pcc1")

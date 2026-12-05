@@ -1,8 +1,122 @@
 extends RigidBody3D
 
-@export var prop_health : int = 100
-@export var prop_mass : float = 1.0
+# components
+@onready var crash_particles: GPUParticles3D = $CrashParticles
+@onready var break_particle: GPUParticles3D = $BreakParticle
+@onready var prop_mesh: MeshInstance3D = $MeshInstance3D
+
+# rigid prop core
+@export var prop_hp: int = 1
+
+# impact config
+const MIN_IMPACT_SPEED: float = 30.0
+const PUSH_ANGLE: float = 75.0
+const PUSH_SPEED_MULTIPLIER: float = 2.5
+
+# break config
+const BREAK_DELAY: float = 0.25
+const BREAK_DURATION: float = 0.5
+
+var is_breaking: bool = false
 
 
-func apply_force_velocity(delta : float, player : CharacterBody3D) :
-	pass
+func _ready() -> void:
+	# prevent going up y
+	axis_lock_linear_y = true
+
+	# particle stuff
+	crash_particles.one_shot = true
+	break_particle.one_shot = true
+	crash_particles.emitting = false
+	break_particle.emitting = false
+	
+	# friction & bounce
+	var physics_material := PhysicsMaterial.new()
+	physics_material.bounce = 0.8
+	physics_material.friction = 0.2
+	physics_material_override = physics_material
+
+
+func _apply_force_velocity(ground_speed: float, _ground_velocity: Vector3, body_position: Vector3) -> void:
+
+	if is_breaking:
+		return
+
+	# push object away
+	push_object(ground_speed, body_position)
+
+	# ignore weak impacts
+	if ground_speed < MIN_IMPACT_SPEED:
+		return
+
+	# crash particles
+	crash_particles.restart()
+	crash_particles.emitting = true
+
+	# remove one health per hit
+	prop_hp -= 1
+
+	if prop_hp <= 0:
+		break_object()
+
+
+func push_object( ground_speed: float, body_position: Vector3) -> void:
+
+	# direction away from player
+	var push_direction := global_position - body_position
+	push_direction.y = 0.0
+
+	if push_direction.is_zero_approx():
+		push_direction = Vector3.FORWARD
+
+	push_direction = push_direction.normalized()
+
+	# randomize direction
+	var random_angle := deg_to_rad(
+		randf_range(-PUSH_ANGLE, PUSH_ANGLE)
+	)
+
+	push_direction = push_direction.rotated(
+		Vector3.UP,
+		random_angle
+	)
+
+	# launch object
+	linear_velocity = push_direction * ground_speed * PUSH_SPEED_MULTIPLIER
+
+
+func break_object() -> void:
+
+	is_breaking = true
+
+	# allow object to travel before breaking
+	await get_tree().create_timer(BREAK_DELAY).timeout
+
+	# disable physics
+	set_deferred("freeze", true)
+	set_deferred("collision_layer", 0)
+	set_deferred("collision_mask", 0)
+
+	# break particles
+	break_particle.restart()
+	break_particle.emitting = true
+
+	# shrink mesh
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_BACK)
+	tween.set_ease(Tween.EASE_IN)
+
+	tween.tween_property(
+		prop_mesh,
+		"scale",
+		Vector3.ZERO,
+		BREAK_DURATION
+	)
+
+	# wait for particles and animation
+	await break_particle.finished
+
+	if tween.is_running():
+		await tween.finished
+
+	queue_free()

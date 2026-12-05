@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_0cas5"]
 [ext_resource type="Texture2D" uid="uid://h4xabog5d0w2" path="res://models/props/rigid_props/construction/traffic_cone/traffic_cone.png" id="1_4jajo"]
 [ext_resource type="Texture2D" uid="uid://bi6csaawd2481" path="res://models/props/rigid_props/construction/traffic_cone/traffic_cone_normal.png" id="2_i8mb7"]
+[ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="4_t5o05"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0cas5"]
 
@@ -23,19 +24,77 @@ material = SubResource("StandardMaterial3D_ii6bm")
 size = Vector2(6, 8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hwvpk"]
-size = Vector3(5.662842, 8.137146, 5.663086)
+size = Vector3(5.662842, 8.137146, 8.3)
+
+[sub_resource type="Curve" id="Curve_0wnsn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_djydg"]
+curve = SubResource("Curve_0wnsn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6v7gg"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_djydg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bsn6e"]
+transparency = 1
+albedo_texture = ExtResource("4_t5o05")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_fgcxf"]
+material = SubResource("StandardMaterial3D_bsn6e")
+size = Vector2(2, 2)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t5o05"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_djydg")
 
 [node name="TrafficCone" type="RigidBody3D" unique_id=291494032 groups=["rigid_props"]]
 collision_layer = 4
-collision_mask = 3
+collision_mask = 7
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
 physics_material_override = SubResource("PhysicsMaterial_0cas5")
 script = ExtResource("1_0cas5")
-prop_mass = 0.5
+prop_health = 50
+push_multiplier = 1.5
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1663349473]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0885599, 0)
 mesh = SubResource("QuadMesh_g4vo6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=744407606]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02355957, -2.0501404, -0.072753906)
 shape = SubResource("BoxShape3D_hwvpk")
+
+[node name="CrashParticles" type="GPUParticles3D" parent="." unique_id=1845721573]
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_6v7gg")
+draw_pass_1 = SubResource("QuadMesh_fgcxf")
+
+[node name="BreakParticle" type="GPUParticles3D" parent="." unique_id=1701852071]
+emitting = false
+amount = 30
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_t5o05")
+draw_pass_1 = SubResource("QuadMesh_fgcxf")

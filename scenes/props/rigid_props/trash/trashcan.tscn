@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dju4xjkyvvktm"]
 
+[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_0wx5a"]
 [ext_resource type="Texture2D" uid="uid://cpqlhgrfl8cvv" path="res://models/props/rigid_props/trash/trash_can/trash_can_uv.png" id="1_qlnb1"]
 [ext_resource type="Texture2D" uid="uid://brolfywg4ap0e" path="res://models/props/rigid_props/trash/trash_can/trash_can_normal.png" id="2_ii6bm"]
+[ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="4_fmadi"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j7h5h"]
 transparency = 1
@@ -20,7 +22,48 @@ size = Vector2(10, 10)
 [sub_resource type="BoxShape3D" id="BoxShape3D_q782p"]
 size = Vector3(8, 10.386719, 8)
 
-[node name="Trashcan" type="RigidBody3D" unique_id=90526294]
+[sub_resource type="Curve" id="Curve_na6mf"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_72k54"]
+curve = SubResource("Curve_na6mf")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r0uvo"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_72k54")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mcw8c"]
+transparency = 1
+albedo_texture = ExtResource("4_fmadi")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_160jj"]
+material = SubResource("StandardMaterial3D_mcw8c")
+size = Vector2(2, 2)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_80pe7"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_72k54")
+
+[node name="Trashcan" type="RigidBody3D" unique_id=90526294 groups=["rigid_props"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_0wx5a")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1720659214]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9877143, 0)
@@ -29,3 +72,21 @@ mesh = SubResource("QuadMesh_q782p")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1400374482]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8066406, 0)
 shape = SubResource("BoxShape3D_q782p")
+
+[node name="CrashParticles" type="GPUParticles3D" parent="." unique_id=1297193976 groups=["rigid_props"]]
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_r0uvo")
+draw_pass_1 = SubResource("QuadMesh_160jj")
+
+[node name="BreakParticle" type="GPUParticles3D" parent="." unique_id=1285896715 groups=["rigid_props"]]
+emitting = false
+amount = 30
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_80pe7")
+draw_pass_1 = SubResource("QuadMesh_160jj")
