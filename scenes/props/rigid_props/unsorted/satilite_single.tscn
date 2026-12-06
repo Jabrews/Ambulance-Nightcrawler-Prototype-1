@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_sj0gt"]
 [ext_resource type="Texture2D" uid="uid://dmmxas1mt4eii" path="res://models/props/rigid_props/un_sorted/satilite_single/satilite_single_normal.png" id="2_flsf6"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="3_k8npn"]
+[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/props/rigid_props/detect_collision.gd" id="5_qk5p2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_srxpd"]
 transparency = 1
@@ -61,11 +62,13 @@ initial_velocity_max = 5.0
 gravity = Vector3(0, 5, 0)
 scale_curve = SubResource("CurveTexture_qk5p2")
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_xg7ap"]
+radius = 6.864
+
 [node name="SatiliteSingle" type="RigidBody3D" unique_id=1772405465 groups=["rigid_props"]]
 collision_layer = 4
 collision_mask = 7
 script = ExtResource("1_sj0gt")
-prop_health = 150
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=883845357]
 mesh = SubResource("QuadMesh_5lwe4")
@@ -90,3 +93,12 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_cj4sj")
 draw_pass_1 = SubResource("QuadMesh_tr8mf")
+
+[node name="DetectCollision" type="Area3D" parent="." unique_id=1566629258]
+collision_layer = 0
+collision_mask = 4
+monitoring = false
+script = ExtResource("5_qk5p2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectCollision" unique_id=551019185]
+shape = SubResource("SphereShape3D_xg7ap")

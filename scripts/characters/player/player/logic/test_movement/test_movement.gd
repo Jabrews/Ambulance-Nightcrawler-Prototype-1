@@ -101,3 +101,9 @@ func cache_ground_movement() -> void:
 	)
 
 	cached_ground_speed = cached_ground_velocity.length()
+
+func reduce_ground_speed(amount: float) -> void:
+	amount = clampf(amount, 0.0, 1.0)
+
+	parent_player.velocity.x *= 1.0 - amount
+	parent_player.velocity.z *= 1.0 - amount

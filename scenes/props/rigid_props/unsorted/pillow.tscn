@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://rmbe752mb0ps"]
+
+[ext_resource type="Texture2D" uid="uid://o3jg5dkvps30" path="res://models/props/rigid_props/un_sorted/pillow/pillow.png" id="1_5b310"]
+[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_uxw7v"]
+[ext_resource type="Texture2D" uid="uid://cjr7w3bdt5c7q" path="res://models/props/rigid_props/un_sorted/pillow/pillow_normal.png" id="2_uxw7v"]
+[ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="3_nswb7"]
+[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/props/rigid_props/detect_collision.gd" id="4_a0rn4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ii6bm"]
+transparency = 1
+albedo_color = Color(0.76240396, 0.7624036, 0.7624038, 1)
+albedo_texture = ExtResource("1_5b310")
+metallic_specular = 0.0
+normal_enabled = true
+normal_texture = ExtResource("2_uxw7v")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_8rmh7"]
+material = SubResource("StandardMaterial3D_ii6bm")
+size = Vector2(5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oat5b"]
+size = Vector3(4.6, 3.9, 4)
+
+[sub_resource type="Curve" id="Curve_f2oog"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_hacdv"]
+curve = SubResource("Curve_f2oog")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_l4hr6"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_hacdv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y8cmq"]
+transparency = 1
+albedo_texture = ExtResource("3_nswb7")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_e8r6g"]
+material = SubResource("StandardMaterial3D_y8cmq")
+size = Vector2(2, 2)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_udfp7"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_hacdv")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_i2xrl"]
+radius = 6.864
+
+[node name="Pillow" type="RigidBody3D" unique_id=339688210 groups=["rigid_props"]]
+collision_layer = 4
+collision_mask = 7
+axis_lock_linear_y = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+script = ExtResource("1_uxw7v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1220811507]
+mesh = SubResource("QuadMesh_8rmh7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=124037547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, -0.049999952, 0)
+shape = SubResource("BoxShape3D_oat5b")
+
+[node name="CrashParticles" type="GPUParticles3D" parent="." unique_id=932073045 groups=["rigid_props"]]
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_l4hr6")
+draw_pass_1 = SubResource("QuadMesh_e8r6g")
+
+[node name="BreakParticle" type="GPUParticles3D" parent="." unique_id=2134485814 groups=["rigid_props"]]
+emitting = false
+amount = 30
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_udfp7")
+draw_pass_1 = SubResource("QuadMesh_e8r6g")
+
+[node name="DetectCollision" type="Area3D" parent="." unique_id=138309377]
+collision_layer = 0
+collision_mask = 4
+monitoring = false
+script = ExtResource("4_a0rn4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectCollision" unique_id=262557733]
+shape = SubResource("SphereShape3D_i2xrl")

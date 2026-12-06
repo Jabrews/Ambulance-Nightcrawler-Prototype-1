@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_o41bo"]
 [ext_resource type="Texture2D" uid="uid://5komfr3f24j0" path="res://models/props/rigid_props/un_sorted/bikes/bike_normal.png" id="2_hydds"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="4_h6o44"]
+[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/props/rigid_props/detect_collision.gd" id="5_h6o44"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w60f4"]
 transparency = 1
@@ -60,12 +61,13 @@ initial_velocity_max = 5.0
 gravity = Vector3(0, 5, 0)
 scale_curve = SubResource("CurveTexture_dv60p")
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_qml1a"]
+radius = 6.864
+
 [node name="Bike1" type="RigidBody3D" unique_id=128433951 groups=["rigid_props"]]
 collision_layer = 4
 collision_mask = 7
 script = ExtResource("1_o41bo")
-prop_health = 150
-prop_mass = 0.7
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=575038347]
 mesh = SubResource("QuadMesh_o41bo")
@@ -90,3 +92,12 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_d7nk0")
 draw_pass_1 = SubResource("QuadMesh_uki5g")
+
+[node name="DetectCollision" type="Area3D" parent="." unique_id=1915143459]
+collision_layer = 0
+collision_mask = 4
+monitoring = false
+script = ExtResource("5_h6o44")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectCollision" unique_id=762636545]
+shape = SubResource("SphereShape3D_qml1a")

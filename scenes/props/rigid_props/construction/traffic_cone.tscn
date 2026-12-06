@@ -4,12 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://h4xabog5d0w2" path="res://models/props/rigid_props/construction/traffic_cone/traffic_cone.png" id="1_4jajo"]
 [ext_resource type="Texture2D" uid="uid://bi6csaawd2481" path="res://models/props/rigid_props/construction/traffic_cone/traffic_cone_normal.png" id="2_i8mb7"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="4_t5o05"]
+[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/props/rigid_props/detect_collision.gd" id="5_0wnsn"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0cas5"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ii6bm"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wnsn"]
 transparency = 1
-albedo_color = Color(0.85, 0.7055, 0.85, 1)
 albedo_texture = ExtResource("1_4jajo")
 metallic_specular = 0.0
 normal_enabled = true
@@ -20,7 +20,7 @@ billboard_mode = 1
 billboard_keep_scale = true
 
 [sub_resource type="QuadMesh" id="QuadMesh_g4vo6"]
-material = SubResource("StandardMaterial3D_ii6bm")
+material = SubResource("StandardMaterial3D_0wnsn")
 size = Vector2(6, 8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hwvpk"]
@@ -30,7 +30,7 @@ size = Vector3(5.662842, 8.137146, 8.3)
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_djydg"]
+[sub_resource type="CurveTexture" id="CurveTexture_6v7gg"]
 curve = SubResource("Curve_0wnsn")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6v7gg"]
@@ -41,9 +41,9 @@ spread = 180.0
 initial_velocity_min = 1.0
 initial_velocity_max = 5.0
 gravity = Vector3(0, 0, 0)
-scale_curve = SubResource("CurveTexture_djydg")
+scale_curve = SubResource("CurveTexture_6v7gg")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bsn6e"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fgcxf"]
 transparency = 1
 albedo_texture = ExtResource("4_t5o05")
 texture_filter = 0
@@ -51,7 +51,7 @@ billboard_mode = 1
 billboard_keep_scale = true
 
 [sub_resource type="QuadMesh" id="QuadMesh_fgcxf"]
-material = SubResource("StandardMaterial3D_bsn6e")
+material = SubResource("StandardMaterial3D_fgcxf")
 size = Vector2(2, 2)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t5o05"]
@@ -62,7 +62,10 @@ spread = 180.0
 initial_velocity_min = 1.0
 initial_velocity_max = 5.0
 gravity = Vector3(0, 5, 0)
-scale_curve = SubResource("CurveTexture_djydg")
+scale_curve = SubResource("CurveTexture_6v7gg")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6v7gg"]
+radius = 6.864
 
 [node name="TrafficCone" type="RigidBody3D" unique_id=291494032 groups=["rigid_props"]]
 collision_layer = 4
@@ -72,8 +75,6 @@ axis_lock_angular_y = true
 axis_lock_angular_z = true
 physics_material_override = SubResource("PhysicsMaterial_0cas5")
 script = ExtResource("1_0cas5")
-prop_health = 50
-push_multiplier = 1.5
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1663349473]
 mesh = SubResource("QuadMesh_g4vo6")
@@ -98,3 +99,12 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_t5o05")
 draw_pass_1 = SubResource("QuadMesh_fgcxf")
+
+[node name="DetectCollision" type="Area3D" parent="." unique_id=2052552226]
+collision_layer = 0
+collision_mask = 4
+monitoring = false
+script = ExtResource("5_0wnsn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectCollision" unique_id=205692536]
+shape = SubResource("SphereShape3D_6v7gg")

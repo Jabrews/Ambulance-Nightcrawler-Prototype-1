@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://dejgbswyl0w1t" path="res://scripts/characters/player/player/logic/traction_material_manager.gd" id="6_bsn6e"]
 [ext_resource type="Script" uid="uid://ry2km3qwgxie" path="res://scripts/characters/player/player/logic/crash_managers/rigid_props_manager.gd" id="6_ykrpk"]
 [ext_resource type="Script" uid="uid://paqe2vjd2lxv" path="res://scripts/characters/player/player/logic/crash_managers/solid_tiles_manager.gd" id="7_blysn"]
+[ext_resource type="Script" uid="uid://xlq04c60kfg3" path="res://scripts/characters/player/player/logic/crash_managers/physic_break_props_manager.gd" id="7_i1nod"]
 [ext_resource type="Texture2D" uid="uid://b3afychu6puxj" path="res://models/test_ambulance/test_ambulance-export.png" id="7_mk55u"]
 [ext_resource type="Texture2D" uid="uid://rap8o5rx1hdq" path="res://models/test_ambulance/speed_cloud/speed_cloud_1.png" id="8_djydg"]
 [ext_resource type="Script" uid="uid://cotmhrvye25gl" path="res://scripts/characters/player/player/camera.gd" id="11_hv5x3"]
@@ -66,7 +67,7 @@ size = Vector2(2, 2)
 size = Vector3(5, 5, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hv5x3"]
-size = Vector3(10.769215, 10.6, 5.4709473)
+size = Vector3(9.965497, 10.6, 5.4709473)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7uws0"]
 size = Vector3(11.091019, 10.6, 20.847656)
@@ -78,6 +79,16 @@ metallic_specular = 0.0
 normal_enabled = true
 normal_texture = ExtResource("4_hss88")
 texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ykrpk"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 0.27450982)
+albedo_texture = ExtResource("3_686vu")
+metallic_specular = 0.0
+normal_enabled = true
+normal_texture = ExtResource("4_hss88")
+texture_filter = 0
+stencil_flags = 2
 
 [node name="Player" type="CharacterBody3D" unique_id=550118187 groups=["player"]]
 collision_layer = 2
@@ -118,6 +129,9 @@ script = ExtResource("7_blysn")
 
 [node name="RigidPropsManager" type="Node" parent="Logic/CrashManagers" unique_id=626433601]
 script = ExtResource("6_ykrpk")
+
+[node name="PhysicBreakPropsManager" type="Node" parent="Logic/CrashManagers" unique_id=1487270059]
+script = ExtResource("7_i1nod")
 
 [node name="TestCamera" type="Node" parent="Logic" unique_id=2015927942]
 script = ExtResource("3_qd3e3")
@@ -258,10 +272,10 @@ shape = SubResource("BoxShape3D_blysn")
 
 [node name="CrashDetect" type="Area3D" parent="DetectAreas" unique_id=61588554]
 collision_layer = 0
-collision_mask = 5
+collision_mask = 13
 
 [node name="CollBox" type="CollisionShape3D" parent="DetectAreas/CrashDetect" unique_id=2121683090]
-transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -0.053967193, 4.8, -10.895928)
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -0.0992541, 4.8, -10.895928)
 shape = SubResource("BoxShape3D_hv5x3")
 debug_color = Color(0.7477156, 0.45991325, 7.70092e-07, 0.41960785)
 
@@ -278,6 +292,16 @@ script = ExtResource("11_hv5x3")
 [node name="TestAmbulance" type="Sprite3D" parent="." unique_id=1030641594]
 transform = Transform3D(9.075, 0, 0, 0, -3.9668083e-07, 9.075, 0, -9.075, -3.9668083e-07, 0, 5.100444, -2.3267994)
 material_override = SubResource("StandardMaterial3D_686vu")
+shaded = true
+alpha_antialiasing_mode = 1
+texture_filter = 0
+texture = ExtResource("7_mk55u")
+
+[node name="Shadow" type="Sprite3D" parent="." unique_id=83118114]
+transform = Transform3D(9.075, 0, 0, 0, -3.9668083e-07, 9.075, 0, -9.075, -3.9668083e-07, 0, 5, -2.327)
+material_override = SubResource("StandardMaterial3D_ykrpk")
+modulate = Color(0, 0, 0, 1)
+pixel_size = 0.0115
 shaded = true
 alpha_antialiasing_mode = 1
 texture_filter = 0

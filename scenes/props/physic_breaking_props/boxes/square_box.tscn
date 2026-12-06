@@ -1,0 +1,102 @@
+[gd_scene format=4 uid="uid://dvmrhxds6b178"]
+
+[ext_resource type="Texture2D" uid="uid://c7hy5aunqj2fd" path="res://models/props/physic_breaking_props/boxes/square_box/square_box_SquareBox_uv-export.png" id="1_l8win"]
+[ext_resource type="Script" uid="uid://uagwtrqldjuq" path="res://scripts/props/physic_breaking_props/box/box.gd" id="1_lxpgt"]
+[ext_resource type="Texture2D" uid="uid://bladx1gwduuq7" path="res://models/props/physic_breaking_props/boxes/square_box/square_box_SquareBox_uv_normal.png" id="2_xkqac"]
+[ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="5_xs8ff"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gpcx8"]
+size = Vector3(6, 6, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3xegk"]
+resource_name = "Material"
+cull_mode = 2
+albedo_texture = ExtResource("1_l8win")
+normal_enabled = true
+normal_texture = ExtResource("2_xkqac")
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_cbkeq"]
+_surfaces = [{
+"aabb": AABB(-2.968806, 0, -2.968806, 5.937612, 5.937612, 5.937612),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("CAACAAEAAAABAAIAAAADAAEAAwAIAAEACQAAAAIAAwAAAAkACAAKAAIACQACAAoAAwALAAgAAwAJAAsACwAEAAgABAAKAAgACwAHAAQABAAGAAoABwAGAAQABQAJAAoACwAJAAUABQAKAAYACwAFAAcABwAFAAYA"),
+"lods": [0.00084454904, PackedByteArray("AAABAAIAAAADAAEABAACAAEABQAAAAIABAAGAAIABQACAAYABwAGAAQABwAFAAYABwAEAAEABwAAAAUAAwAHAAEAAwAAAAcA")],
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAP9///8AAAAA/38AAP//AAD/f/////8AAP9/AAAAAAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_u2slr"]
+resource_name = "square_box_Cube"
+_surfaces = [{
+"aabb": AABB(-2.968806, 0, -2.968806, 5.937612, 5.937612, 5.937612),
+"attribute_data": PackedByteArray("DIAGAP7/+H///wYADID4fwYA+H/4fwYABgAGAPh/+H8MgPJ//v8AAP7/8n8MgAAA+H////h/DIAGAAyABgD///h/+P8GAAaA+H8GgAYA+P8MgP7//v8MgP7///8MgAyABcD+/wXADID/P/j//z8GgP8/+H//PwYA/z////8/DIA="),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("GAAVABYAGAAZABUAFAAZABgAFAAXABkAGgARABsAGgATABEAEAAaABsAEAAbABIAAAABAAIAAAADAAEAHAAGAAQAHAAdAAYABwAdABwABwAFAB0ACAAJAAoACAALAAkAHgANAB8AHgAMAA0ADwAeAB8ADwAfAA4A"),
+"lods": [0.00084454904, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABwAFAAQACAAJAAoACAALAAkADAANAA4ADwAMAA4AEAARABIAEAATABEAFAAVABYAFAAXABUA")],
+"material": SubResource("StandardMaterial3D_3xegk"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 32,
+"vertex_data": PackedByteArray("AAAAAP//qioAAP//AACqKgAA/////6oqAAAAAAAAqir//wAAAAAAAAAAAAD//wAA//8AAP//AAAAAAAAAAAAAP//AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAAAAAAD/////AAAAAAAA//8AAAAAAAAAAAAAAAD//wAA//8AgAAA/////wCA////////AIAAAAAA//8AgP////8AAP//AAD///////8AAP//AAD//////////////3///wAA////f/////////9/AAD//wCA/3//////AID/fwAAAAAAAP9/AAD//wAA/38AAAAAAAD/f///AAAAAFTVVNVU1VTVVNVU1VTVVNX/f/8//3//P/9//z//f/8/qiqqKqoqqiqqKqoqqiqqKv///3////9/////f////3//f////3////9/////f////3//v/9//7//f/+//3//v/9//7//f/+//3////9/////f/8//3//P////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_cbkeq")
+
+[sub_resource type="Curve" id="Curve_k4pah"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_lxpgt"]
+curve = SubResource("Curve_k4pah")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uol1h"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_lxpgt")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k56kp"]
+transparency = 1
+albedo_texture = ExtResource("5_xs8ff")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_5j8rx"]
+material = SubResource("StandardMaterial3D_k56kp")
+size = Vector2(3, 3)
+
+[node name="SquareBox" type="RigidBody3D" unique_id=1592777658 groups=["physic_breaking_prop"]]
+collision_layer = 8
+collision_mask = 15
+script = ExtResource("1_lxpgt")
+break_delay = 0.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=449665444]
+shape = SubResource("BoxShape3D_gpcx8")
+
+[node name="BoxMesh" type="MeshInstance3D" parent="." unique_id=1122229744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.968806, 0)
+mesh = SubResource("ArrayMesh_u2slr")
+
+[node name="BreakParticle" type="GPUParticles3D" parent="." unique_id=647153662]
+emitting = false
+amount = 40
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_uol1h")
+draw_pass_1 = SubResource("QuadMesh_5j8rx")

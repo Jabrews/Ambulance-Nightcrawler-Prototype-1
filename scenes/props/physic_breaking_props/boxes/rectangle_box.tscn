@@ -1,0 +1,104 @@
+[gd_scene format=4 uid="uid://dipn83hpabjkv"]
+
+[ext_resource type="Script" uid="uid://uagwtrqldjuq" path="res://scripts/props/physic_breaking_props/box/box.gd" id="1_gyx5r"]
+[ext_resource type="Texture2D" uid="uid://bp2w4llyv7vls" path="res://models/props/physic_breaking_props/boxes/rectangle_box/rectangle_box_RectangleBox_uv.png" id="1_mnst1"]
+[ext_resource type="Texture2D" uid="uid://rxpffjxe4mv1" path="res://models/props/physic_breaking_props/boxes/rectangle_box/RectangleBox_uv_normal.png" id="2_l2dfg"]
+[ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="4_82nv3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5q7de"]
+resource_name = "Material"
+cull_mode = 2
+albedo_texture = ExtResource("1_mnst1")
+roughness = 0.5
+normal_enabled = true
+normal_texture = ExtResource("2_l2dfg")
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_i0cjn"]
+_surfaces = [{
+"aabb": AABB(-3, 0, -2.3, 6, 4, 4.6),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("CAABAAkAAwAJAAEACAAAAAEABQADAAEABQABAAAACgADAAUAAwAKAAkACwAFAAAACwAAAAgACgAFAAsABgALAAgACgACAAkABwAKAAsACgAHAAIABwALAAYABAAJAAIABwAEAAIABAAIAAkABwAGAAQABgAIAAQA"),
+"lods": [0.0014397481, PackedByteArray("AAABAAIAAwACAAEABAAAAAIABQADAAEABQABAAAABgAAAAQABgAFAAAABwAEAAIABwAGAAQAAwAHAAIABwAFAAYABwADAAUA")],
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("////////AAAAAP////8AAAAA//8AAAAAAAAAAP//AAD/////AAAAAP//AAD//wAA//8AAAAAAAAAAAAAAAAAAP//////fwAAAAD///9/AAAAAAAA/38AAP//AAD/fwAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_l2dfg"]
+resource_name = "rectangle_box_Cube"
+_surfaces = [{
+"aabb": AABB(-3, 0, -2.3, 6, 4, 4.6),
+"attribute_data": PackedByteArray("DgDw/w4Au4smWbuLJlnw/w4AnouHTWgXh02eiw4AaBc5m4YyOZuei7Lonouy6IYyAABoF3lNnot5TWgXAACei3ey8P/w/9im8P/w/3ey2KZasruLQlnw/1qy8P9CWbuLmizw/5osu4s5mxJfsugSX86Fu4vOhfD/d7Jk0/D/ZNM="),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("GAABABkAGAAAAAEAAwAYABkAAwAZAAIABAAFAAYABAAHAAUAGgAKABsAGgAJAAoACAAaABsACAAbAAsAHAAVAB0AHAAXABUAFAAcAB0AFAAdABYAHgARAB8AHgATABEAEAAeAB8AEAAfABIADAANAA4ADAAPAA0A"),
+"lods": [0.0014397481, PackedByteArray("AAABAAIAAwAAAAIABAAFAAYABAAHAAUACAAJAAoACAAKAAsADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA")],
+"material": SubResource("StandardMaterial3D_5q7de"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 32,
+"vertex_data": PackedByteArray("////////VNUAAP////9U1QAA//8AAFTV/////wAAVNX//wAA////vwAA//////+//////////78AAAAA////vwAAAAD//6oqAAAAAAAAqioAAP//AACqKgAA/////6oqAAAAAAAAAAD/////AAAAAAAA//8AAAAA//8AAAAAAAD//wAAAABU1f///////1TV/////wAAVNX//wAA//9U1QAAAAAAAKoq//8AAP//qir//wAAAACqKgAAAAD//6oq//////9/VNUAAP///39U1QAAAAD/f6oqAAD///9/qioAAAAA/3+qKv//AAD/f6oq//8AAP9/VNX//////39U1VTVqipU1aoqVNWqKlTVqir/////////////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoqVFVUVVRVVFVUVVRVVFVUVVTVqipU1aoqVNVU1VTVVNVUVVRVVFVUVaoqqiqqKqoq")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_i0cjn")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l2dfg"]
+size = Vector3(6, 4, 4.6)
+
+[sub_resource type="Curve" id="Curve_hkwlj"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_f6kqf"]
+curve = SubResource("Curve_hkwlj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0365d"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_f6kqf")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fhap7"]
+transparency = 1
+albedo_texture = ExtResource("4_82nv3")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_hijje"]
+material = SubResource("StandardMaterial3D_fhap7")
+size = Vector2(3, 3)
+
+[node name="RectangleBox" type="RigidBody3D" unique_id=1861881193 groups=["physic_breaking_prop"]]
+collision_layer = 8
+collision_mask = 15
+script = ExtResource("1_gyx5r")
+break_delay = null
+
+[node name="BoxMesh" type="MeshInstance3D" parent="." unique_id=939311386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+mesh = SubResource("ArrayMesh_l2dfg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=447387017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -2.3841858e-07)
+shape = SubResource("BoxShape3D_l2dfg")
+
+[node name="BreakParticle" type="GPUParticles3D" parent="." unique_id=533923176]
+emitting = false
+amount = 30
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_0365d")
+draw_pass_1 = SubResource("QuadMesh_hijje")

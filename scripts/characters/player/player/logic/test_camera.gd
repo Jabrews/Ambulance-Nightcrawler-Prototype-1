@@ -12,6 +12,7 @@ enum ZoomState {
 
 @export var min_scale_in_fov: float = 55.0
 @export var default_fov: float = 60.0
+#@export var default_fov: float = 20.0
 @export var max_scale_out_fov: float = 80.0
 @export var top_speed_fov: float = 85.0
 

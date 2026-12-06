@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bd31k6r3mkpt5" path="res://models/props/rigid_props/trash/trash_bag_single/trash_bag_single.png" id="1_ne5hg"]
 [ext_resource type="Texture2D" uid="uid://c1kejbyabu545" path="res://models/props/rigid_props/trash/trash_bag_single/trash_bag_single_normal.png" id="2_rd852"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="3_esfb8"]
+[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/props/rigid_props/detect_collision.gd" id="5_hacdv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ii6bm"]
 transparency = 1
@@ -60,6 +61,9 @@ initial_velocity_max = 5.0
 gravity = Vector3(0, 5, 0)
 scale_curve = SubResource("CurveTexture_hacdv")
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_oy02n"]
+radius = 6.864
+
 [node name="TrashBagSingle" type="RigidBody3D" unique_id=595877373 groups=["rigid_props"]]
 collision_layer = 4
 collision_mask = 7
@@ -89,3 +93,12 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_n66g1")
 draw_pass_1 = SubResource("QuadMesh_fw6gw")
+
+[node name="DetectCollision" type="Area3D" parent="." unique_id=1198209764]
+collision_layer = 0
+collision_mask = 4
+monitoring = false
+script = ExtResource("5_hacdv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectCollision" unique_id=723614911]
+shape = SubResource("SphereShape3D_oy02n")

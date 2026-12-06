@@ -4,10 +4,10 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_u7n8c"]
 shader = ExtResource("1_u7n8c")
-shader_parameter/darkness_start = 0.65
+shader_parameter/darkness_start = 0.735
 shader_parameter/darkness_end = 0.25
 shader_parameter/pattern_scale = 1.0
-shader_parameter/strength = 0.4
+shader_parameter/strength = 0.8
 
 [node name="Ui" type="Control" unique_id=1536175001]
 layout_mode = 3

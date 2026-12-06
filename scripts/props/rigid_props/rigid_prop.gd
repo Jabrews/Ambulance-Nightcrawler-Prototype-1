@@ -4,18 +4,21 @@ extends RigidBody3D
 @onready var crash_particles: GPUParticles3D = $CrashParticles
 @onready var break_particle: GPUParticles3D = $BreakParticle
 @onready var prop_mesh: MeshInstance3D = $MeshInstance3D
+# detect collision
+@onready var detect_collision_area : Area3D = $DetectCollision
+@onready var detect_collision_shape : CollisionShape3D = $DetectCollision/CollisionShape3D
 
 # rigid prop core
 @export var prop_hp: int = 1
 
 # impact config
-const MIN_IMPACT_SPEED: float = 30.0
+const MIN_IMPACT_SPEED: float = 25.0
 const PUSH_ANGLE: float = 75.0
-const PUSH_SPEED_MULTIPLIER: float = 2.5
+const PUSH_SPEED_MULTIPLIER: float = 1.5
 
 # break config
-const BREAK_DELAY: float = 0.25
-const BREAK_DURATION: float = 0.5
+const BREAK_DELAY: float = 0.6
+const BREAK_DURATION: float = 0.3
 
 var is_breaking: bool = false
 
@@ -35,15 +38,20 @@ func _ready() -> void:
 	physics_material.bounce = 0.8
 	physics_material.friction = 0.2
 	physics_material_override = physics_material
+	
+	var sphere := detect_collision_shape.shape as SphereShape3D
+	sphere.radius = 8.0
 
 
-func _apply_force_velocity(ground_speed: float, _ground_velocity: Vector3, body_position: Vector3) -> void:
+func _apply_force_velocity(ground_speed: float, ground_velocity: Vector3, body_position: Vector3) -> void:
 
 	if is_breaking:
 		return
 
 	# push object away
 	push_object(ground_speed, body_position)
+
+	detect_collision_area._activate(ground_speed, ground_velocity, body_position)
 
 	# ignore weak impacts
 	if ground_speed < MIN_IMPACT_SPEED:
@@ -85,6 +93,7 @@ func push_object( ground_speed: float, body_position: Vector3) -> void:
 	linear_velocity = push_direction * ground_speed * PUSH_SPEED_MULTIPLIER
 
 
+
 func break_object() -> void:
 
 	is_breaking = true
@@ -114,9 +123,6 @@ func break_object() -> void:
 	)
 
 	# wait for particles and animation
-	await break_particle.finished
-
-	if tween.is_running():
-		await tween.finished
+	await get_tree().create_timer(1.0).timeout
 
 	queue_free()

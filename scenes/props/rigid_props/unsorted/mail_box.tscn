@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://nx2o1ouqv5wv" path="res://models/props/rigid_props/un_sorted/mail_box/mail_box.png" id="1_o5s7c"]
 [ext_resource type="Texture2D" uid="uid://yo5rd5jgfy1a" path="res://models/props/rigid_props/un_sorted/mail_box/mail_box_normal.png" id="2_cm6ir"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="3_w4ny4"]
+[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/props/rigid_props/detect_collision.gd" id="5_f6kqf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lsoj2"]
 transparency = 1
@@ -61,11 +62,13 @@ initial_velocity_max = 5.0
 gravity = Vector3(0, 5, 0)
 scale_curve = SubResource("CurveTexture_f6kqf")
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_wxo1x"]
+radius = 6.864
+
 [node name="MailBox" type="RigidBody3D" unique_id=792027808 groups=["rigid_props"]]
 collision_layer = 4
 collision_mask = 7
 script = ExtResource("1_32kuq")
-prop_health = 150
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2003812402]
 mesh = SubResource("QuadMesh_njiib")
@@ -91,3 +94,12 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_vkcn1")
 draw_pass_1 = SubResource("QuadMesh_2pcc1")
+
+[node name="DetectCollision" type="Area3D" parent="." unique_id=265582484]
+collision_layer = 0
+collision_mask = 4
+monitoring = false
+script = ExtResource("5_f6kqf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectCollision" unique_id=1288764342]
+shape = SubResource("SphereShape3D_wxo1x")

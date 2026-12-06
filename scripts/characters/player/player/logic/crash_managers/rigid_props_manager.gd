@@ -52,7 +52,6 @@ func _handle_crash_detect_body_entered(body: Node3D) -> void:
 
 
 func _handle_crash_detect_body_exited(body: Node3D) -> void:
-
 	overlapping_props.erase(body)
 
 
@@ -66,5 +65,3 @@ func _handle_collision(body: Node3D) -> void:
 		ground_velocity * 2,
 		parent_player.global_position
 	)
-
-	# slow down player slightly
