@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://drgoy62cfgeeb" path="res://scripts/props/physic_breaking_props/sign/sign.gd" id="1_cyipf"]
 [ext_resource type="Texture2D" uid="uid://cy84q8di2gk3a" path="res://models/props/physic_breaking_props/signs/pole/pole_pole_uv.png" id="1_hdbtb"]
 [ext_resource type="Texture2D" uid="uid://bvjt0wwnlkucm" path="res://models/props/physic_breaking_props/signs/pole/pole_pole_uv_normal.png" id="2_s0hx1"]
-[ext_resource type="Script" uid="uid://c7c68ih2pm2am" path="res://scripts/props/physic_breaking_props/sign/logic/initate_break.gd" id="2_wg2no"]
+[ext_resource type="Script" uid="uid://c7c68ih2pm2am" path="res://scripts/props/physic_breaking_props/reusable/initate_break.gd" id="2_wg2no"]
 [ext_resource type="Texture2D" uid="uid://dtvhkcv4lw500" path="res://models/props/physic_breaking_props/signs/plates/stop_sign/stop_sign.png" id="3_arpcc"]
 [ext_resource type="Texture2D" uid="uid://brc3tdkxx3rui" path="res://models/props/physic_breaking_props/signs/plates/stop_sign/stop_sign_normal.png" id="4_cyipf"]
 
@@ -82,9 +82,10 @@ script = ExtResource("1_cyipf")
 
 [node name="Logic" type="Node" parent="." unique_id=1045252131]
 
-[node name="InitateBreak" type="Node" parent="Logic" unique_id=2119914849]
+[node name="InitateBreak" type="Node" parent="Logic" unique_id=2119914849 node_paths=PackedStringArray("parent_body", "meshes")]
 script = ExtResource("2_wg2no")
-shrink_duration = 0.5
+parent_body = NodePath("../..")
+meshes = [NodePath("../../Pole/Cube"), NodePath("../../Plate/MeshInstance3D")]
 
 [node name="BreakDuration" type="Timer" parent="Logic/InitateBreak" unique_id=1413307419]
 wait_time = 5.0

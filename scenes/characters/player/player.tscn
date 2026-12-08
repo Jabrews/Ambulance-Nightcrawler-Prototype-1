@@ -67,10 +67,10 @@ size = Vector2(2, 2)
 size = Vector3(5, 5, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hv5x3"]
-size = Vector3(9.965497, 10.6, 5.4709473)
+size = Vector3(9.965497, 10.6, 22.834595)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7uws0"]
-size = Vector3(11.091019, 10.6, 20.847656)
+size = Vector3(11.091019, 10.6, 20.395264)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_686vu"]
 transparency = 1
@@ -92,6 +92,7 @@ stencil_flags = 2
 
 [node name="Player" type="CharacterBody3D" unique_id=550118187 groups=["player"]]
 collision_layer = 2
+collision_mask = 9
 wall_min_slide_angle = 1.5707964
 script = ExtResource("1_7uws0")
 
@@ -275,12 +276,12 @@ collision_layer = 0
 collision_mask = 13
 
 [node name="CollBox" type="CollisionShape3D" parent="DetectAreas/CrashDetect" unique_id=2121683090]
-transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -0.0992541, 4.8, -10.895928)
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -0.0992541, 4.8, -3.283621)
 shape = SubResource("BoxShape3D_hv5x3")
 debug_color = Color(0.7477156, 0.45991325, 7.70092e-07, 0.41960785)
 
 [node name="CollBox" type="CollisionShape3D" parent="." unique_id=1826489303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.059440613, 4.8, -2.4647217)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.059440613, 4.8, -2.2385254)
 shape = SubResource("BoxShape3D_7uws0")
 debug_color = Color(0.9940278, 0, 0.23568305, 0.41960785)
 

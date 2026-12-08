@@ -29,6 +29,8 @@
 [ext_resource type="PackedScene" uid="uid://dvmrhxds6b178" path="res://scenes/props/physic_breaking_props/boxes/square_box.tscn" id="24_fjfeh"]
 [ext_resource type="PackedScene" uid="uid://dipn83hpabjkv" path="res://scenes/props/physic_breaking_props/boxes/rectangle_box.tscn" id="26_lf3sc"]
 [ext_resource type="PackedScene" uid="uid://4waclpiq0eph" path="res://scenes/props/physic_breaking_props/mattress/mattress.tscn" id="26_m2g4t"]
+[ext_resource type="PackedScene" uid="uid://dikppa2fff7tw" path="res://scenes/props/physic_breaking_props/lamp_1/lamp_1.tscn" id="28_qsr70"]
+[ext_resource type="PackedScene" uid="uid://cuwg0avb28l02" path="res://scenes/props/physic_breaking_props/plastic_barrier/plastic_barrier.tscn" id="29_xl3jb"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_h35hl"]
 data = PackedVector3Array(16, 213.5, -15.985001, -16, 213.5, 15.985001, -16, 213.5, -15.985001, 16, 213.5, -15.985001, 16, 213.5, 15.985001, -16, 213.5, 15.985001, 16, 0, 15.985001, -16, 213.5, 15.985001, 16, 213.5, 15.985001, 16, 0, 15.985001, -16, 0, 15.985001, -16, 213.5, 15.985001, -16, 0, 15.985001, -16, 213.5, -15.985001, -16, 213.5, 15.985001, -16, 0, 15.985001, -16, 0, -15.985001, -16, 213.5, -15.985001, -16, 0, -15.985001, 16, 0, 15.985001, 16, 0, -15.985001, -16, 0, -15.985001, -16, 0, 15.985001, 16, 0, 15.985001, 16, 0, -15.985001, 16, 213.5, 15.985001, 16, 213.5, -15.985001, 16, 0, -15.985001, 16, 0, 15.985001, 16, 213.5, 15.985001, -16, 0, -15.985001, 16, 213.5, -15.985001, -16, 213.5, -15.985001, -16, 0, -15.985001, 16, 0, -15.985001, 16, 213.5, -15.985001)
@@ -579,6 +581,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.7, -3.5, -26.2)
 
 [node name="Mattress" parent="Env/IntersectionBlock/Props/PhysicBreakingProps/Mattresses" unique_id=370144551 instance=ExtResource("26_m2g4t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62, -6.3, -33.9)
+
+[node name="Lamp1" type="Node3D" parent="Env/IntersectionBlock/Props/PhysicBreakingProps" unique_id=263389472]
+
+[node name="Lamp1" parent="Env/IntersectionBlock/Props/PhysicBreakingProps/Lamp1" unique_id=1957952245 instance=ExtResource("28_qsr70")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.8, 0, 25)
+
+[node name="Lamp2" parent="Env/IntersectionBlock/Props/PhysicBreakingProps/Lamp1" unique_id=1726061084 instance=ExtResource("28_qsr70")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.8, 0, -26.900002)
+
+[node name="Lamp3" parent="Env/IntersectionBlock/Props/PhysicBreakingProps/Lamp1" unique_id=1503447809 instance=ExtResource("28_qsr70")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.699997, 0, -26.900002)
+
+[node name="Lamp4" parent="Env/IntersectionBlock/Props/PhysicBreakingProps/Lamp1" unique_id=781867923 instance=ExtResource("28_qsr70")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.699997, 0, 24.599998)
+
+[node name="PlasticBarrier" type="Node3D" parent="Env/IntersectionBlock/Props/PhysicBreakingProps" unique_id=1672662773]
+
+[node name="PlasticBarrier" parent="Env/IntersectionBlock/Props/PhysicBreakingProps/PlasticBarrier" unique_id=1462410123 instance=ExtResource("29_xl3jb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 15)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=2015092090]
 environment = SubResource("Environment_fke1l")

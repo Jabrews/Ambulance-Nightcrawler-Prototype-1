@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://s8bm3y2ldrfb"]
+
+[ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="3_dwmer"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2fj17"]
+size = Vector3(6, 6, 6)
+
+[sub_resource type="Curve" id="Curve_owe6s"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_lxpgt"]
+curve = SubResource("Curve_owe6s")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qpam8"]
+emission_shape = 1
+emission_sphere_radius = 5.52
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_lxpgt")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k56kp"]
+transparency = 1
+albedo_texture = ExtResource("3_dwmer")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_pr7ag"]
+material = SubResource("StandardMaterial3D_k56kp")
+size = Vector2(3, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xk8aa"]
+size = Vector3(3, 6.2, 3.6)
+
+[node name="FireHydrant" type="RigidBody3D" unique_id=1592777658 groups=["physic_breaking_prop"]]
+collision_layer = 8
+collision_mask = 15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1989116748]
+shape = SubResource("BoxShape3D_2fj17")
+
+[node name="BreakParticle" type="GPUParticles3D" parent="." unique_id=193206974]
+emitting = false
+amount = 40
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_qpam8")
+draw_pass_1 = SubResource("QuadMesh_pr7ag")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1203906983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12990236, 0)
+mesh = SubResource("BoxMesh_xk8aa")

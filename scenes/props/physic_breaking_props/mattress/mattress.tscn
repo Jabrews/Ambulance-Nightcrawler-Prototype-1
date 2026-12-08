@@ -65,7 +65,7 @@ material = SubResource("StandardMaterial3D_8145h")
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_8145h"]
+[sub_resource type="CurveTexture" id="CurveTexture_chqyu"]
 curve = SubResource("Curve_pxbht")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vfd5e"]
@@ -76,9 +76,9 @@ spread = 180.0
 initial_velocity_min = 1.0
 initial_velocity_max = 5.0
 gravity = Vector3(0, 5, 0)
-scale_curve = SubResource("CurveTexture_8145h")
+scale_curve = SubResource("CurveTexture_chqyu")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pgr6x"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pxbht"]
 transparency = 1
 albedo_texture = ExtResource("5_chqyu")
 texture_filter = 0
@@ -86,7 +86,7 @@ billboard_mode = 1
 billboard_keep_scale = true
 
 [sub_resource type="QuadMesh" id="QuadMesh_qbd5l"]
-material = SubResource("StandardMaterial3D_pgr6x")
+material = SubResource("StandardMaterial3D_pxbht")
 size = Vector2(2, 2)
 
 [node name="Mattress" type="RigidBody3D" unique_id=1796005907 groups=["physic_breaking_prop"]]

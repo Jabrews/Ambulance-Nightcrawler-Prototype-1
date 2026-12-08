@@ -4,6 +4,7 @@ extends StaticBody3D
 @onready var pole_rigid_body: RigidBody3D = $Pole
 @onready var plate_rigid_body: RigidBody3D = $Plate
 @onready var plate_mesh: MeshInstance3D = $Plate/MeshInstance3D
+# helper component
 @onready var initate_break : Node = $Logic/InitateBreak
 
 var speed_reduction = 0.4
