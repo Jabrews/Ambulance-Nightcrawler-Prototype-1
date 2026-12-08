@@ -32,7 +32,8 @@
 [ext_resource type="PackedScene" uid="uid://dikppa2fff7tw" path="res://scenes/props/physic_breaking_props/lamp_1/lamp_1.tscn" id="28_qsr70"]
 [ext_resource type="PackedScene" uid="uid://cuwg0avb28l02" path="res://scenes/props/physic_breaking_props/plastic_barrier/plastic_barrier.tscn" id="29_xl3jb"]
 [ext_resource type="PackedScene" uid="uid://s8bm3y2ldrfb" path="res://scenes/props/physic_breaking_props/fire_hydrant/fire_hydrant.tscn" id="30_vch1a"]
-[ext_resource type="PackedScene" uid="uid://b2ta5o5tdqvy5" path="res://scripts/props/static_props/trash_box/trash_box.tscn" id="31_dn28p"]
+[ext_resource type="PackedScene" uid="uid://b2ta5o5tdqvy5" path="res://scenes/props/static_props/trash_box/trash_box.tscn" id="31_dn28p"]
+[ext_resource type="PackedScene" uid="uid://ckljofapop6kp" path="res://scenes/props/static_props/port_potty/port_potty.tscn" id="32_alpj0"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_h35hl"]
 data = PackedVector3Array(16, 213.5, -15.985001, -16, 213.5, 15.985001, -16, 213.5, -15.985001, 16, 213.5, -15.985001, 16, 213.5, 15.985001, -16, 213.5, 15.985001, 16, 0, 15.985001, -16, 213.5, 15.985001, 16, 213.5, 15.985001, 16, 0, 15.985001, -16, 0, 15.985001, -16, 213.5, 15.985001, -16, 0, 15.985001, -16, 213.5, -15.985001, -16, 213.5, 15.985001, -16, 0, 15.985001, -16, 0, -15.985001, -16, 213.5, -15.985001, -16, 0, -15.985001, 16, 0, 15.985001, 16, 0, -15.985001, -16, 0, -15.985001, -16, 0, 15.985001, 16, 0, 15.985001, 16, 0, -15.985001, 16, 213.5, 15.985001, 16, 213.5, -15.985001, 16, 0, -15.985001, 16, 0, 15.985001, 16, 213.5, 15.985001, -16, 0, -15.985001, 16, 213.5, -15.985001, -16, 213.5, -15.985001, -16, 0, -15.985001, 16, 0, -15.985001, 16, 213.5, -15.985001)
@@ -601,6 +602,9 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.2
 
 [node name="TrashBox" parent="Env/IntersectionBlock/Props/StaticProps" unique_id=1381746595 instance=ExtResource("31_dn28p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.100002, -2.1, -58.3)
+
+[node name="PortPotty" parent="Env/IntersectionBlock/Props/StaticProps" unique_id=1626900100 instance=ExtResource("32_alpj0")]
+transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, 42.800003, -6.1236196, -69.7)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=2015092090]
 environment = SubResource("Environment_fke1l")
