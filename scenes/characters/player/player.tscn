@@ -92,7 +92,7 @@ stencil_flags = 2
 
 [node name="Player" type="CharacterBody3D" unique_id=550118187 groups=["player"]]
 collision_layer = 2
-collision_mask = 9
+collision_mask = 25
 wall_min_slide_angle = 1.5707964
 script = ExtResource("1_7uws0")
 
@@ -273,7 +273,7 @@ shape = SubResource("BoxShape3D_blysn")
 
 [node name="CrashDetect" type="Area3D" parent="DetectAreas" unique_id=61588554]
 collision_layer = 0
-collision_mask = 13
+collision_mask = 29
 
 [node name="CollBox" type="CollisionShape3D" parent="DetectAreas/CrashDetect" unique_id=2121683090]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -0.0992541, 4.8, -3.283621)

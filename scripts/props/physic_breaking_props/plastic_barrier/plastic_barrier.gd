@@ -11,6 +11,10 @@ const MIN_IMPACT_SPEED: float = 40.0
 const PUSH_MULTIPLIER: float = 1.5
 const PUSH_ANGLE: float = 70.0
 
+# for pushing up into the air
+const UPWARD_FORCE: float = 0.5
+const ROTATION_FORCE: float = 8.0
+
 # break config
 @export var break_delay: float = 1.2
 
@@ -56,18 +60,28 @@ func push_object(
 		push_direction = Vector3.FORWARD
 
 	push_direction = push_direction.normalized()
-	
+
 	# randomize direction
 	push_direction = push_direction.rotated(
 		Vector3.UP,
 		deg_to_rad(randf_range(-PUSH_ANGLE, PUSH_ANGLE))
 	)
 
-	# launch box
+	# launch barrier
 	freeze = false
 	sleeping = false
 
 	linear_velocity = push_direction * ground_speed * PUSH_MULTIPLIER
+
+	# upward velocity
+	linear_velocity.y = ground_speed * UPWARD_FORCE
+
+	# random tumbling
+	angular_velocity = Vector3(
+		randf_range(-ROTATION_FORCE, ROTATION_FORCE),
+		randf_range(-ROTATION_FORCE, ROTATION_FORCE),
+		randf_range(-ROTATION_FORCE, ROTATION_FORCE)
+	)
 
 
 func break_object() -> void:

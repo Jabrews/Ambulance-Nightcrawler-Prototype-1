@@ -16,6 +16,10 @@ const MIN_IMPACT_SPEED: float = 25.0
 const PUSH_ANGLE: float = 75.0
 const PUSH_SPEED_MULTIPLIER: float = 1.5
 
+# friction
+@export var movement_damping: float = 2.0
+@export var rotation_damping: float = 1.0
+
 # break config
 const BREAK_DELAY: float = 0.6
 const BREAK_DURATION: float = 0.3
@@ -27,18 +31,25 @@ func _ready() -> void:
 	# prevent going up y
 	axis_lock_linear_y = true
 
+	# movement resistance
+	linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	linear_damp = movement_damping
+
+	angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	angular_damp = rotation_damping
+
 	# particle stuff
 	crash_particles.one_shot = true
 	break_particle.one_shot = true
 	crash_particles.emitting = false
 	break_particle.emitting = false
-	
+
 	# friction & bounce
 	var physics_material := PhysicsMaterial.new()
-	physics_material.bounce = 0.8
-	physics_material.friction = 0.2
+	physics_material.bounce = 0.6
+	physics_material.friction = 0.5
 	physics_material_override = physics_material
-	
+
 	var sphere := detect_collision_shape.shape as SphereShape3D
 	sphere.radius = 8.0
 

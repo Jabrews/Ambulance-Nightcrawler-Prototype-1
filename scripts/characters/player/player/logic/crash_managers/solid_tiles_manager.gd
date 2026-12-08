@@ -71,8 +71,9 @@ func _handle_collision( body: Node3D, collision_normal: Vector3 = Vector3.ZERO) 
 	if applying_knockback or not push_velocity.is_zero_approx():
 		return
 
-	if not body.is_in_group("solid_tiles"):
+	if not body.is_in_group("solid_tiles") and not body.is_in_group("static_prop"):
 		return
+
 
 	var ground_speed: float = parent_test_movement.cached_ground_speed
 
