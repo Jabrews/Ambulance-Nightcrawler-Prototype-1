@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://cuwg0avb28l02"]
 
-[ext_resource type="Texture2D" uid="uid://builpwniv4anj" path="res://models/props/physic_breaking_props/plastic_barrier/Plastic_Barrier3_PlasticBarrier_uv.png" id="1_lwfqf"]
-[ext_resource type="Script" uid="uid://d3ir1nn1hr723" path="res://scripts/props/physic_breaking_props/plastic_barrier/plastic_barrier.gd" id="1_p2v0s"]
+[ext_resource type="Texture2D" uid="uid://jfshplrardpk" path="res://models/props/physic_breaking_props/plastic_barrier/m_Plastic_Barrier_PlasticBarrier_uv.png" id="1_lwfqf"]
+[ext_resource type="Script" uid="uid://d3ir1nn1hr723" path="res://scripts/env/props/physic_breaking_props/plastic_barrier/plastic_barrier.gd" id="1_p2v0s"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="1_tho4y"]
-[ext_resource type="Texture2D" uid="uid://7qh1adatubkm" path="res://models/props/physic_breaking_props/plastic_barrier/Plastic_Barrier3_PlasticBarrier_uv_normal.png" id="2_p2v0s"]
+[ext_resource type="Texture2D" uid="uid://da58scsbtlj5c" path="res://models/props/physic_breaking_props/plastic_barrier/m_Plastic_Barrier_PlasticBarrier_uv_normal.png" id="2_p2v0s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p0cd0"]
 size = Vector3(1, 7, 12)

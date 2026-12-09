@@ -1,16 +1,16 @@
 [gd_resource type="ArrayMesh" format=4 uid="uid://u02pvofyvqip"]
 
-[ext_resource type="Texture2D" uid="uid://olc552kr7gop" path="res://models/props/physic_breaking_props/mattress/mattress_uv-export.png" id="1_f63xo"]
-[ext_resource type="Texture2D" uid="uid://bo05tw2004jwo" path="res://models/props/physic_breaking_props/mattress/mattress_mattress_uv_normal.png" id="2_lu3hc"]
+[ext_resource type="Texture2D" uid="uid://dytlv2e3cjdkl" path="res://models/props/physic_breaking_props/mattress/m_mattress_mattress_uv.png" id="1_n3u42"]
+[ext_resource type="Texture2D" uid="uid://byls8wv4546bw" path="res://models/props/physic_breaking_props/mattress/m_mattress_mattress_uv_normal.png" id="2_f63xo"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o4rbe"]
 resource_name = "Material"
 cull_mode = 2
-albedo_texture = ExtResource("1_f63xo")
+albedo_texture = ExtResource("1_n3u42")
 roughness = 0.5
 normal_enabled = true
 normal_scale = 10.56
-normal_texture = ExtResource("2_lu3hc")
+normal_texture = ExtResource("2_f63xo")
 texture_filter = 0
 metadata/_gltf_primary_texture_coord = 0
 

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://duk3dhpfkfihy"]
 
 [ext_resource type="Texture2D" uid="uid://dqp68j0uxfnmw" path="res://models/props/rigid_props/trash/crumbled_paper/crumbled_paper_uv.png" id="1_holoe"]
-[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_imjb1"]
+[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/env/props/rigid_props/rigid_prop.gd" id="1_imjb1"]
 [ext_resource type="Texture2D" uid="uid://d4d6amua4xcj2" path="res://models/props/rigid_props/trash/crumbled_paper/crumbled_paper_normal.png" id="2_q785f"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="4_ixe44"]
-[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/props/rigid_props/detect_collision.gd" id="5_ixe44"]
+[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/env/props/rigid_props/detect_collision.gd" id="5_ixe44"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_holoe"]
 transparency = 1

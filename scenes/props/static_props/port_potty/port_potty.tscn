@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://ckljofapop6kp"]
 
-[ext_resource type="Texture2D" uid="uid://cusbgbc8f83rc" path="res://models/props/static_props/port_potty/Base_Box_uv.png" id="1_jn3rn"]
-[ext_resource type="Texture2D" uid="uid://dbq5x5s3ohee5" path="res://models/props/static_props/port_potty/port_potty3_Base_Box_uv_normal.png" id="2_ntx86"]
-[ext_resource type="Texture2D" uid="uid://l53jmkv135qa" path="res://models/props/static_props/port_potty/port_potty3_Bottom_uv.png" id="3_ojow8"]
-[ext_resource type="Texture2D" uid="uid://s8judv66isvk" path="res://models/props/static_props/port_potty/port_potty3_Bottom_uv_normal.png" id="4_ghage"]
-[ext_resource type="Texture2D" uid="uid://b0kx4o06eyo46" path="res://models/props/static_props/port_potty/port_potty3_Roof_uv.png" id="5_psfvn"]
-[ext_resource type="Texture2D" uid="uid://coho6j2ooo75" path="res://models/props/static_props/port_potty/port_potty3_Roof_uv_normal.png" id="6_nwyhn"]
+[ext_resource type="Texture2D" uid="uid://fpk3n8y7kpr2" path="res://models/props/static_props/port_potty/m_port_potty_Base_Box_uv.png" id="1_jn3rn"]
+[ext_resource type="Texture2D" uid="uid://vh3su8x3h5of" path="res://models/props/static_props/port_potty/m_port_potty_Base_Box_uv_normal.png" id="2_ntx86"]
+[ext_resource type="Texture2D" uid="uid://8qr367rg5vvs" path="res://models/props/static_props/port_potty/m_port_potty_Bottom_uv.png" id="3_ojow8"]
+[ext_resource type="Texture2D" uid="uid://ogi7nxhjt5l4" path="res://models/props/static_props/port_potty/m_port_potty_Bottom_uv_normal.png" id="4_ghage"]
+[ext_resource type="Texture2D" uid="uid://cijnkqu7ull0s" path="res://models/props/static_props/port_potty/m_port_potty_Roof_uv.png" id="5_psfvn"]
+[ext_resource type="Texture2D" uid="uid://bha6nj0kytap1" path="res://models/props/static_props/port_potty/m_port_potty_Roof_uv_normal.png" id="6_nwyhn"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nh7yv"]
 size = Vector3(8, 17.626678, 8)

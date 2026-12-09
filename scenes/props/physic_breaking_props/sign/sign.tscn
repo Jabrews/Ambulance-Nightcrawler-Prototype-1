@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://dns3brgywftk8"]
 
-[ext_resource type="Script" uid="uid://drgoy62cfgeeb" path="res://scripts/props/physic_breaking_props/sign/sign.gd" id="1_cyipf"]
-[ext_resource type="Texture2D" uid="uid://cy84q8di2gk3a" path="res://models/props/physic_breaking_props/signs/pole/pole_pole_uv.png" id="1_hdbtb"]
-[ext_resource type="Texture2D" uid="uid://bvjt0wwnlkucm" path="res://models/props/physic_breaking_props/signs/pole/pole_pole_uv_normal.png" id="2_s0hx1"]
-[ext_resource type="Script" uid="uid://c7c68ih2pm2am" path="res://scripts/props/physic_breaking_props/reusable/initate_break.gd" id="2_wg2no"]
+[ext_resource type="Script" uid="uid://drgoy62cfgeeb" path="res://scripts/env/props/physic_breaking_props/sign/sign.gd" id="1_cyipf"]
+[ext_resource type="Texture2D" uid="uid://c62ynvgv77wt0" path="res://models/props/physic_breaking_props/signs/pole/m_pole_pole_uv.png" id="1_hdbtb"]
+[ext_resource type="Texture2D" uid="uid://cnj2w5of1ve07" path="res://models/props/physic_breaking_props/signs/pole/m_pole_pole_uv_normal.png" id="2_s0hx1"]
+[ext_resource type="Script" uid="uid://c7c68ih2pm2am" path="res://scripts/env/props/physic_breaking_props/reusable/initate_break.gd" id="2_wg2no"]
 [ext_resource type="Texture2D" uid="uid://dtvhkcv4lw500" path="res://models/props/physic_breaking_props/signs/plates/stop_sign/stop_sign.png" id="3_arpcc"]
 [ext_resource type="Texture2D" uid="uid://brc3tdkxx3rui" path="res://models/props/physic_breaking_props/signs/plates/stop_sign/stop_sign_normal.png" id="4_cyipf"]
 

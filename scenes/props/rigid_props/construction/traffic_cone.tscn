@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://kff7hb7cotyi"]
 
-[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_0cas5"]
+[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/env/props/rigid_props/rigid_prop.gd" id="1_0cas5"]
 [ext_resource type="Texture2D" uid="uid://h4xabog5d0w2" path="res://models/props/rigid_props/construction/traffic_cone/traffic_cone.png" id="1_4jajo"]
 [ext_resource type="Texture2D" uid="uid://bi6csaawd2481" path="res://models/props/rigid_props/construction/traffic_cone/traffic_cone_normal.png" id="2_i8mb7"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="4_t5o05"]
-[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/props/rigid_props/detect_collision.gd" id="5_0wnsn"]
+[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/env/props/rigid_props/detect_collision.gd" id="5_0wnsn"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0cas5"]
 

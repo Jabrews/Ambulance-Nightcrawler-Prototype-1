@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://doe88ce2kbnvg"]
 
-[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_158fx"]
+[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/env/props/rigid_props/rigid_prop.gd" id="1_158fx"]
 [ext_resource type="Texture2D" uid="uid://cu05evh08v3l5" path="res://models/props/rigid_props/construction/screw_driver/screw_driver.png" id="1_ph87q"]
 [ext_resource type="Texture2D" uid="uid://cu4b2tw544rwm" path="res://models/props/rigid_props/construction/screw_driver/screw_driver_normal.png" id="2_8stfx"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="3_8stfx"]
-[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/props/rigid_props/detect_collision.gd" id="5_4qd74"]
+[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/env/props/rigid_props/detect_collision.gd" id="5_4qd74"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_158fx"]
 transparency = 1

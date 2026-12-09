@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://d3blsmpm6bi8y"]
 
 [ext_resource type="Texture2D" uid="uid://drfu5jitvdebd" path="res://models/props/rigid_props/un_sorted/parking_meter/parking_meter.png" id="1_bh7ge"]
-[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_rm2n8"]
+[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/env/props/rigid_props/rigid_prop.gd" id="1_rm2n8"]
 [ext_resource type="Texture2D" uid="uid://cj3l4nyggkuoj" path="res://models/props/rigid_props/un_sorted/parking_meter/parking_meter_normal.png" id="2_4rax4"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="4_adcxk"]
-[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/props/rigid_props/detect_collision.gd" id="5_adcxk"]
+[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/env/props/rigid_props/detect_collision.gd" id="5_adcxk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_srxpd"]
 transparency = 1

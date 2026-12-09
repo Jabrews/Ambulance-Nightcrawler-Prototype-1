@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bu8tvtxt4qpfi"]
 
-[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_c7p2v"]
+[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/env/props/rigid_props/rigid_prop.gd" id="1_c7p2v"]
 [ext_resource type="Texture2D" uid="uid://plnjbcywshfd" path="res://models/props/rigid_props/construction/tool_box/tool_box.png" id="1_xe5tw"]
 [ext_resource type="Texture2D" uid="uid://do8qj5y4ftw37" path="res://models/props/rigid_props/construction/tool_box/tool_box_normal.png" id="2_tdbcn"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="3_tdbcn"]
-[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/props/rigid_props/detect_collision.gd" id="5_216e8"]
+[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/env/props/rigid_props/detect_collision.gd" id="5_216e8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4jlwl"]
 transparency = 1

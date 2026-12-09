@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cl4kn7yey5cui"]
 
-[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_fqsoa"]
+[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/env/props/rigid_props/rigid_prop.gd" id="1_fqsoa"]
 [ext_resource type="Texture2D" uid="uid://bd4u246v4e6x3" path="res://models/props/rigid_props/construction/hammer/hammer.png" id="1_nq2li"]
 [ext_resource type="Texture2D" uid="uid://blvlgkyvrpfsv" path="res://models/props/rigid_props/construction/hammer/hammer_normal.png" id="2_4ido4"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="3_4ido4"]
-[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/props/rigid_props/detect_collision.gd" id="5_l5upx"]
+[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/env/props/rigid_props/detect_collision.gd" id="5_l5upx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_holoe"]
 transparency = 1

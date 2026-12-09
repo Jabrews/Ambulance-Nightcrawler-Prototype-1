@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://b2ta5o5tdqvy5"]
 
-[ext_resource type="Texture2D" uid="uid://bkp2nesggkjmo" path="res://models/props/static_props/trash_box/trash_box_SidePanel_uv.png" id="1_c2lfu"]
-[ext_resource type="Texture2D" uid="uid://d0j8tvh0ds2s" path="res://models/props/static_props/trash_box/trash_box_SidePanel_uv_normal.png" id="2_fkw1l"]
-[ext_resource type="Texture2D" uid="uid://c8xk56alm8yva" path="res://models/props/static_props/trash_box/trash_box_TrashBox_uv.png" id="3_nyv0a"]
-[ext_resource type="Texture2D" uid="uid://cy4h8h5o610ga" path="res://models/props/static_props/trash_box/trash_box_TrashBox_uv_normal.png" id="4_fprnw"]
-[ext_resource type="Texture2D" uid="uid://b3w27qinfa04l" path="res://models/props/static_props/trash_box/trash_box_TrashDoor_uv.png" id="5_pyn1r"]
-[ext_resource type="Texture2D" uid="uid://dtmodvxwd7vdk" path="res://models/props/static_props/trash_box/trash_box_TrashDoor_uv_normal.png" id="6_xle63"]
+[ext_resource type="Texture2D" uid="uid://cxwq05x3lnlub" path="res://models/props/static_props/trash_box/m_trash_box_SidePanel_uv.png" id="1_c2lfu"]
+[ext_resource type="Texture2D" uid="uid://bh2jj0ct5gpix" path="res://models/props/static_props/trash_box/m_trash_box_SidePanel_uv_normal.png" id="2_fkw1l"]
+[ext_resource type="Texture2D" uid="uid://kkyprmbo2ths" path="res://models/props/static_props/trash_box/m_trash_box_TrashBox_uv.png" id="3_nyv0a"]
+[ext_resource type="Texture2D" uid="uid://dfo4qc5el6mv2" path="res://models/props/static_props/trash_box/m_trash_box_TrashBox_uv_normal.png" id="4_fprnw"]
+[ext_resource type="Texture2D" uid="uid://nonmlvv8snf8" path="res://models/props/static_props/trash_box/m_trash_box_TrashDoor_uv.png" id="5_pyn1r"]
+[ext_resource type="Texture2D" uid="uid://d3hqn0xo1su60" path="res://models/props/static_props/trash_box/m_trash_box_TrashDoor_uv_normal.png" id="6_xle63"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vwgyv"]
 size = Vector3(17.1, 10, 10)

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://o2pdpkpdvdh2"]
 
-[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/props/rigid_props/rigid_prop.gd" id="1_l1g80"]
+[ext_resource type="Script" uid="uid://d01a4hw07c7by" path="res://scripts/env/props/rigid_props/rigid_prop.gd" id="1_l1g80"]
 [ext_resource type="Texture2D" uid="uid://bd31k6r3mkpt5" path="res://models/props/rigid_props/trash/trash_bag_single/trash_bag_single.png" id="1_ne5hg"]
 [ext_resource type="Texture2D" uid="uid://c1kejbyabu545" path="res://models/props/rigid_props/trash/trash_bag_single/trash_bag_single_normal.png" id="2_rd852"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="3_esfb8"]
-[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/props/rigid_props/detect_collision.gd" id="5_hacdv"]
+[ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/env/props/rigid_props/detect_collision.gd" id="5_hacdv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ii6bm"]
 transparency = 1

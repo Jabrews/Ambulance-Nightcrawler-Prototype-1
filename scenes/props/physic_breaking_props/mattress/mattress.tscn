@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://4waclpiq0eph"]
 
-[ext_resource type="Script" uid="uid://tm6la37tgvto" path="res://scripts/props/physic_breaking_props/mattress/mattress.gd" id="1_pxbht"]
+[ext_resource type="Script" uid="uid://tm6la37tgvto" path="res://scripts/env/props/physic_breaking_props/mattress/mattress.gd" id="1_pxbht"]
 [ext_resource type="ArrayMesh" uid="uid://u02pvofyvqip" path="res://scenes/props/physic_breaking_props/mattress/mattress_mesh.tres" id="2_chqyu"]
 [ext_resource type="Texture2D" uid="uid://d4egmoiu1k8p8" path="res://models/props/physic_breaking_props/mattress/feather_particles/feather_2.png" id="3_7ax07"]
 [ext_resource type="Texture2D" uid="uid://tggsi8piwjx4" path="res://models/props/physic_breaking_props/mattress/feather_particles/feather_1.png" id="4_1qwqo"]

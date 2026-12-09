@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://dvmrhxds6b178"]
 
-[ext_resource type="Texture2D" uid="uid://c7hy5aunqj2fd" path="res://models/props/physic_breaking_props/boxes/square_box/square_box_SquareBox_uv-export.png" id="1_l8win"]
-[ext_resource type="Script" uid="uid://uagwtrqldjuq" path="res://scripts/props/physic_breaking_props/box/box.gd" id="1_lxpgt"]
-[ext_resource type="Texture2D" uid="uid://bladx1gwduuq7" path="res://models/props/physic_breaking_props/boxes/square_box/square_box_SquareBox_uv_normal.png" id="2_xkqac"]
+[ext_resource type="Texture2D" uid="uid://14kell427j85" path="res://models/props/physic_breaking_props/boxes/square_box/m_square_box_SquareBox_uv-export.png" id="1_l8win"]
+[ext_resource type="Script" uid="uid://uagwtrqldjuq" path="res://scripts/env/props/physic_breaking_props/box/box.gd" id="1_lxpgt"]
+[ext_resource type="Texture2D" uid="uid://cpfhg21py6f5c" path="res://models/props/physic_breaking_props/boxes/square_box/m_square_box_SquareBox_uv_normal.png" id="2_xkqac"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="5_xs8ff"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gpcx8"]

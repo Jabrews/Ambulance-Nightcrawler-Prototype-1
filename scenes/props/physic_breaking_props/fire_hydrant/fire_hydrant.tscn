@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://s8bm3y2ldrfb"]
 
-[ext_resource type="Script" uid="uid://cj64h2bccqwgv" path="res://scripts/props/physic_breaking_props/fire_hydrant/fire_hydrant.gd" id="1_rnbw0"]
+[ext_resource type="Script" uid="uid://cj64h2bccqwgv" path="res://scripts/env/props/physic_breaking_props/fire_hydrant/fire_hydrant.gd" id="1_rnbw0"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="3_dwmer"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2fj17"]

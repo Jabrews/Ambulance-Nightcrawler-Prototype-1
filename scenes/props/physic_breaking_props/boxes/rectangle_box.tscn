@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dipn83hpabjkv"]
 
-[ext_resource type="Script" uid="uid://uagwtrqldjuq" path="res://scripts/props/physic_breaking_props/box/box.gd" id="1_gyx5r"]
-[ext_resource type="Texture2D" uid="uid://bp2w4llyv7vls" path="res://models/props/physic_breaking_props/boxes/rectangle_box/rectangle_box_RectangleBox_uv.png" id="1_mnst1"]
+[ext_resource type="Script" uid="uid://uagwtrqldjuq" path="res://scripts/env/props/physic_breaking_props/box/box.gd" id="1_gyx5r"]
+[ext_resource type="Texture2D" uid="uid://cm62thpktpbhk" path="res://models/props/physic_breaking_props/boxes/rectangle_box/m_rectangle_box_RectangleBox_uv.png" id="1_mnst1"]
 [ext_resource type="Texture2D" uid="uid://rxpffjxe4mv1" path="res://models/props/physic_breaking_props/boxes/rectangle_box/RectangleBox_uv_normal.png" id="2_l2dfg"]
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="4_82nv3"]
 
