@@ -7,7 +7,7 @@ extends StaticBody3D
 # helper component
 @onready var initate_break : Node = $Logic/InitateBreak
 
-var speed_reduction = 0.4
+var speed_reduction = 0.2
 
 # stop sign
 const STOP_SIGN_IMG = preload("res://models/props/physic_breaking_props/signs/plates/stop_sign/stop_sign.png")

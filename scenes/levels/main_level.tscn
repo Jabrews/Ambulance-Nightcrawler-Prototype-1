@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dxje3lm2hopk4" path="res://scenes/characters/player/player.tscn" id="1_lx3qq"]
 [ext_resource type="Texture2D" uid="uid://byc1asx4saajq" path="res://models/test_env/test_building/BuildingTest_uv.png" id="1_vch1a"]
-[ext_resource type="Texture2D" uid="uid://voxxabrqn102" path="res://models/test_env/test_building/BuildingTest_uv_normal.png" id="2_dn28p"]
+[ext_resource type="Texture2D" uid="uid://cy1fyu7f7f1vh" path="res://models/test_env/test_building/BuildingTest_uv_normal.png" id="2_dn28p"]
 [ext_resource type="Texture2D" uid="uid://bh0pdowuj6131" path="res://models/test_env/test_floor/test_floor_uv_normal.png" id="2_fke1l"]
 [ext_resource type="Texture2D" uid="uid://c148bjo45xxjm" path="res://models/test_env/test_floor/test_floor_uv_2.png" id="3_vch1a"]
 [ext_resource type="Script" uid="uid://dd7rd4vsraeib" path="res://scripts/env/traction_material_area/traction_material_area.gd" id="5_8lk3y"]
@@ -33,17 +33,34 @@
 [ext_resource type="PackedScene" uid="uid://b2ta5o5tdqvy5" path="res://scenes/props/static_props/trash_box/trash_box.tscn" id="31_dn28p"]
 [ext_resource type="PackedScene" uid="uid://ckljofapop6kp" path="res://scenes/props/static_props/port_potty/port_potty.tscn" id="32_alpj0"]
 [ext_resource type="PackedScene" uid="uid://bx3lhq42s5gud" path="res://scenes/props/static_props/lamp_2/lamp_2.tscn" id="33_m5ih7"]
+[ext_resource type="Script" uid="uid://cs2la7anp8tsm" path="res://scripts/debug_keys.gd" id="34_alpj0"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_h35hl"]
 data = PackedVector3Array(16, 213.5, -15.985001, -16, 213.5, 15.985001, -16, 213.5, -15.985001, 16, 213.5, -15.985001, 16, 213.5, 15.985001, -16, 213.5, 15.985001, 16, 0, 15.985001, -16, 213.5, 15.985001, 16, 213.5, 15.985001, 16, 0, 15.985001, -16, 0, 15.985001, -16, 213.5, 15.985001, -16, 0, 15.985001, -16, 213.5, -15.985001, -16, 213.5, 15.985001, -16, 0, 15.985001, -16, 0, -15.985001, -16, 213.5, -15.985001, -16, 0, -15.985001, 16, 0, 15.985001, 16, 0, -15.985001, -16, 0, -15.985001, -16, 0, 15.985001, 16, 0, 15.985001, 16, 0, -15.985001, 16, 213.5, 15.985001, 16, 213.5, -15.985001, 16, 0, -15.985001, 16, 0, 15.985001, 16, 213.5, 15.985001, -16, 0, -15.985001, 16, 213.5, -15.985001, -16, 213.5, -15.985001, -16, 0, -15.985001, 16, 0, -15.985001, 16, 213.5, -15.985001)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_alpj0"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.4
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x62u2"]
 resource_name = "Material.001"
+next_pass = SubResource("StandardMaterial3D_alpj0")
 albedo_texture = ExtResource("1_vch1a")
 metallic_specular = 0.0
 normal_enabled = true
 normal_texture = ExtResource("2_dn28p")
 texture_filter = 2
+stencil_mode = 1
+stencil_flags = 2
+stencil_outline_thickness = 0.4
 metadata/_gltf_primary_texture_coord = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_3q4ba"]
@@ -139,11 +156,11 @@ size = Vector3(109, 6, 37)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dn28p"]
 shader = ExtResource("31_alpj0")
-shader_parameter/sky_top_color = Color(0.8088019, 0.8421979, 0.8935835, 1)
-shader_parameter/sky_horizon_color = Color(0.71395916, 0.7209109, 0.73481, 1)
+shader_parameter/sky_top_color = Color(0.6872149, 0.6872149, 0.6872152, 1)
+shader_parameter/sky_horizon_color = Color(0.6579665, 0.6671376, 0.68548733, 1)
 shader_parameter/inv_sky_curve = 4.0
-shader_parameter/ground_bottom_color = Color(0.31302002, 0.25560004, 0.36, 1)
-shader_parameter/ground_horizon_color = Color(0.646, 0.656, 0.67, 1)
+shader_parameter/ground_bottom_color = Color(0.93116176, 0.51504445, 1, 1)
+shader_parameter/ground_horizon_color = Color(0.70972407, 0.7167434, 0.7307795, 1)
 shader_parameter/inv_ground_curve = 30.0
 shader_parameter/sun_angle_max = 0.877
 shader_parameter/inv_sun_curve = 22.78
@@ -151,11 +168,19 @@ shader_parameter/exposure = 1.0
 shader_parameter/sky_cover_modulate = Color(1, 1, 1, 1)
 shader_parameter/background_color = Color(0.20451897, 0.18746313, 0.24439293, 1)
 shader_parameter/pattern_color = Color(0.17, 0.16, 0.21, 1)
-shader_parameter/pattern_scale = 80.0
-shader_parameter/pattern_width = 0.15
-shader_parameter/pattern_strength = 1.0
-shader_parameter/crosshatch = false
+shader_parameter/pattern_scale = 50.0000023275
+shader_parameter/pattern_width = 0.50000002305148
+shader_parameter/pattern_strength = 0.30000001425
+shader_parameter/crosshatch = true
 shader_parameter/use_original_colors = false
+shader_parameter/animate_colors = true
+shader_parameter/color_hold_duration = 2.0
+shader_parameter/color_transition_duration = 1.5
+shader_parameter/color_saturation = 0.85
+shader_parameter/background_brightness = 0.8
+shader_parameter/pattern_brightness = 0.5
+shader_parameter/pattern_hue_offset = 0.5
+shader_parameter/random_seed = 42.0
 
 [sub_resource type="Sky" id="Sky_dn28p"]
 sky_material = SubResource("ShaderMaterial_dn28p")
@@ -631,7 +656,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.7
 sign_type = "intersection_sign"
 
 [node name="Sign4" parent="Env/IntersectionBlock/Props/PhysicBreakingProps/SignIntersection" unique_id=1879047690 instance=ExtResource("23_eiw2m")]
-transform = Transform3D(5.9604645e-08, 0, 1, 0, 1, 0, -1, 0, 5.9604645e-08, -24.08015, 0, -68)
+transform = Transform3D(5.9604645e-08, 0, 1, 0, 1, 0, -1, 0, 5.9604645e-08, -24.08015, 0, -84.131195)
 sign_type = "intersection_sign"
 
 [node name="FireHydrants" type="Node3D" parent="Env/IntersectionBlock/Props/PhysicBreakingProps" unique_id=2068016539]
@@ -668,21 +693,12 @@ transform = Transform3D(0.3390754, -0.94075936, 0, 0.94075936, 0.3390754, 0, 0, 
 
 [node name="WoodenBenches" type="Node3D" parent="Env/IntersectionBlock/Props/PhysicBreakingProps" unique_id=1813308029]
 
-[node name="WoodenBench" parent="Env/IntersectionBlock/Props/PhysicBreakingProps/WoodenBenches" unique_id=573298343 instance=ExtResource("27_vch1a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47, 0, -39)
-
 [node name="StaticProps" type="Node3D" parent="Env/IntersectionBlock/Props" unique_id=1479618091]
 
 [node name="FreewayLamps" type="Node3D" parent="Env/IntersectionBlock/Props/StaticProps" unique_id=347752932]
 
-[node name="FreewayLamp" parent="Env/IntersectionBlock/Props/StaticProps/FreewayLamps" unique_id=1191180479 instance=ExtResource("33_m5ih7")]
-transform = Transform3D(-5.9604645e-08, 0, 1, 0, 1, 0, -1, 0, -5.9604645e-08, -23, -5, -23)
-
 [node name="FreewayLamp2" parent="Env/IntersectionBlock/Props/StaticProps/FreewayLamps" unique_id=237734767 instance=ExtResource("33_m5ih7")]
 transform = Transform3D(-2.9802322e-08, 0, 1, 0, 1, 0, -1, 0, -2.9802322e-08, 24, -5, -23)
-
-[node name="FreewayLamp3" parent="Env/IntersectionBlock/Props/StaticProps/FreewayLamps" unique_id=2046455735 instance=ExtResource("33_m5ih7")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -23, -5, 24)
 
 [node name="FreewayLamp4" parent="Env/IntersectionBlock/Props/StaticProps/FreewayLamps" unique_id=1699316192 instance=ExtResource("33_m5ih7")]
 transform = Transform3D(-5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, -5.9604645e-08, 24, -5, 24)
@@ -1245,16 +1261,19 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -42.
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -42.728798, -6.165971, -76.21401)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Env" unique_id=1562729133]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0.0051788725, 0)
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 12.875708, 0)
 shadow_enabled = true
 directional_shadow_max_distance = 400.0
 
 [node name="WorldEnvironment2" type="WorldEnvironment" parent="Env" unique_id=1678227642]
 environment = SubResource("Environment_vch1a")
 
+[node name="Ui" parent="." unique_id=1536175001 instance=ExtResource("6_tkkka")]
+
 [node name="Characters" type="Node" parent="." unique_id=893245380]
 
 [node name="Player" parent="Characters" unique_id=550118187 instance=ExtResource("1_lx3qq")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -178.07306, 0.9999999, -13.5915985)
 
-[node name="Ui" parent="." unique_id=1536175001 instance=ExtResource("6_tkkka")]
+[node name="DEBUGKEYS" type="Node" parent="." unique_id=1873101889]
+script = ExtResource("34_alpj0")

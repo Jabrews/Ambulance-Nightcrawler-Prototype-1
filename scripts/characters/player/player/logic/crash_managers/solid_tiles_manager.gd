@@ -52,7 +52,6 @@ func _handle_crash_detect_body_entered(body: Node3D) -> void:
 	_handle_collision(body)
 
 
-# called on parent AFTER move_and_slide()
 func check_slide_collisions() -> void:
 	if applying_knockback:
 		return
@@ -65,7 +64,7 @@ func check_slide_collisions() -> void:
 			_handle_collision(body, collision.get_normal())
 
 
-func _handle_collision( body: Node3D, collision_normal: Vector3 = Vector3.ZERO) -> void:
+func _handle_collision(body: Node3D, collision_normal: Vector3 = Vector3.ZERO) -> void:
 
 	# prevent crashes during knockback
 	if applying_knockback or not push_velocity.is_zero_approx():
@@ -74,38 +73,86 @@ func _handle_collision( body: Node3D, collision_normal: Vector3 = Vector3.ZERO) 
 	if not body.is_in_group("solid_tiles") and not body.is_in_group("static_prop"):
 		return
 
-
 	var ground_speed: float = parent_test_movement.cached_ground_speed
+
+	# ignore low speed collisions
+	if ground_speed < tier_1_ground_threshold:
+		return
+
+	# effects shared by all collision tiers
+	spawn_collision_particle()
+	crash_destroy_rigid_props()
+
+	# prevent negative crash effects while boosting
+	# HACK. should seperate this because all crash manager use player somewhere
+	if GLPlayerBus.player_is_boosting:
+		return
 
 	# Tier 4
 	if ground_speed >= tier_4_ground_threshold:
-		spawn_collision_particle()
-		push_player(tier_4_solid_tile_push_force)
-		spin_player(tier_4_spin_degrees, body, collision_normal)
-		GLPlayerBus.emit_signal("apply_camera_shake", tier_4_cam_shake_amount)
-		crash_destroy_rigid_props()
+		_apply_crash_effects(
+			tier_4_solid_tile_push_force,
+			tier_4_cam_shake_amount,
+			20,
+			body,
+			collision_normal,
+			tier_4_spin_degrees
+		)
 
 	# Tier 3
 	elif ground_speed >= tier_3_ground_threshold:
-		spawn_collision_particle()
-		push_player(tier_3_solid_tile_push_force)
-		spin_player(tier_3_spin_degrees, body, collision_normal)
-		GLPlayerBus.emit_signal("apply_camera_shake", tier_3_cam_shake_amount)
-		crash_destroy_rigid_props()
+		_apply_crash_effects(
+			tier_3_solid_tile_push_force,
+			tier_3_cam_shake_amount,
+			15,
+			body,
+			collision_normal,
+			tier_3_spin_degrees
+		)
 
 	# Tier 2
 	elif ground_speed >= tier_2_ground_threshold:
-		spawn_collision_particle()
-		push_player(tier_2_solid_tile_push_force)
-		GLPlayerBus.emit_signal("apply_camera_shake", tier_2_cam_shake_amount)
-		crash_destroy_rigid_props()
+		_apply_crash_effects(
+			tier_2_solid_tile_push_force,
+			tier_2_cam_shake_amount,
+			10,
+			body,
+			collision_normal
+		)
 
 	# Tier 1
-	elif ground_speed >= tier_1_ground_threshold:
-		spawn_collision_particle()
-		push_player(tier_1_solid_tile_push_force)
-		GLPlayerBus.emit_signal("apply_camera_shake", tier_1_cam_shake_amount)
-		crash_destroy_rigid_props()
+	else:
+		_apply_crash_effects(
+			tier_1_solid_tile_push_force,
+			tier_1_cam_shake_amount,
+			0,
+			body,
+			collision_normal
+		)
+
+
+func _apply_crash_effects(
+	push_force: float,
+	shake_amount: float,
+	damage: int,
+	body: Node3D,
+	collision_normal: Vector3,
+	spin_degrees: float = 0.0
+) -> void:
+
+	# apply knockback
+	push_player(push_force)
+
+	# apply spinout
+	if spin_degrees > 0.0:
+		spin_player(spin_degrees, body, collision_normal)
+
+	# apply damage
+	if damage > 0:
+		GLPlayerBus.emit_signal("health_change_request", -damage)
+
+	# apply camera shake
+	GLPlayerBus.emit_signal("apply_camera_shake", shake_amount)
 
 
 func spawn_collision_particle() -> void:
@@ -126,7 +173,11 @@ func push_player(push_force: float) -> void:
 	push_velocity = push_direction * push_force
 
 
-func spin_player(spin_degrees: float, body: Node3D, collision_normal: Vector3) -> void:
+func spin_player(
+	spin_degrees: float,
+	body: Node3D,
+	collision_normal: Vector3
+) -> void:
 
 	var away_direction := collision_normal
 
@@ -193,9 +244,8 @@ func apply_push_velocity(delta: float) -> void:
 		push_decay * delta
 	)
 
-func crash_destroy_rigid_props() : 
-	for node : Node3D in crash_detect_area.get_overlapping_bodies()	 : 
-		if node.is_in_group('rigid_props') : 		
+
+func crash_destroy_rigid_props() -> void:
+	for node: Node3D in crash_detect_area.get_overlapping_bodies():
+		if node.is_in_group("rigid_props"):
 			node.break_object()
-		
-		

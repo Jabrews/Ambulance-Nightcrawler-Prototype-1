@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://cohgkxwjpcvs0"]
+
+[ext_resource type="Script" uid="uid://be133q2qr1hc8" path="res://scripts/ui/point_tracker/point_tracker.gd" id="1_5w81c"]
+[ext_resource type="Shader" uid="uid://d3x83a5e1fgan" path="res://scripts/ui/point_tracker/shaders/total_points_shader.gdshader" id="1_cgefd"]
+[ext_resource type="FontFile" uid="uid://by0mrpfeda725" path="res://models/fonts/munro.ttf" id="2_cgefd"]
+
+[sub_resource type="Shader" id="Shader_cgefd"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+// color config
+group_uniforms colors;
+
+uniform vec4 text_color : source_color = vec4(1.0, 0.42, 0.65, 1.0);
+uniform vec4 overlay_color : source_color = vec4(0.35, 0.85, 0.75, 1.0);
+uniform float overlay_strength : hint_range(0.0, 1.0) = 0.35;
+
+// shadow config
+group_uniforms shadow;
+
+uniform bool shadow_enabled = true;
+uniform float shadow_opacity : hint_range(0.0, 1.0) = 0.65;
+uniform vec2 shadow_offset = vec2(2.0, 1.0);
+uniform float shadow_movement = 1.0;
+
+// movement config
+group_uniforms movement;
+
+uniform float movement_strength = 1.0;
+uniform float movement_speed = 6.0;
+uniform float animation_fps = 12.0;
+
+// scanline config
+group_uniforms scanlines;
+
+uniform float scanline_strength : hint_range(0.0, 1.0) = 0.25;
+uniform float scanline_spacing = 4.0;
+uniform float scanline_thickness = 1.0;
+uniform float scanline_speed = 5.0;
+
+group_uniforms;
+
+varying float shadow_mask;
+varying vec2 local_pos;
+
+
+void vertex() {
+	local_pos = VERTEX;
+
+	// distinguish black shadow from white text
+	shadow_mask = 1.0 - step(
+		0.5,
+		max(COLOR.r, max(COLOR.g, COLOR.b))
+	);
+
+	float fps = max(animation_fps, 1.0);
+	float t = floor(TIME * fps) / fps;
+
+	// subtle text jitter
+	VERTEX.x += round(sin(t * movement_speed) * movement_strength);
+	VERTEX.y += round(cos(t * movement_speed * 0.7) * movement_strength);
+
+	// independently offset and animate shadow
+	VERTEX += shadow_offset * shadow_mask;
+
+	VERTEX.x += shadow_mask * round(
+		sin(t * movement_speed * 1.5) * shadow_movement
+	);
+}
+
+
+void fragment() {
+	float texture_alpha = COLOR.a;
+
+	float fps = max(animation_fps, 1.0);
+	float t = floor(TIME * fps) / fps;
+
+	// moving scanlines
+	float y = local_pos.y + floor(t * scanline_speed);
+
+	float line = 1.0 - step(
+		scanline_thickness,
+		mod(y, scanline_spacing)
+	);
+
+	// colored scanlines inside text
+	vec3 final_color = mix(
+		text_color.rgb,
+		overlay_color.rgb,
+		line * overlay_strength
+	);
+
+	final_color *= 1.0 - line * scanline_strength;
+
+	// separate blue shadow
+	if (shadow_mask > 0.5) {
+		final_color = overlay_color.rgb;
+		texture_alpha *= shadow_opacity;
+
+		if (!shadow_enabled) {
+			texture_alpha = 0.0;
+		}
+	}
+
+	COLOR = vec4(final_color, texture_alpha);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5w81c"]
+shader = SubResource("Shader_cgefd")
+shader_parameter/text_color = Color(0, 0.7425075, 0.76784, 1)
+shader_parameter/overlay_color = Color(0.35, 0.85, 0.75, 1)
+shader_parameter/overlay_strength = 0.7350000349125
+shader_parameter/shadow_enabled = true
+shader_parameter/shadow_opacity = 0.65
+shader_parameter/shadow_offset = Vector2(2, 1)
+shader_parameter/shadow_movement = 1.0
+shader_parameter/movement_strength = 1.0
+shader_parameter/movement_speed = 6.0
+shader_parameter/animation_fps = 12.0
+shader_parameter/scanline_strength = 0.25
+shader_parameter/scanline_spacing = 4.0
+shader_parameter/scanline_thickness = 1.0
+shader_parameter/scanline_speed = 5.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ehhm4"]
+shader = ExtResource("1_cgefd")
+shader_parameter/text_color = Color(1, 0.42, 0.65, 1)
+shader_parameter/overlay_color = Color(0.35, 0.85, 0.75, 1)
+shader_parameter/overlay_strength = 0.7350000349125
+shader_parameter/shadow_enabled = true
+shader_parameter/shadow_opacity = 0.65
+shader_parameter/shadow_offset = Vector2(2, 1)
+shader_parameter/shadow_movement = 1.0
+shader_parameter/movement_strength = 1.0
+shader_parameter/movement_speed = 6.0
+shader_parameter/animation_fps = 12.0
+shader_parameter/scanline_strength = 0.25
+shader_parameter/scanline_spacing = 4.0
+shader_parameter/scanline_thickness = 1.0
+shader_parameter/scanline_speed = 5.0
+
+[node name="PointTracker" type="Control" unique_id=943713273]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+script = ExtResource("1_5w81c")
+metadata/_edit_use_anchors_ = true
+
+[node name="TotalBackgroundLabel" type="Label" parent="." unique_id=1814674096]
+texture_filter = 1
+material = SubResource("ShaderMaterial_5w81c")
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -69.0
+offset_top = 5.0
+offset_right = 68.0
+offset_bottom = 95.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_cgefd")
+theme_override_font_sizes/font_size = 90
+text = "125"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TotalPointsLabel" type="Label" parent="." unique_id=988757286]
+texture_filter = 1
+material = SubResource("ShaderMaterial_ehhm4")
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -98.0
+offset_top = -4.0
+offset_right = 93.0
+offset_bottom = 109.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_cgefd")
+theme_override_font_sizes/font_size = 90
+text = "125"
+horizontal_alignment = 1
+vertical_alignment = 1

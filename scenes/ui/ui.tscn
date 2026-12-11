@@ -1,26 +1,48 @@
 [gd_scene format=3 uid="uid://d3y7oimdric26"]
 
-[ext_resource type="Shader" uid="uid://nt3bg1cikwb7" path="res://scripts/ui/shader_rect/shader_rect.gdshader" id="1_u7n8c"]
-[ext_resource type="PackedScene" uid="uid://b7nkkg7trby3k" path="res://scenes/ui/player_status/player_status.tscn" id="2_f5cxw"]
+[ext_resource type="Shader" uid="uid://chgokeohcj3fd" path="res://scripts/ui/shaders/pixel_shader.gdshader" id="1_f5cxw"]
+[ext_resource type="PackedScene" uid="uid://b7nkkg7trby3k" path="res://scenes/ui/health_meter/health_meter.tscn" id="2_f5cxw"]
+[ext_resource type="PackedScene" uid="uid://d2tt4fq6ew15y" path="res://scenes/ui/boost_indicator/boost_indicator.tscn" id="3_aac20"]
+[ext_resource type="Texture2D" uid="uid://j8xx6e5tyhk7" path="res://models/ui/active_boost_frame/active_boost_frame.png" id="4_g5kmx"]
+[ext_resource type="PackedScene" uid="uid://cohgkxwjpcvs0" path="res://scenes/ui/point_tracker/point_tracker.tscn" id="4_pfayw"]
+[ext_resource type="Script" uid="uid://glixjlesmxnb" path="res://scripts/ui/boost_frame/boost_frame.gd" id="5_0dwhk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_u7n8c"]
-shader = ExtResource("1_u7n8c")
-shader_parameter/darkness_start = 0.735
-shader_parameter/darkness_end = 0.25
-shader_parameter/pattern_scale = 1.0
-shader_parameter/strength = 0.5
+shader = ExtResource("1_f5cxw")
+shader_parameter/pixel_size = 2.0000000149012003
+shader_parameter/enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f5cxw"]
 
 [node name="Ui" type="Control" unique_id=1536175001]
 custom_minimum_size = Vector2(1600, 900)
 layout_mode = 3
-anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 1.0074074
 grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="ShaderRect" type="ColorRect" parent="." unique_id=440252438]
+[node name="DEBUGUltraWide" type="Control" parent="." unique_id=1980791719]
+visible = false
+layout_mode = 1
+anchors_preset = 0
+
+[node name="ColorRect" type="ColorRect" parent="DEBUGUltraWide" unique_id=489998660]
+custom_minimum_size = Vector2(3440, 1440)
+layout_mode = 1
+offset_right = 3440.0
+offset_bottom = 1440.0
+color = Color(1, 1, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="DEBUGUltraWide" unique_id=1684433005]
+custom_minimum_size = Vector2(2560, 1080)
+layout_mode = 1
+offset_right = 2560.0
+offset_bottom = 1080.0
+color = Color(1, 0.60784316, 0, 1)
+
+[node name="PixelShader" type="ColorRect" parent="." unique_id=440252438]
 material = SubResource("ShaderMaterial_u7n8c")
 layout_mode = 1
 anchors_preset = 15
@@ -29,5 +51,83 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PlayerStatus" parent="." unique_id=1619176057 instance=ExtResource("2_f5cxw")]
+[node name="BoostFrame" type="TextureRect" parent="." unique_id=1624245727]
+custom_minimum_size = Vector2(1280, 720)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_g5kmx")
+expand_mode = 1
+script = ExtResource("5_0dwhk")
+
+[node name="CenterUi" type="Control" parent="." unique_id=1684629150]
+material = SubResource("ShaderMaterial_f5cxw")
+custom_minimum_size = Vector2(1280, 720)
+custom_maximum_size = Vector2(1920, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterUi" unique_id=59778282]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="BottomLeft" type="HBoxContainer" parent="CenterUi/MarginContainer" unique_id=786606994]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/separation = 25
+
+[node name="MiniMapPlaceholder" type="ColorRect" parent="CenterUi/MarginContainer/BottomLeft" unique_id=1613270673]
+custom_minimum_size = Vector2(200, 300)
+custom_maximum_size = Vector2(200, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+
+[node name="HealthMeter" parent="CenterUi/MarginContainer/BottomLeft" unique_id=5702586 instance=ExtResource("2_f5cxw")]
+layout_mode = 2
+
+[node name="BoostIndicatorParent" type="Control" parent="CenterUi/MarginContainer" unique_id=965884311]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="BoostIndicator" parent="CenterUi/MarginContainer/BoostIndicatorParent" unique_id=350109897 instance=ExtResource("3_aac20")]
+custom_minimum_size = Vector2(240, 240)
+custom_maximum_size = Vector2(240, 240)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -288.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="ScoreParent" type="Control" parent="CenterUi/MarginContainer" unique_id=1831636253]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="Score" parent="CenterUi/MarginContainer/ScoreParent" unique_id=943713273 instance=ExtResource("4_pfayw")]
 layout_mode = 1

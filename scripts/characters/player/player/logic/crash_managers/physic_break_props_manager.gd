@@ -28,6 +28,16 @@ func _handle_crash_detect_body_entered(body: Node3D) -> void:
 		parent_test_movement.reduce_ground_speed(speed_reduction)
 	
 	GLPlayerBus.emit_signal("apply_camera_shake", 3.0)
+	
+	var ground_speed: float = parent_test_movement.cached_ground_speed
+	
+	if ground_speed >= 80 : 
+		GLPlayerBus.emit_signal('health_change_request', -15)
+	
+	elif ground_speed >= 60 : 
+		GLPlayerBus.emit_signal('health_change_request', -10)
+	
+
 
 
 func _handle_collision(body: Node3D) -> void:

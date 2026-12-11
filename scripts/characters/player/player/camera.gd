@@ -16,6 +16,9 @@ func _ready() -> void:
 
 
 func _handle_apply_camera_shake(shake_amount: int) -> void:
+	
+	if GLPlayerBus.player_is_boosting : 
+		return
 
 	# Prevent overlapping shakes and position drift
 	if shake_tween and shake_tween.is_valid():

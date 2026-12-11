@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://b7nkkg7trby3k"]
+
+[ext_resource type="Shader" uid="uid://disvqm0x5o7yd" path="res://scripts/ui/health_meter/red_health_meter.gdshader" id="1_nymws"]
+[ext_resource type="Script" uid="uid://dn4uf6nagnemm" path="res://scripts/ui/health_meter/health_meter.gd" id="1_x3fq4"]
+[ext_resource type="FontFile" uid="uid://by0mrpfeda725" path="res://models/fonts/munro.ttf" id="2_6dfpy"]
+[ext_resource type="Script" uid="uid://cmao1vs1vc1in" path="res://scripts/ui/health_meter/logic/helper_change_scale.gd" id="2_v37nx"]
+[ext_resource type="Shader" uid="uid://b5v33faujqirp" path="res://scripts/ui/shaders/masked_scan_lines.gdshader" id="4_bx2x0"]
+[ext_resource type="Texture2D" uid="uid://byk1gwapmdk0v" path="res://models/ui/health_meter/health_meter_ambulance_2.png" id="4_v37nx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6dfpy"]
+shader = ExtResource("1_nymws")
+shader_parameter/fill_amount = 1.0
+shader_parameter/fill_color = Color(0.88319165, 0.010246171, 1.540184e-06, 1)
+shader_parameter/black_threshold = 0.05
+shader_parameter/flash = false
+shader_parameter/flash_speed = 2.0
+shader_parameter/flash_strength = 0.50000002375
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nymws"]
+shader = ExtResource("4_bx2x0")
+shader_parameter/line_color = Color(0, 0, 0, 1)
+shader_parameter/line_opacity = 0.02000000095
+shader_parameter/line_thickness = 2.20000010124012
+shader_parameter/line_spacing = 6.0
+shader_parameter/scroll_speed = 0.2
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_x3fq4"]
+load_path = "res://.godot/imported/health_meter_ambulance.png-bb9117ba6aebd83f4766fb645b9c9fc8.ctex"
+
+[node name="HealthMeter" type="Control" unique_id=1619176057]
+custom_minimum_size = Vector2(200, 150)
+custom_maximum_size = Vector2(200, 150)
+layout_mode = 3
+anchor_left = 0.015000001
+anchor_top = 0.832
+anchor_right = 0.119
+anchor_bottom = 0.97100013
+offset_top = -18.559998
+offset_right = 40.319977
+offset_bottom = 0.099853516
+grow_vertical = 0
+pivot_offset = Vector2(0.5, 0.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 2
+size_flags_vertical = 10
+script = ExtResource("1_x3fq4")
+metadata/_edit_use_anchors_ = true
+
+[node name="Logic" type="Node" parent="." unique_id=1248400397]
+
+[node name="HelperChangeScale" type="Node" parent="Logic" unique_id=1051853059]
+script = ExtResource("2_v37nx")
+
+[node name="AmbulanceMeter" type="TextureRect" parent="." unique_id=1262515484]
+texture_filter = 1
+material = SubResource("ShaderMaterial_6dfpy")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_v37nx")
+
+[node name="HealthPercant" type="Label" parent="." unique_id=206005742]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0009999942
+anchor_top = 0.008133135
+anchor_right = 0.75699997
+anchor_bottom = 0.8692663
+offset_bottom = 0.04999733
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_6dfpy")
+theme_override_font_sizes/font_size = 46
+text = "100%"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ScanLine" type="TextureRect" parent="." unique_id=1380014895]
+texture_filter = 1
+material = SubResource("ShaderMaterial_nymws")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_x3fq4")
+
+[node name="IncrementMeterDelayTimer" type="Timer" parent="." unique_id=835136432]
+wait_time = 0.05

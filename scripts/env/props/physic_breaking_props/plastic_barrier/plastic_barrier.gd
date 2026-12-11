@@ -4,7 +4,7 @@ extends RigidBody3D
 @onready var break_particle_1 : GPUParticles3D = $BreakParticle1
 @onready var plastic_barrier_mesh : MeshInstance3D = $PlasticBarrier
 
-var speed_reduction: float = 0.8
+var speed_reduction: float = 0.2
 
 # impact config
 const MIN_IMPACT_SPEED: float = 40.0

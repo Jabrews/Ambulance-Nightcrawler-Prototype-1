@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://d2tt4fq6ew15y"]
+
+[ext_resource type="Shader" uid="uid://t4mx25m1o225" path="res://scripts/ui/boost_indicator/circle_bar_fill.gdshader" id="1_1nyl1"]
+[ext_resource type="Script" uid="uid://ddwk8cudxkqkp" path="res://scripts/ui/boost_indicator/boost_indicator.gd" id="1_5sr44"]
+[ext_resource type="Texture2D" uid="uid://cly3pygfsuxjc" path="res://models/ui/boost_indicator/circle_bar/circle_bar_bg.png" id="1_8r42e"]
+[ext_resource type="FontFile" uid="uid://by0mrpfeda725" path="res://models/fonts/munro.ttf" id="3_1fdx4"]
+[ext_resource type="Texture2D" uid="uid://cudo3aordb8gd" path="res://models/ui/boost_indicator/labels/up_arrow.png" id="4_ya2yu"]
+[ext_resource type="Shader" uid="uid://7i1qvc0n7ojx" path="res://scripts/ui/boost_indicator/shimmer_shader.gdshader" id="5_ke6gc"]
+[ext_resource type="Texture2D" uid="uid://orq0xa7y2kuh" path="res://models/ui/boost_indicator/labels/space_bar_frames/space_bar_1.png" id="6_i61f3"]
+[ext_resource type="Texture2D" uid="uid://ct3g1ckn8756n" path="res://models/ui/boost_indicator/labels/space_bar_frames/space_bar_2.png" id="7_8wcek"]
+[ext_resource type="Texture2D" uid="uid://b2bspcaliwx7k" path="res://models/ui/boost_indicator/labels/space_bar_frames/space_bar_3.png" id="8_5sr44"]
+[ext_resource type="Texture2D" uid="uid://dt04jdplkv2et" path="res://models/ui/boost_indicator/labels/space_bar_frames/space_bar_4.png" id="9_f7f3g"]
+[ext_resource type="Texture2D" uid="uid://1mkxu8g3y4t6" path="res://models/ui/boost_indicator/labels/space_bar_frames/space_bar_5.png" id="10_8cmxg"]
+[ext_resource type="Texture2D" uid="uid://cifj33yatqune" path="res://models/ui/boost_indicator/labels/space_bar_frames/space_bar_6.png" id="11_cxivm"]
+[ext_resource type="Texture2D" uid="uid://85mhcjrotbxw" path="res://models/ui/button_hints/a_interact.png" id="12_8wcek"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8r42e"]
+shader = ExtResource("1_1nyl1")
+shader_parameter/fill_amount = 0.0
+shader_parameter/fill_center = Vector2(0.5, 0.5)
+shader_parameter/start_angle = 105.0
+shader_parameter/sweep_angle = 330.0
+shader_parameter/pixel_size = 1.0
+shader_parameter/mask_color_1 = Color(0.36443123, 0.36833754, 0.41963837, 1)
+shader_parameter/mask_color_2 = Color(0.41963837, 0.42354468, 0.47434196, 1)
+shader_parameter/mask_tolerance = 0.08
+shader_parameter/fill_color = Color(0.05, 0.35, 0.85, 1)
+shader_parameter/stripe_color = Color(0.2, 0.75, 1, 1)
+shader_parameter/stripe_spacing = 8.0
+shader_parameter/stripe_width = 0.4
+shader_parameter/stripe_speed = 8.0
+shader_parameter/stripe_angle = 45.0
+shader_parameter/flash = false
+shader_parameter/flash_speed = 3.0
+shader_parameter/flash_strength = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ya2yu"]
+shader = ExtResource("5_ke6gc")
+shader_parameter/hologram_enabled = true
+shader_parameter/shimmer_speed = 1.2
+shader_parameter/shimmer_strength = 0.77600003686
+shader_parameter/scanline_strength = 0.08
+shader_parameter/scanline_density = 90.0
+shader_parameter/hologram_tint = Color(7.123351e-06, 0.55820334, 0.73416036, 1)
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_pvdwg"]
+frames = 6
+speed_scale = 10.0
+frame_0/texture = ExtResource("6_i61f3")
+frame_1/texture = ExtResource("7_8wcek")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("8_5sr44")
+frame_2/duration = 1.0
+frame_3/texture = ExtResource("9_f7f3g")
+frame_3/duration = 1.0
+frame_4/texture = ExtResource("10_8cmxg")
+frame_4/duration = 1.0
+frame_5/texture = ExtResource("11_cxivm")
+frame_5/duration = 1.0
+
+[node name="BoostIndicator" type="Control" unique_id=350109897]
+custom_minimum_size = Vector2(400, 400)
+custom_maximum_size = Vector2(400, 400)
+layout_mode = 3
+anchor_left = 0.77900004
+anchor_top = 0.60700005
+anchor_right = 0.98700005
+anchor_bottom = 0.97800004
+offset_left = 0.3199463
+offset_top = 0.4399414
+offset_right = 0.95996094
+offset_bottom = -0.23999023
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+script = ExtResource("1_5sr44")
+metadata/_edit_use_anchors_ = true
+
+[node name="CircleBar" type="TextureRect" parent="." unique_id=739925347]
+texture_filter = 1
+material = SubResource("ShaderMaterial_8r42e")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_8r42e")
+stretch_mode = 5
+
+[node name="InactivePercantParent" type="VBoxContainer" parent="." unique_id=1833215072]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.22
+anchor_top = 0.22
+anchor_right = 0.78
+anchor_bottom = 0.7595
+offset_bottom = 0.19998932
+theme_override_constants/separation = -11
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="BoostLabel" type="Label" parent="InactivePercantParent" unique_id=1427200262]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_1fdx4")
+theme_override_font_sizes/font_size = 30
+text = "BOOST"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="PercantLabel" type="Label" parent="InactivePercantParent" unique_id=107889866]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8195224, 0.93255204, 0.99999994, 1)
+theme_override_fonts/font = ExtResource("3_1fdx4")
+theme_override_font_sizes/font_size = 60
+text = "0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="IncreasingPercantParent" type="HBoxContainer" parent="." unique_id=1794206873]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.22
+anchor_top = 0.22
+anchor_right = 0.78
+anchor_bottom = 0.7595
+offset_bottom = 0.19998169
+theme_override_constants/separation = 5
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="PercantLabel" type="Label" parent="IncreasingPercantParent" unique_id=2028437391]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8195224, 0.93255204, 0.99999994, 1)
+theme_override_fonts/font = ExtResource("3_1fdx4")
+theme_override_font_sizes/font_size = 60
+text = "0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="UpArrow" type="TextureRect" parent="IncreasingPercantParent" unique_id=1757766557]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_ya2yu")
+stretch_mode = 5
+
+[node name="BoostReadyParent" type="VBoxContainer" parent="." unique_id=1738222764]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.22
+anchor_top = 0.22
+anchor_right = 0.78
+anchor_bottom = 0.7595
+offset_bottom = 0.19998932
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="BoostReadyParent" unique_id=1888293916]
+texture_filter = 1
+material = SubResource("ShaderMaterial_ya2yu")
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/line_spacing = -5
+theme_override_fonts/font = ExtResource("3_1fdx4")
+theme_override_font_sizes/font_size = 34
+text = "BOOST
+Ready"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SpaceBar" type="TextureRect" parent="BoostReadyParent" unique_id=140388903]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 40)
+custom_maximum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, 0)
+texture = SubResource("AnimatedTexture_pvdwg")
+metadata/_edit_use_anchors_ = true
+
+[node name="ABtn" type="TextureRect" parent="BoostReadyParent" unique_id=981592210]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(100, 40)
+custom_maximum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_position = Vector2(3, 0)
+texture = ExtResource("12_8wcek")
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="ShowIncreaseDelay" type="Timer" parent="." unique_id=336549389]
+wait_time = 2.0

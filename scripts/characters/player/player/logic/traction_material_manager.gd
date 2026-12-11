@@ -21,13 +21,13 @@ var DEFAULT_ACCELERATION: float
 @export_group("max speed")
 @export var road_max_speed: float = 0.0
 @export var side_walk_max_speed: float = 0.0
-@export var building_line_max_speed: float = 70.0
+@export var building_line_max_speed: float = 80.0
 
 # material acceleration
 @export_group("acceleration")
 @export var road_acceleration: float = 0.0
 @export var side_walk_acceleration: float = 0.0
-@export var building_line_acceleration: float = 10.0
+@export var building_line_acceleration: float = 15.0
 
 # material error detection
 @export_group("material detection")
