@@ -10,15 +10,14 @@ extends StaticBody3D
 var speed_reduction = 0.2
 
 # stop sign
-const STOP_SIGN_IMG = preload("res://models/props/physic_breaking_props/signs/plates/stop_sign/stop_sign.png")
-const STOP_SIGN_NORMAL = preload("res://models/props/physic_breaking_props/signs/plates/stop_sign/stop_sign_normal.png")
-# yeild sign
-const YIELD_SIGN_IMG = preload("res://models/props/physic_breaking_props/signs/plates/yield_sign/yield_sign.png")
-const YIELD_SIGN_NORMAL = preload("res://models/props/physic_breaking_props/signs/plates/yield_sign/yield_sign_normal.png")
+const STOP_SIGN_IMG = preload("res://models/env/props/physic_breaking_props/signs/plates/stop_sign/stop_sign.png")
+const STOP_SIGN_NORMAL = preload("res://models/env/props/physic_breaking_props/signs/plates/stop_sign/stop_sign_normal.png")
+# yield sign
+const YIELD_SIGN_IMG = preload("res://models/env/props/physic_breaking_props/signs/plates/yield_sign/yield_sign.png")
+const YIELD_SIGN_NORMAL = preload("res://models/env/props/physic_breaking_props/signs/plates/yield_sign/yield_sign_normal.png")
 # intersection sign
-const INTERSECTION_SIGN_IMG = preload("res://models/props/physic_breaking_props/signs/plates/intersection_sign/intersection_sign.png")
-const INTERSECTION_SIGN_NORMAL = preload("res://models/props/physic_breaking_props/signs/plates/intersection_sign/intersection_sign_normal.png")
-
+const INTERSECTION_SIGN_IMG = preload("res://models/env/props/physic_breaking_props/signs/plates/intersection_sign/intersection_sign.png")
+const INTERSECTION_SIGN_NORMAL = preload("res://models/env/props/physic_breaking_props/signs/plates/intersection_sign/intersection_sign_normal.png")
 
 # sign config
 @export_enum("stop_sign", "yield_sign", "intersection_sign") var sign_type: String = "stop_sign"

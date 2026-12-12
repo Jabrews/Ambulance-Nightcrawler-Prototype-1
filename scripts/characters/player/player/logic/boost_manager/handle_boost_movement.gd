@@ -11,10 +11,16 @@ extends Node
 @export var boost_turn_speed: float = 2.0
 @export var boost_side_grip: float = 2.0
 
+# initial boost config
+@export_group("initial boost config")
+@export var initial_boost_acceleration: float = 1000
+@export var initial_boost_duration: float = 2.0
+
 # freeze config
 @export var freeze_deceleration: float = 40.0
 
 var boost_active: bool = false
+var boost_elapsed: float = 0.0
 
 
 func _ready() -> void:
@@ -34,6 +40,9 @@ func _handle_toggle_player_initated_boost(toggle_value: bool) -> void:
 	GLPlayerBus.player_is_boosting = toggle_value
 
 	if boost_active:
+		# reset boost duration
+		boost_elapsed = 0.0
+
 		# disable normal movement
 		parent_test_movement.set_physics_process(false)
 
@@ -62,6 +71,14 @@ func _physics_process(delta: float) -> void:
 	var velocity := parent_player.velocity
 	var ground_velocity := Vector3(velocity.x, 0.0, velocity.z)
 
+	# determine active acceleration
+	var active_acceleration: float = boost_acceleration
+
+	if boost_elapsed < initial_boost_duration:
+		active_acceleration = initial_boost_acceleration
+
+	boost_elapsed += delta
+
 	# frozen movement
 	if GLPlayerBus.freeze_movement:
 		ground_velocity = ground_velocity.move_toward(
@@ -89,7 +106,7 @@ func _physics_process(delta: float) -> void:
 		forward_speed = move_toward(
 			forward_speed,
 			boost_max_speed,
-			boost_acceleration * delta
+			active_acceleration * delta
 		)
 
 		# reduce sliding for better control

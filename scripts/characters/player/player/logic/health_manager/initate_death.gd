@@ -5,7 +5,7 @@ extends Node
 @onready var ambulance_sprite : Sprite3D = $"../../../TestAmbulance"
 @onready var lights_parent_node : Node3D = $"../../../Lights"
 # broken ambulance texture
-@onready var t_broken_ambulance : Texture = preload("res://models/test_ambulance/death_effects/broken_ambulance.png")
+@onready var t_broken_ambulance : Texture = preload("res://models/characters/test_ambulance/death_effects/broken_ambulance.png")
 # helper component
 @onready var helper_toggle_scale : Node = $"../HelperToggleScale"
 

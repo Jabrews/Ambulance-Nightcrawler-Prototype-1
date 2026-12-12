@@ -16,7 +16,7 @@ const TIRE_MARK_PS: PackedScene = preload(
 @export var spawn_interval: float = 0.016
 
 # blue tire mark config
-@export var blue_tire_mark_texture: Texture2D = preload("res://models/test_ambulance/tire_mark/tire_mark_boost.png")
+@export var blue_tire_mark_texture: Texture2D = preload("res://models/characters/test_ambulance/tire_mark/tire_mark_boost.png")
 @export var blue_emission_energy: float = 2.0
 
 var spawn_elapsed: float = 0.0

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bx2unyj5c5amj"]
 
 [ext_resource type="Script" uid="uid://2ebbra0uuw02" path="res://scripts/characters/player/crash_particle/crash_particle.gd" id="1_2haqy"]
-[ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/test_ambulance/crash_particle/exsplosion_white.png" id="1_lt3tj"]
+[ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/characters/test_ambulance/crash_particle/exsplosion_white.png" id="1_lt3tj"]
 
 [sub_resource type="Curve" id="Curve_lt3tj"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
