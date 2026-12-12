@@ -14,6 +14,8 @@ const MIN_IMPACT_SPEED: float = 30.0
 const PUSH_MULTIPLIER: float = 1.0
 const PUSH_ANGLE: float = 60.0
 
+@export var point_amount = 10
+
 var is_broken: bool = false
 
 func _ready() -> void:
@@ -48,6 +50,7 @@ func _break_sign(
 	collision_layer = 0
 	collision_mask = 0
 
+
 	# launch both pieces independently
 	push_body(pole_bottom_rigid_body, ground_speed, body_position)
 	push_body(pole_top_rigid_body, ground_speed, body_position)
@@ -56,6 +59,9 @@ func _break_sign(
 	light_parent.visible = false
 	
 	initate_break._start()
+	
+	GLPointFireworkManagerBus.emit_signal('spawn_firework', global_position, point_amount)	
+	GLPointTrackerBus.emit_signal('recieve_points', point_amount)
 	
 
 

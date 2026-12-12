@@ -10,8 +10,10 @@ var speed_reduction: float = 0.3
 
 # impact config
 const MIN_IMPACT_SPEED: float = 20.0
-const PUSH_MULTIPLIER: float = 2.5
+const PUSH_MULTIPLIER: float = 1.5
 const PUSH_ANGLE: float = 70.0
+
+@export var point_amount : int = 10
 
 # break config
 @export var break_delay: float = 0.5
@@ -38,9 +40,12 @@ func _apply_force_velocity(
 
 	# push box away
 	push_object(ground_speed, body_position)
-
+	
 	# wait before exploding
 	await get_tree().create_timer(break_delay).timeout
+	
+	GLPointFireworkManagerBus.emit_signal('spawn_firework', global_position, point_amount)	
+	GLPointTrackerBus.emit_signal('recieve_points', point_amount)
 
 	break_object()
 

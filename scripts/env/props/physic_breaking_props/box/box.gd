@@ -14,6 +14,8 @@ const PUSH_ANGLE: float = 60.0
 # break config
 @export var break_delay: float = 0.3
 
+@export var point_amount : int = 5
+
 var is_broken: bool = false
 
 
@@ -42,6 +44,9 @@ func _apply_force_velocity(
 
 	# push box away
 	push_object(ground_speed, body_position)
+	
+	GLPointFireworkManagerBus.emit_signal('spawn_firework', global_position, point_amount)	
+	GLPointTrackerBus.emit_signal('recieve_points', point_amount)
 
 	# wait before exploding
 	await get_tree().create_timer(break_delay).timeout

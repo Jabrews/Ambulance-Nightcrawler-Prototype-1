@@ -12,6 +12,8 @@ const MIN_IMPACT_SPEED: float = 30.0
 const PUSH_MULTIPLIER: float = 1.0
 const PUSH_ANGLE: float = 60.0
 
+@export var point_amount : int = 15
+
 var is_broken: bool = false
 
 func _ready() -> void:
@@ -34,6 +36,9 @@ func _apply_force_velocity(ground_speed: float, _ground_velocity: Vector3, body_
 
 	# defer physics changes
 	_break_sign.call_deferred(ground_speed, body_position)
+	
+	GLPointFireworkManagerBus.emit_signal('spawn_firework', global_position, point_amount)	
+	GLPointTrackerBus.emit_signal('recieve_points', point_amount)
 
 
 func _break_sign(

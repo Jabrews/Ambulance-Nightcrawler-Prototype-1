@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://df55ltyxo4eup"]
+
+[ext_resource type="Script" uid="uid://b08vy0hj6y2nj" path="res://scripts/game/point_firework_manager/point_fire_work_manager.gd" id="1_aebyl"]
+
+[node name="PointFireworkManager" type="Node3D" unique_id=476515686]
+script = ExtResource("1_aebyl")
+
+[node name="PointFireworkParent" type="Node" parent="." unique_id=1115624520]

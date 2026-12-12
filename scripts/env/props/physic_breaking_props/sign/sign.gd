@@ -30,6 +30,8 @@ const PUSH_ANGLE: float = 60.0
 
 var is_broken: bool = false
 
+@export var point_amount : int = 5
+
 func _ready() -> void:
 
 	# disable rigid body movement
@@ -88,6 +90,9 @@ func _break_sign(
 	# launch both pieces independently
 	push_body(pole_rigid_body, ground_speed, body_position)
 	push_body(plate_rigid_body, ground_speed, body_position)
+	
+	GLPointFireworkManagerBus.emit_signal('spawn_firework', global_position, point_amount)	
+	GLPointTrackerBus.emit_signal('recieve_points', point_amount)
 	
 	initate_break._start()
 	

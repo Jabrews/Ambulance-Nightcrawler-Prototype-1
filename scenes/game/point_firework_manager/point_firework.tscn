@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://c8rk8jrofrjhq"]
+
+[ext_resource type="Script" uid="uid://cfb5y1bs12rc2" path="res://scripts/game/point_firework_manager/point_firework/point_firework.gd" id="1_6gppx"]
+[ext_resource type="FontFile" uid="uid://by0mrpfeda725" path="res://models/fonts/munro.ttf" id="2_g2v46"]
+[ext_resource type="Shader" uid="uid://d3x83a5e1fgan" path="res://scripts/ui/point_tracker/shaders/total_points_shader.gdshader" id="3_d4hwg"]
+[ext_resource type="Texture2D" uid="uid://bgm8o10wtxljr" path="res://models/game/point_firework_manager/firework_frames/firework_frames_01.png" id="4_f3wui"]
+[ext_resource type="Texture2D" uid="uid://c8mm2xbdg637v" path="res://models/game/point_firework_manager/firework_frames/firework_frames_02.png" id="5_egjh5"]
+[ext_resource type="Texture2D" uid="uid://dfflcgrs3mah0" path="res://models/game/point_firework_manager/firework_frames/firework_frames_03.png" id="6_owl0w"]
+[ext_resource type="Texture2D" uid="uid://b14dthkifxgwd" path="res://models/game/point_firework_manager/firework_frames/firework_frames_04.png" id="7_1lkx3"]
+[ext_resource type="Texture2D" uid="uid://d23qgb4pmnlmf" path="res://models/game/point_firework_manager/firework_frames/firework_frames_05.png" id="8_hab2e"]
+[ext_resource type="Texture2D" uid="uid://d2s7butmiie87" path="res://models/game/point_firework_manager/firework_frames/firework_frames_06.png" id="9_08oeq"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_g2v46"]
+frames = 6
+frame_0/texture = ExtResource("4_f3wui")
+frame_0/duration = 0.2
+frame_1/texture = ExtResource("5_egjh5")
+frame_1/duration = 0.2
+frame_2/texture = ExtResource("6_owl0w")
+frame_2/duration = 0.2
+frame_3/texture = ExtResource("7_1lkx3")
+frame_3/duration = 0.2
+frame_4/texture = ExtResource("8_hab2e")
+frame_4/duration = 0.2
+frame_5/texture = ExtResource("9_08oeq")
+frame_5/duration = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mexge"]
+shader = ExtResource("3_d4hwg")
+shader_parameter/text_color = Color(0.4296667, 1, 0.42000002, 1)
+shader_parameter/overlay_color = Color(0.35, 0.85, 0.75, 1)
+shader_parameter/overlay_strength = 0.7350000349125
+shader_parameter/shadow_enabled = true
+shader_parameter/shadow_opacity = 0.65
+shader_parameter/shadow_offset = Vector2(2, 1)
+shader_parameter/shadow_movement = 1.0
+shader_parameter/movement_strength = 20.0
+shader_parameter/movement_speed = 6.0
+shader_parameter/animation_fps = 12.0
+shader_parameter/scanline_strength = 0.0
+shader_parameter/scanline_spacing = 0.0
+shader_parameter/scanline_thickness = 0.0
+shader_parameter/scanline_speed = 0.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_6gppx"]
+viewport_path = NodePath("SubViewport")
+
+[node name="PointFirework" type="Node3D" unique_id=1863396301]
+script = ExtResource("1_6gppx")
+float_height = 20.0
+float_duration = 1.0
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=448714264]
+transparent_bg = true
+size = Vector2i(700, 600)
+
+[node name="Parent" type="Control" parent="SubViewport" unique_id=1209230480]
+custom_minimum_size = Vector2(700, 600)
+custom_maximum_size = Vector2(700, 600)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="FireworkAnimRect" type="TextureRect" parent="SubViewport/Parent" unique_id=1624924838]
+modulate = Color(1.4198572e-06, 0.5726002, 0.052681804, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = SubResource("AnimatedTexture_g2v46")
+
+[node name="TotalPointsLabel" type="Label" parent="SubViewport/Parent" unique_id=170311496]
+texture_filter = 1
+material = SubResource("ShaderMaterial_mexge")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -215.0
+offset_top = -224.0
+offset_right = 215.0
+offset_bottom = 224.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_g2v46")
+theme_override_font_sizes/font_size = 200
+text = "125"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelScreenSprite" type="Sprite3D" parent="." unique_id=1964139025]
+pixel_size = 0.04
+billboard = 1
+texture_filter = 0
+texture = SubResource("ViewportTexture_6gppx")

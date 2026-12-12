@@ -24,7 +24,11 @@ const PUSH_SPEED_MULTIPLIER: float = 1.5
 const BREAK_DELAY: float = 0.6
 const BREAK_DURATION: float = 0.3
 
+# points
+@export var point_amount : int = 10
+
 var is_breaking: bool = false
+
 
 
 func _ready() -> void:
@@ -132,8 +136,13 @@ func break_object() -> void:
 		Vector3.ZERO,
 		BREAK_DURATION
 	)
+	
+	GLPointFireworkManagerBus.emit_signal('spawn_firework', global_position, point_amount)	
+	GLPointTrackerBus.emit_signal('recieve_points', point_amount)
 
 	# wait for particles and animation
 	await get_tree().create_timer(1.0).timeout
+	
+
 
 	queue_free()

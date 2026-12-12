@@ -1,7 +1,6 @@
 extends Node
 
-
-
+var player_refrence : CharacterBody3D
 
 ## traction material manager
 signal player_entered_material(material_type : String)
