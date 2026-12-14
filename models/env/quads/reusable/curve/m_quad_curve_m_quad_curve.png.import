@@ -2,14 +2,14 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqx8wxmwd6xqu"
+uid="uid://bahfbnho4iqoj"
 path.s3tc="res://.godot/imported/m_quad_curve_m_quad_curve.png-bd32f767f36348b65af8a36827c89943.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "6a4c874a1a09a2f3f477d64a05fcb157"
+"md5": "41283a1af5ff3624e3a160c379d86739"
 }
 
 [deps]

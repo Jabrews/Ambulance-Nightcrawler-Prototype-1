@@ -78,7 +78,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 200,
 [node name="QuadCurve" parent="Env" unique_id=1852953768 instance=ExtResource("4_h35hl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200, 0, 0)
 
-[node name="QuadCurve" parent="Env/QuadCurve" unique_id=1097551680 instance=ExtResource("4_h35hl")]
+[node name="QuadCurve" parent="Env/QuadCurve" unique_id=501293055 instance=ExtResource("4_h35hl")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 400)
 
 [node name="Ui" parent="." unique_id=1536175001 instance=ExtResource("6_tkkka")]

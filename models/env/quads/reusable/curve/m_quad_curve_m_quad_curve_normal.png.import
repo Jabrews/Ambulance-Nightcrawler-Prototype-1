@@ -2,14 +2,14 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6r3im0jdqpro"
+uid="uid://b30qyyqjvg1j4"
 path.s3tc="res://.godot/imported/m_quad_curve_m_quad_curve_normal.png-e04c232d1a2114ac25a992c089be1b5f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "d4f2d42ebe97a08ff4dd0cd302f8ce6a"
+"md5": "fb69820ec0f856fc88bbacc1f43a3d93"
 }
 
 [deps]
@@ -32,8 +32,8 @@ mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
-roughness/mode=1
-roughness/src_normal="res://models/env/quads/reusable/curve/m_quad_curve_m_quad_curve_normal.png"
+roughness/mode=0
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

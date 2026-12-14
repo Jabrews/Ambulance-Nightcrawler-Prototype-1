@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://q4w4w0mh0w2e"]
 
-[ext_resource type="Texture2D" uid="uid://cqx8wxmwd6xqu" path="res://models/env/quads/reusable/curve/m_quad_curve_m_quad_curve.png" id="1_houoj"]
-[ext_resource type="Texture2D" uid="uid://c6r3im0jdqpro" path="res://models/env/quads/reusable/curve/m_quad_curve_m_quad_curve_normal.png" id="2_upxal"]
+[ext_resource type="Texture2D" uid="uid://bahfbnho4iqoj" path="res://models/env/quads/reusable/curve/m_quad_curve_m_quad_curve.png" id="1_houoj"]
+[ext_resource type="Texture2D" uid="uid://b30qyyqjvg1j4" path="res://models/env/quads/reusable/curve/m_quad_curve_m_quad_curve_normal.png" id="2_upxal"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_aj6ww"]
 size = Vector3(200, 0.1, 200)
@@ -55,5 +55,5 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1979522854]
 shape = SubResource("BoxShape3D_aj6ww")
 
-[node name="Plane" type="MeshInstance3D" parent="Floor" unique_id=1610780024]
+[node name="Plane" type="MeshInstance3D" parent="Floor" unique_id=410683214]
 mesh = SubResource("ArrayMesh_houoj")
