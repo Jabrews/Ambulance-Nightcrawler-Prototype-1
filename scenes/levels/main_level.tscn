@@ -1,12 +1,8 @@
-[gd_scene format=3 uid="uid://njwl51xo76qj"]
+[gd_scene format=3 uid="uid://v5icry1ip1ya"]
 
 [ext_resource type="PackedScene" uid="uid://dxje3lm2hopk4" path="res://scenes/characters/player/player.tscn" id="1_lx3qq"]
-[ext_resource type="PackedScene" uid="uid://bhkbjfqtdcv5x" path="res://scenes/env/quads/reusable/intersection/quad_intersection.tscn" id="3_8lk3y"]
-[ext_resource type="PackedScene" uid="uid://q4w4w0mh0w2e" path="res://scenes/env/quads/reusable/curve/quad_curve.tscn" id="4_h35hl"]
-[ext_resource type="PackedScene" uid="uid://0n541uyf5v76" path="res://scenes/env/quads/reusable/t_shape/quad_t_shaped.tscn" id="5_kwk8y"]
 [ext_resource type="PackedScene" uid="uid://d3y7oimdric26" path="res://scenes/ui/ui.tscn" id="6_tkkka"]
 [ext_resource type="Shader" uid="uid://1hh45tuongf8" path="res://scripts/env/sky/sky_shader.gdshader" id="31_alpj0"]
-[ext_resource type="PackedScene" uid="uid://1eh8bharyo5f" path="res://scenes/env/quads/reusable/straight/quad_straight.tscn" id="31_m5ih7"]
 [ext_resource type="Script" uid="uid://cs2la7anp8tsm" path="res://scripts/debug_keys.gd" id="34_alpj0"]
 [ext_resource type="PackedScene" uid="uid://df55ltyxo4eup" path="res://scenes/game/point_firework_manager/point_firework_manager.tscn" id="34_m5ih7"]
 
@@ -57,29 +53,6 @@ directional_shadow_max_distance = 400.0
 
 [node name="WorldEnvironment2" type="WorldEnvironment" parent="Env" unique_id=1678227642]
 environment = SubResource("Environment_vch1a")
-
-[node name="QuadTShaped" parent="Env" unique_id=1910963491 instance=ExtResource("5_kwk8y")]
-
-[node name="QuadStraight" parent="Env" unique_id=713058398 instance=ExtResource("31_m5ih7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 600)
-
-[node name="QuadStraight2" parent="Env" unique_id=971591179 instance=ExtResource("31_m5ih7")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 200)
-
-[node name="QuadStraight3" parent="Env" unique_id=91229110 instance=ExtResource("31_m5ih7")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -200, 0, 200)
-
-[node name="QuadIntersection" parent="Env" unique_id=205988321 instance=ExtResource("3_8lk3y")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 400)
-
-[node name="QuadStraight4" parent="Env" unique_id=1572963392 instance=ExtResource("31_m5ih7")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 200, 0, 400)
-
-[node name="QuadCurve" parent="Env" unique_id=1852953768 instance=ExtResource("4_h35hl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200, 0, 0)
-
-[node name="QuadCurve" parent="Env/QuadCurve" unique_id=501293055 instance=ExtResource("4_h35hl")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 400)
 
 [node name="Ui" parent="." unique_id=1536175001 instance=ExtResource("6_tkkka")]
 

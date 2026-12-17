@@ -2,7 +2,7 @@ extends Node
 
 # components
 @onready var parent_player: CharacterBody3D = $"../.."
-@onready var boost_drift_manager: Node = $BoostDriftManager # NEW
+@onready var boost_drift_manager: Node = $BoostDriftManager
 @onready var speed_cloud_spawner: Node = $SpeedCloudSpawner
 
 # crash managers
@@ -14,7 +14,8 @@ extends Node
 @export var acceleration: float = 20.0
 @export var brake_strength: float = 50.0
 @export var friction: float = 10.0
-@export var turn_speed: float = 4.0
+@export var max_turn_speed: float = 4.0
+@export var min_turn_speed: float = 2.0
 @export var side_grip: float = 1.5
 @export var burnout_max_speed: float = 2.0
 
@@ -58,7 +59,7 @@ func _physics_process(delta: float) -> void:
 					Vector3.ZERO, brake_strength * delta
 				)
 
-		# NEW: cache speed before turning
+		# cache speed before turning
 		var previous_ground_speed := ground_velocity.length()
 
 		var forward := -parent_player.global_transform.basis.z.normalized()
@@ -68,8 +69,20 @@ func _physics_process(delta: float) -> void:
 			-1.0, 1.0
 		)
 
+		# decrease turn speed as ground speed increases
+		var turn_speed_ratio := clampf(
+			previous_ground_speed / max_speed,
+			0.0, 1.0
+		)
+
+		var current_turn_speed := lerpf(
+			max_turn_speed,
+			min_turn_speed,
+			turn_speed_ratio
+		)
+
 		parent_player.rotate_y(
-			steering * turn_speed * speed_ratio * delta
+			steering * current_turn_speed * speed_ratio * delta
 		)
 
 		if not both_pedals:
@@ -104,7 +117,7 @@ func _physics_process(delta: float) -> void:
 				+ right * sideways_speed
 			)
 
-			# NEW: retain speed during high-speed forward turns
+			# retain speed during high-speed forward turns
 			if throttle > 0.0 and forward_speed > 0.0:
 				ground_velocity = boost_drift_manager.preserve_turn_speed(
 					ground_velocity,
@@ -129,8 +142,7 @@ func _physics_process(delta: float) -> void:
 
 	var ground_speed: float = get_ground_speed()
 
-	# NEW: boost drift manager
-	# handles drift detection, boost generation and tire marks
+	# boost drift manager
 	boost_drift_manager.update_drift(
 		ground_speed,
 		steering,
@@ -160,11 +172,11 @@ func cache_ground_movement() -> void:
 
 
 func reduce_ground_speed(amount: float) -> void:
-	
+
 	# prevent if boosting
-	if GLPlayerBus.player_is_boosting : 
+	if GLPlayerBus.player_is_boosting:
 		return
-	
+
 	amount = clampf(amount, 0.0, 1.0)
 
 	parent_player.velocity.x *= 1.0 - amount

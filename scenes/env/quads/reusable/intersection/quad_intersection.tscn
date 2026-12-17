@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bhkbjfqtdcv5x"]
 
-[ext_resource type="Texture2D" uid="uid://b7yas06vhpc35" path="res://models/env/quads/reusable/intersection/m_quad_intersection_m_quad_intersection.png" id="1_7nkh0"]
+[ext_resource type="Texture2D" uid="uid://c2qdtnedefirw" path="res://models/env/quads/reusable/intersection/m_quad_intersection_m_quad_intersection-export.png" id="1_7nkh0"]
 [ext_resource type="Texture2D" uid="uid://m3wl72vjjcc6" path="res://models/env/quads/reusable/intersection/m_quad_intersection_m_quad_intersection_normal.png" id="2_cpoas"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_y2yu4"]
@@ -15,7 +15,7 @@ normal_texture = ExtResource("2_cpoas")
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_s38tj"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_cpoas"]
 _surfaces = [{
 "aabb": AABB(-100, 0, -100, 200, 1e-05, 200),
 "format": 34896613377,
@@ -45,7 +45,7 @@ _surfaces = [{
 "vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 255, 191, 255, 255, 0, 0, 0, 0, 255, 191, 255, 255, 0, 0, 255, 255, 255, 191, 0, 0, 0, 0, 0, 0, 255, 191, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127)
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_s38tj")
+shadow_mesh = SubResource("ArrayMesh_cpoas")
 
 [node name="QuadIntersection" type="Node3D" unique_id=205988321]
 

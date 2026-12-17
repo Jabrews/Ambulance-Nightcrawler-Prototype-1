@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://da58scsbtlj5c" path="res://models/env/props/physic_breaking_props/plastic_barrier/m_Plastic_Barrier_PlasticBarrier_uv_normal.png" id="2_p2v0s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p0cd0"]
-size = Vector3(1, 7, 12)
+size = Vector3(3.2736816, 7, 12)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2hnms"]
 resource_name = "Material"
@@ -81,11 +81,12 @@ size = Vector2(2, 2)
 
 [node name="PlasticBarrier" type="RigidBody3D" unique_id=1462410123 groups=["physic_breaking_prop"]]
 collision_layer = 8
-collision_mask = 15
+collision_mask = 13
 freeze = true
 script = ExtResource("1_p2v0s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1301438265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015991211, 0, 0)
 shape = SubResource("BoxShape3D_p0cd0")
 
 [node name="PlasticBarrier" type="MeshInstance3D" parent="." unique_id=1413232207]

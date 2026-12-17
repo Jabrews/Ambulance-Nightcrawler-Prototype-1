@@ -78,16 +78,16 @@ size = Vector2(4, 4)
 size = Vector3(5, 5, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hv5x3"]
-size = Vector3(10.613342, 10.6, 4.7558594)
+size = Vector3(10.613342, 10.6, 5.2353516)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tebod"]
 size = Vector3(10.802048, 10.6, 1.3256454)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6nfx3"]
-size = Vector3(11.318151, 10.6, 15.911175)
+size = Vector3(10.957416, 10.6, 15.911175)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3hnlq"]
-size = Vector3(0.53154445, 10.6, 15.911175)
+size = Vector3(0.13000488, 10.6, 15.911175)
 
 [sub_resource type="Curve" id="Curve_4kqyw"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(2e-05, 1), 0.0, 0.0, 0, 0, Vector2(0.9932432, 0), 0.0, 0.0, 0, 0]
@@ -482,23 +482,24 @@ script = ExtResource("1_7uws0")
 
 [node name="TestMovement" type="Node" parent="Logic" unique_id=1905881613]
 script = ExtResource("2_t61fv")
-max_speed = 100.0
-turn_speed = 2.0
+max_speed = 130.0
+acceleration = 25.0
+max_turn_speed = 3.0
 burnout_max_speed = 1.0
 
 [node name="SpeedCloudSpawner" type="Node" parent="Logic/TestMovement" unique_id=818055437]
 script = ExtResource("4_3xnwo")
-tier_1_ground_threshold = 50.0
-tier_2_ground_threshold = 60.0
-tier_3_ground_threshold = 85.0
+tier_1_ground_threshold = 65.0
+tier_2_ground_threshold = 80.0
+tier_3_ground_threshold = 100.0
 
 [node name="BoostDriftManager" type="Node" parent="Logic/TestMovement" unique_id=1497428926]
 script = ExtResource("5_3hnlq")
-side_pressure_threshold = 40.0
-steering_threshold = 0.2
-boost_drift_delay = 0.5
-high_speed_threshold = 65.0
-high_speed_boost_multiplier = 3.0
+side_pressure_threshold = 60.0
+steering_threshold = 0.5
+boost_drift_delay = 0.3
+high_speed_boost_multiplier = 5.0
+high_speed_retention = 0.6
 
 [node name="TireMarkSpawner" type="Node" parent="Logic/TestMovement/BoostDriftManager" unique_id=1593993486]
 script = ExtResource("5_d73qs")
@@ -513,6 +514,10 @@ blue_emission_energy = 1.0
 
 [node name="SolidTilesManager" type="Node" parent="Logic/CrashManagers" unique_id=155687995]
 script = ExtResource("7_blysn")
+tier_1_ground_threshold = 50.0
+tier_2_ground_threshold = 60.0
+tier_3_ground_threshold = 80.0
+tier_4_ground_threshold = 90.0
 
 [node name="CrashParticleParentNode" type="Node" parent="Logic/CrashManagers/SolidTilesManager" unique_id=1235109164]
 
@@ -554,6 +559,7 @@ script = ExtResource("13_6nfx3")
 
 [node name="InitateBoost" type="Node" parent="Logic/BoostManager" unique_id=1299856478]
 script = ExtResource("15_bxwvg")
+boost_duration = 2.5
 
 [node name="BoostDurationTimer" type="Timer" parent="Logic/BoostManager/InitateBoost" unique_id=1671250385]
 wait_time = 3.0
@@ -561,6 +567,8 @@ one_shot = true
 
 [node name="HandleBoostMovement" type="Node" parent="Logic/BoostManager" unique_id=2006689423]
 script = ExtResource("16_2v4cy")
+boost_acceleration = 20.0
+boost_turn_speed = 3.0
 
 [node name="BoostIncrementTimer" type="Timer" parent="Logic/BoostManager" unique_id=413028518]
 wait_time = 0.5
@@ -691,7 +699,7 @@ collision_layer = 0
 collision_mask = 29
 
 [node name="CollBox" type="CollisionShape3D" parent="DetectAreas/CrashDetect" unique_id=2121683090]
-transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0.037105232, 4.8, -10.406945)
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0.037105232, 4.8, -10.658679)
 shape = SubResource("BoxShape3D_hv5x3")
 debug_color = Color(0.7477156, 0.45991325, 7.70092e-07, 0.41960785)
 
@@ -701,12 +709,12 @@ shape = SubResource("BoxShape3D_tebod")
 debug_color = Color(0.7477156, 0.45991325, 7.70092e-07, 0.41960785)
 
 [node name="CollBox3" type="CollisionShape3D" parent="DetectAreas/CrashDetect" unique_id=1706422832]
-transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0.23535305, 4.8, -0.17858034)
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0.045966715, 4.8, -0.17858034)
 shape = SubResource("BoxShape3D_6nfx3")
 debug_color = Color(0.7477156, 0.45991325, 7.70092e-07, 0.41960785)
 
 [node name="CollBox4" type="CollisionShape3D" parent="DetectAreas/CrashDetect" unique_id=1511422488]
-transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -5.9908485, 4.8, -0.17858034)
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -5.7800403, 4.8, -0.17858034)
 shape = SubResource("BoxShape3D_3hnlq")
 debug_color = Color(0.7477156, 0.45991325, 7.70092e-07, 0.41960785)
 

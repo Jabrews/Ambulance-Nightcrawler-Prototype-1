@@ -94,8 +94,8 @@ size_flags_vertical = 8
 theme_override_constants/separation = 25
 
 [node name="MiniMapPlaceholder" type="ColorRect" parent="CenterUi/MarginContainer/BottomLeft" unique_id=1613270673]
-custom_minimum_size = Vector2(200, 300)
-custom_maximum_size = Vector2(200, 300)
+custom_minimum_size = Vector2(300, 300)
+custom_maximum_size = Vector2(400, 400)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
