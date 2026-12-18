@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://cksnehder2hi4"]
+
+[ext_resource type="Texture2D" uid="uid://bahfbnho4iqoj" path="res://models/env/quads/reusable/curve/m_quad_curve_m_quad_curve.png" id="3_1xfpl"]
+[ext_resource type="Texture2D" uid="uid://b30qyyqjvg1j4" path="res://models/env/quads/reusable/curve/m_quad_curve_m_quad_curve_normal.png" id="4_u4fee"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1xfpl"]
+size = Vector3(200, 0.1, 200)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_48f03"]
+resource_name = "m_quad_straight"
+cull_mode = 2
+albedo_texture = ExtResource("3_1xfpl")
+normal_enabled = true
+normal_texture = ExtResource("4_u4fee")
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_iiw3e"]
+_surfaces = [{
+"aabb": AABB(-100, 0, -100, 200, 1e-05, 200),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"name": "m_quad_straight",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_dgjew"]
+resource_name = "m_quad_curve_Plane"
+_surfaces = [{
+"aabb": AABB(-100, 0, -100, 200, 1e-05, 200),
+"attribute_data": PackedByteArray(0, 0, 255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"material": SubResource("StandardMaterial3D_48f03"),
+"name": "m_quad_straight",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 255, 191, 255, 255, 0, 0, 0, 0, 255, 191, 255, 255, 0, 0, 255, 255, 255, 191, 0, 0, 0, 0, 0, 0, 255, 191, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_iiw3e")
+
+[sub_resource type="BoxMesh" id="BoxMesh_o2a75"]
+size = Vector3(81.479614, 87.56824, 44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yugqa"]
+size = Vector3(46.416992, 88.19995, 53.705566)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1xfpl"]
+size = Vector3(41.566895, 92.517456, 56.27957)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u4fee"]
+size = Vector3(41.566895, 135.11798, 51.66043)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dgjew"]
+size = Vector3(10, 40, 10)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_38x1d"]
+top_radius = 4.9335938
+bottom_radius = 4.9335938
+height = 13.460205
+
+[node name="QuadProtestCurve" type="Node3D" unique_id=1592347923]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=844568812]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=835113176]
+shape = SubResource("BoxShape3D_1xfpl")
+
+[node name="Plane" type="MeshInstance3D" parent="Floor" unique_id=1119087575]
+mesh = SubResource("ArrayMesh_dgjew")
+
+[node name="BuildingOne" type="Node3D" parent="." unique_id=1619751855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.346151, 0, -1.5704842)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BuildingOne" unique_id=45621035]
+transform = Transform3D(0.91657466, 0, 0.39986363, 0, 1, 0, -0.39986363, 0, 0.91657466, -13.876148, 43.71794, -53.655807)
+mesh = SubResource("BoxMesh_o2a75")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="BuildingOne" unique_id=651585477]
+transform = Transform3D(0.64094657, 0, 0.7675856, 0, 1, 0, -0.7675856, 0, 0.64094657, -51.493134, 44.0338, -29.767838)
+mesh = SubResource("BoxMesh_yugqa")
+
+[node name="BuildingTwo" type="Node3D" parent="." unique_id=853360904]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="BuildingTwo" unique_id=1820709824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.96634, 46.19255, 52.54625)
+mesh = SubResource("BoxMesh_1xfpl")
+
+[node name="BuildingThree" type="Node3D" parent="." unique_id=403001933]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 123.875565, 0, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="BuildingThree" unique_id=479399850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.96625, 67.49281, 52.269302)
+mesh = SubResource("BoxMesh_u4fee")
+
+[node name="Trees" type="Node3D" parent="." unique_id=16680843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.9705, 19.828423, 62.6693)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees" unique_id=1886272866]
+mesh = SubResource("BoxMesh_dgjew")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees" unique_id=376891560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.127964, 0, 23.795238)
+mesh = SubResource("BoxMesh_dgjew")
+
+[node name="FireBarrells" type="Node3D" parent="." unique_id=1322044888]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FireBarrells" unique_id=1029192666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3510895, 5.7301025, 0.7732849)
+mesh = SubResource("CylinderMesh_38x1d")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="FireBarrells" unique_id=342688622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91.35508, 5.7301025, 14.127525)
+mesh = SubResource("CylinderMesh_38x1d")

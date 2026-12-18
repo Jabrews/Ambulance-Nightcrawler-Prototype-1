@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bughc8gfm1f8x"]
+
+[ext_resource type="Texture2D" uid="uid://ct2v1fefyr6p0" path="res://models/env/quads/reusable/t_shape/m_quad_t_shaped_m_t_shaped.png" id="1_hpq2s"]
+[ext_resource type="Texture2D" uid="uid://c727x5esirj1q" path="res://models/env/quads/reusable/t_shape/m_quad_t_shaped_m_t_shaped_normal.png" id="2_nr4mp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wwgd6"]
+size = Vector3(200, 0.1, 200)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eygvo"]
+resource_name = "m_quad_straight"
+cull_mode = 2
+albedo_texture = ExtResource("1_hpq2s")
+normal_enabled = true
+normal_texture = ExtResource("2_nr4mp")
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_7p02u"]
+_surfaces = [{
+"aabb": AABB(-100, 0, -100, 200, 1e-05, 200),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"name": "m_quad_straight",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_wwgd6"]
+resource_name = "m_quad_t_shaped_Plane"
+_surfaces = [{
+"aabb": AABB(-100, 0, -100, 200, 1e-05, 200),
+"attribute_data": PackedByteArray(0, 0, 255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"material": SubResource("StandardMaterial3D_eygvo"),
+"name": "m_quad_straight",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 255, 191, 255, 255, 0, 0, 0, 0, 255, 191, 255, 255, 0, 0, 255, 255, 255, 191, 0, 0, 0, 0, 0, 0, 255, 191, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_7p02u")
+
+[node name="QuadProtestTShape" type="Node3D" unique_id=1120974472]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1397261002]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1501991040]
+shape = SubResource("BoxShape3D_wwgd6")
+
+[node name="Plane" type="MeshInstance3D" parent="Floor" unique_id=1224075489]
+mesh = SubResource("ArrayMesh_wwgd6")

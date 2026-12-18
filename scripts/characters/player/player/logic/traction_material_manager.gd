@@ -10,24 +10,40 @@ var current_material: String = "road"
 # default movement values
 var DEFAULT_MAX_SPEED: float
 var DEFAULT_ACCELERATION: float
+var DEFAULT_TURN_MIN: float
+var DEFAULT_TURN_MAX: float
 
 # material scale
 @export_group("scale")
 @export var road_scale: float = 1.0
 @export var side_walk_scale: float = 1.05
 @export var building_line_scale: float = 1.1
+@export var gas_station_scale: float = 1.0
 
 # material max speed
 @export_group("max speed")
 @export var road_max_speed: float = 0.0
 @export var side_walk_max_speed: float = 0.0
 @export var building_line_max_speed: float = 80.0
+@export var gas_station_max_speed: float = 0.0
 
 # material acceleration
 @export_group("acceleration")
 @export var road_acceleration: float = 0.0
 @export var side_walk_acceleration: float = 0.0
 @export var building_line_acceleration: float = 15.0
+@export var gas_station_acceleration: float = 0.0
+
+# material turn speed
+@export_group("turn speed")
+@export var road_turn_min: float = 0.0
+@export var road_turn_max: float = 0.0
+@export var side_walk_turn_min: float = 0.0
+@export var side_walk_turn_max: float = 0.0
+@export var building_line_turn_min: float = 0.0
+@export var building_line_turn_max: float = 0.0
+@export var gas_station_turn_min: float = 4.0
+@export var gas_station_turn_max: float = 4.0
 
 # material error detection
 @export_group("material detection")
@@ -47,6 +63,8 @@ func _ready() -> void:
 	# Capture original movement values
 	DEFAULT_MAX_SPEED = parent_test_movement.max_speed
 	DEFAULT_ACCELERATION = parent_test_movement.acceleration
+	DEFAULT_TURN_MIN = parent_test_movement.min_turn_speed
+	DEFAULT_TURN_MAX = parent_test_movement.max_turn_speed
 
 	# Connect material signals
 	GLPlayerBus.connect(
@@ -69,7 +87,12 @@ func _ready() -> void:
 
 
 func _handle_player_entered_material(new_material_type: String) -> void:
-	if new_material_type not in ["road", "side_walk", "building_line"]:
+	if new_material_type not in [
+		"road",
+		"side_walk",
+		"building_line",
+		"gas_station"
+	]:
 		return
 
 	material_refresh_timer.stop()
@@ -86,22 +109,37 @@ func _apply_material_settings(material_type: String) -> void:
 	var target_scale: float
 	var target_max_speed: float
 	var target_acceleration: float
+	var target_turn_min: float
+	var target_turn_max: float
 
 	match material_type:
 		"road":
 			target_scale = road_scale
 			target_max_speed = road_max_speed
 			target_acceleration = road_acceleration
+			target_turn_min = road_turn_min
+			target_turn_max = road_turn_max
 
 		"side_walk":
 			target_scale = side_walk_scale
 			target_max_speed = side_walk_max_speed
 			target_acceleration = side_walk_acceleration
+			target_turn_min = side_walk_turn_min
+			target_turn_max = side_walk_turn_max
 
 		"building_line":
 			target_scale = building_line_scale
 			target_max_speed = building_line_max_speed
 			target_acceleration = building_line_acceleration
+			target_turn_min = building_line_turn_min
+			target_turn_max = building_line_turn_max
+
+		"gas_station":
+			target_scale = gas_station_scale
+			target_max_speed = gas_station_max_speed
+			target_acceleration = gas_station_acceleration
+			target_turn_min = gas_station_turn_min
+			target_turn_max = gas_station_turn_max
 
 		_:
 			return
@@ -113,9 +151,17 @@ func _apply_material_settings(material_type: String) -> void:
 	if target_acceleration == 0.0:
 		target_acceleration = DEFAULT_ACCELERATION
 
+	if target_turn_min == 0.0:
+		target_turn_min = DEFAULT_TURN_MIN
+
+	if target_turn_max == 0.0:
+		target_turn_max = DEFAULT_TURN_MAX
+
 	# Apply movement settings
 	parent_test_movement.max_speed = target_max_speed
 	parent_test_movement.acceleration = target_acceleration
+	parent_test_movement.min_turn_speed = target_turn_min
+	parent_test_movement.max_turn_speed = target_turn_max
 
 	# Apply visual settings
 	_update_player_scale(target_scale)

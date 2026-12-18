@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bjrdtn57xslu0"]
 
-[ext_resource type="PackedScene" uid="uid://bapq83dvfpjqo" path="res://scenes/env/quads/tunnell/quad_tunnell.tscn" id="3_vbfgb"]
+[ext_resource type="PackedScene" uid="uid://cksnehder2hi4" path="res://scenes/env/quads/themed/protest/protest_curve/quad_protest_curve.tscn" id="2_0e0u2"]
+[ext_resource type="PackedScene" uid="uid://bapq83dvfpjqo" path="res://scenes/env/quads/reusable/tunnell/quad_tunnell.tscn" id="3_vbfgb"]
 [ext_resource type="PackedScene" uid="uid://0n541uyf5v76" path="res://scenes/env/quads/reusable/t_shape/quad_t_shaped.tscn" id="4_lxfn4"]
 [ext_resource type="PackedScene" uid="uid://d3y7oimdric26" path="res://scenes/ui/ui.tscn" id="4_vbfgb"]
 [ext_resource type="PackedScene" uid="uid://1eh8bharyo5f" path="res://scenes/env/quads/reusable/straight/quad_straight.tscn" id="5_e2q1c"]
@@ -149,66 +150,70 @@ directional_shadow_max_distance = 400.0
 [node name="WorldEnvironment2" type="WorldEnvironment" parent="Env" unique_id=968080618]
 environment = SubResource("Environment_5v5gx")
 
-[node name="ReusableQuads" type="Node3D" parent="Env" unique_id=910377040]
+[node name="Quads" type="Node3D" parent="Env" unique_id=2108760902]
 
-[node name="QuadTunnell" parent="Env/ReusableQuads" unique_id=1025488765 instance=ExtResource("3_vbfgb")]
+[node name="ThemedQuads" type="Node3D" parent="Env/Quads" unique_id=1682897332]
+
+[node name="QuadProtestCurve" parent="Env/Quads/ThemedQuads" unique_id=1592347923 instance=ExtResource("2_0e0u2")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 600, 0, -600)
+
+[node name="ReusableQuads" type="Node3D" parent="Env/Quads" unique_id=910377040]
+
+[node name="QuadTunnell" parent="Env/Quads/ReusableQuads" unique_id=1025488765 instance=ExtResource("3_vbfgb")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="QuadTunnell2" parent="Env/ReusableQuads" unique_id=1958553444 instance=ExtResource("3_vbfgb")]
+[node name="QuadTunnell2" parent="Env/Quads/ReusableQuads" unique_id=1958553444 instance=ExtResource("3_vbfgb")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1000, 0, 200)
 
-[node name="QuadTShaped" parent="Env/ReusableQuads" unique_id=1910963491 instance=ExtResource("4_lxfn4")]
+[node name="QuadTShaped" parent="Env/Quads/ReusableQuads" unique_id=1910963491 instance=ExtResource("4_lxfn4")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 200, 0, 0)
 
-[node name="QuadTShaped4" parent="Env/ReusableQuads" unique_id=1651957356 instance=ExtResource("4_lxfn4")]
+[node name="QuadTShaped4" parent="Env/Quads/ReusableQuads" unique_id=1651957356 instance=ExtResource("4_lxfn4")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 200, 0, -200)
 
-[node name="QuadStraight" parent="Env/ReusableQuads" unique_id=260094045 instance=ExtResource("5_e2q1c")]
+[node name="QuadStraight" parent="Env/Quads/ReusableQuads" unique_id=260094045 instance=ExtResource("5_e2q1c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, -400)
 
-[node name="QuadCurve" parent="Env/ReusableQuads" unique_id=1852953768 instance=ExtResource("6_ruqf1")]
+[node name="QuadCurve" parent="Env/Quads/ReusableQuads" unique_id=1852953768 instance=ExtResource("6_ruqf1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, -600)
 
-[node name="QuadTShaped5" parent="Env/ReusableQuads" unique_id=620632552 instance=ExtResource("4_lxfn4")]
+[node name="QuadTShaped5" parent="Env/Quads/ReusableQuads" unique_id=620632552 instance=ExtResource("4_lxfn4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 400, 0, -600)
 
-[node name="QuadCurve5" parent="Env/ReusableQuads" unique_id=283764341 instance=ExtResource("6_ruqf1")]
+[node name="QuadCurve5" parent="Env/Quads/ReusableQuads" unique_id=283764341 instance=ExtResource("6_ruqf1")]
 transform = Transform3D(7.5497894e-08, 0, 1, 0, 1, 0, -1, 0, 7.5497894e-08, 800, 0, -200)
 
-[node name="QuadCurve6" parent="Env/ReusableQuads" unique_id=1996425647 instance=ExtResource("6_ruqf1")]
+[node name="QuadCurve6" parent="Env/Quads/ReusableQuads" unique_id=1996425647 instance=ExtResource("6_ruqf1")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 600, 0, -400)
 
-[node name="QuadStraight4" parent="Env/ReusableQuads" unique_id=770978510 instance=ExtResource("5_e2q1c")]
+[node name="QuadStraight4" parent="Env/Quads/ReusableQuads" unique_id=770978510 instance=ExtResource("5_e2q1c")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 800, 0, 0)
 
-[node name="QuadTShaped6" parent="Env/ReusableQuads" unique_id=1107469538 instance=ExtResource("4_lxfn4")]
+[node name="QuadTShaped6" parent="Env/Quads/ReusableQuads" unique_id=1107469538 instance=ExtResource("4_lxfn4")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1000, 0, -400)
 
-[node name="QuadTShaped7" parent="Env/ReusableQuads" unique_id=498375054 instance=ExtResource("4_lxfn4")]
+[node name="QuadTShaped7" parent="Env/Quads/ReusableQuads" unique_id=498375054 instance=ExtResource("4_lxfn4")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1000, 0, 0)
 
-[node name="QuadCurve7" parent="Env/ReusableQuads" unique_id=1804351798 instance=ExtResource("6_ruqf1")]
+[node name="QuadCurve7" parent="Env/Quads/ReusableQuads" unique_id=1804351798 instance=ExtResource("6_ruqf1")]
 transform = Transform3D(7.5497894e-08, 0, 1, 0, 1, 0, -1, 0, 7.5497894e-08, 600, 0, 0)
 
-[node name="QuadCurve8" parent="Env/ReusableQuads" unique_id=1700540822 instance=ExtResource("6_ruqf1")]
+[node name="QuadCurve8" parent="Env/Quads/ReusableQuads" unique_id=1700540822 instance=ExtResource("6_ruqf1")]
 transform = Transform3D(-1, 0, 3.1786506e-08, 0, 1, 0, -3.1786506e-08, 0, -1, 400, 0, 0)
 
-[node name="QuadCurve9" parent="Env/ReusableQuads" unique_id=2013459520 instance=ExtResource("6_ruqf1")]
+[node name="QuadCurve9" parent="Env/Quads/ReusableQuads" unique_id=2013459520 instance=ExtResource("6_ruqf1")]
 transform = Transform3D(1.1924882e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924882e-08, 600, 0, -200)
 
-[node name="QuadTShaped8" parent="Env/ReusableQuads" unique_id=1755054358 instance=ExtResource("4_lxfn4")]
+[node name="QuadTShaped8" parent="Env/Quads/ReusableQuads" unique_id=1755054358 instance=ExtResource("4_lxfn4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 800, 0, -400)
 
-[node name="GasStation" parent="Env/ReusableQuads" unique_id=2147472342 instance=ExtResource("6_ckkav")]
+[node name="GasStation" parent="Env/Quads/ReusableQuads" unique_id=2147472342 instance=ExtResource("6_ckkav")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1000, 0, -600)
 
-[node name="QuadStraight2" parent="Env/ReusableQuads" unique_id=713058398 instance=ExtResource("5_e2q1c")]
+[node name="QuadStraight2" parent="Env/Quads/ReusableQuads" unique_id=713058398 instance=ExtResource("5_e2q1c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 400, 0, -400)
 
-[node name="QuadCurve10" parent="Env/ReusableQuads" unique_id=843001593 instance=ExtResource("6_ruqf1")]
-transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, 600, 0, -600)
-
-[node name="QuadTShaped9" parent="Env/ReusableQuads" unique_id=1284140945 instance=ExtResource("4_lxfn4")]
+[node name="QuadTShaped9" parent="Env/Quads/ReusableQuads" unique_id=1284140945 instance=ExtResource("4_lxfn4")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1000, 0, -200)
 
 [node name="Buildings" type="Node3D" parent="Env" unique_id=147066799]
@@ -333,66 +338,6 @@ shape = SubResource("ConcavePolygonShape3D_ilafv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 2.7150006)
 mesh = SubResource("ArrayMesh_r6cmx")
 
-[node name="Building18" type="StaticBody3D" parent="Env/Buildings" unique_id=1088430091 groups=["static_prop"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 676.3732, 0, -546.281)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/Buildings/Building18" unique_id=1999591520]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 2.7150006)
-shape = SubResource("ConcavePolygonShape3D_ilafv")
-
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/Buildings/Building18" unique_id=977436762]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.118103, 0, 2.7150269)
-mesh = SubResource("ArrayMesh_r6cmx")
-
-[node name="Building19" type="StaticBody3D" parent="Env/Buildings" unique_id=151377622 groups=["static_prop"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 667.27814, 0, -592.4757)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/Buildings/Building19" unique_id=1567275547]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 2.7150006)
-shape = SubResource("ConcavePolygonShape3D_ilafv")
-
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/Buildings/Building19" unique_id=1458548383]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.118103, 0, 2.7150269)
-mesh = SubResource("ArrayMesh_r6cmx")
-
-[node name="Building20" type="StaticBody3D" parent="Env/Buildings" unique_id=2121729907 groups=["static_prop"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 647.7804, 0, -637.46893)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/Buildings/Building20" unique_id=737977482]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 2.7150006)
-shape = SubResource("ConcavePolygonShape3D_ilafv")
-
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/Buildings/Building20" unique_id=1658090346]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.118103, 0, 2.7150269)
-mesh = SubResource("ArrayMesh_r6cmx")
-
-[node name="Building21" type="StaticBody3D" parent="Env/Buildings" unique_id=686223811 groups=["static_prop"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 600.17584, 0, -661.9203)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/Buildings/Building21" unique_id=1267204270]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 2.7150006)
-shape = SubResource("ConcavePolygonShape3D_ilafv")
-
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/Buildings/Building21" unique_id=650953375]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.81604, 0, 9.910767)
-mesh = SubResource("ArrayMesh_r6cmx")
-
-[node name="Building22" type="StaticBody3D" parent="Env/Buildings" unique_id=1071914154 groups=["static_prop"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 551.857, 0, -666.41876)
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Env/Buildings/Building22" unique_id=1977902874]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 2.7150006)
-shape = SubResource("ConcavePolygonShape3D_ilafv")
-
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/Buildings/Building22" unique_id=2044352385]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 2.7150006)
-mesh = SubResource("ArrayMesh_r6cmx")
-
 [node name="Building14" type="StaticBody3D" parent="Env/Buildings" unique_id=262565093 groups=["static_prop"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 716.39233, 0, -334.21667)
 collision_mask = 0
@@ -428,18 +373,6 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Env/Buildings/Building16" unique_id=854835325]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 2.7150006)
 shape = SubResource("ConcavePolygonShape3D_ilafv")
-
-[node name="BuildingTest" type="MeshInstance3D" parent="Env/Buildings/Building16" unique_id=980523880]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.20221, 0, 1.9256287)
-mesh = SubResource("ArrayMesh_r6cmx")
-
-[node name="BuildingTest2" type="MeshInstance3D" parent="Env/Buildings/Building16" unique_id=1069626684]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.342651, 0, -44.060547)
-mesh = SubResource("ArrayMesh_r6cmx")
-
-[node name="BuildingTest4" type="MeshInstance3D" parent="Env/Buildings/Building16" unique_id=486346959]
-transform = Transform3D(0.9690133, 0, 0.24700858, 0, 1, 0, -0.24700858, 0, 0.9690133, 4.411621, 0, 44.667084)
-mesh = SubResource("ArrayMesh_r6cmx")
 
 [node name="BuildingTest3" type="MeshInstance3D" parent="Env/Buildings/Building16" unique_id=1713552216]
 transform = Transform3D(0.9690133, 0, 0.24700858, 0, 1, 0, -0.24700858, 0, 0.9690133, 11.061584, 0, 90.42865)
@@ -568,32 +501,11 @@ mesh = SubResource("ArrayMesh_r6cmx")
 [node name="Sign" parent="Env/Props/PhysicalProps" unique_id=1191280842 instance=ExtResource("9_x6vjx")]
 transform = Transform3D(-0.9994044, 0, -0.03450987, 0, 1, 0, 0.03450987, 0, -0.9994044, 952.64636, 10.198332, -366.9346)
 
-[node name="Sign3" parent="Env/Props/PhysicalProps" unique_id=612716494 instance=ExtResource("9_x6vjx")]
-transform = Transform3D(-3.697796, 0, -0.08023545, 0, 1.58, 0, 0.12768653, 0, -2.3236153, 588.5136, 10.198332, -471.12427)
-
 [node name="Sign5" parent="Env/Props/PhysicalProps" unique_id=2076766461 instance=ExtResource("9_x6vjx")]
 transform = Transform3D(-3.697796, 0, -0.08023545, 0, 1.58, 0, 0.12768653, 0, -2.3236153, 1012.851, 10.198332, -245.95544)
 
 [node name="TrafficCone5" parent="Env/Props/PhysicalProps" unique_id=291494032 instance=ExtResource("25_jx36d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 734.8673, 3.517302, -419.03586)
-
-[node name="TrafficCone6" parent="Env/Props/PhysicalProps" unique_id=1195444057 instance=ExtResource("25_jx36d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 589.9405, 3.517302, -460.97256)
-
-[node name="TrafficCone7" parent="Env/Props/PhysicalProps" unique_id=1202441710 instance=ExtResource("25_jx36d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 619.42224, 3.517302, -509.07916)
-
-[node name="TrafficCone8" parent="Env/Props/PhysicalProps" unique_id=233786535 instance=ExtResource("25_jx36d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 581.2597, 3.517302, -579.5398)
-
-[node name="TrafficCone9" parent="Env/Props/PhysicalProps" unique_id=483799934 instance=ExtResource("25_jx36d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 543.4347, 3.517302, -539.15607)
-
-[node name="TrafficCone10" parent="Env/Props/PhysicalProps" unique_id=1084916488 instance=ExtResource("25_jx36d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 554.08887, 3.517302, -516.8434)
-
-[node name="TrafficCone11" parent="Env/Props/PhysicalProps" unique_id=984922096 instance=ExtResource("25_jx36d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 527.8059, 3.517302, -518.1063)
 
 [node name="TrafficCone4" parent="Env/Props/PhysicalProps" unique_id=1290661176 instance=ExtResource("25_jx36d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 728.3771, 3.517302, -372.56454)
@@ -643,12 +555,6 @@ transform = Transform3D(-0.89331096, 0, -0.44943908, 0, 1, 0, 0.44943908, 0, -0.
 [node name="FreewayLamp2" parent="Env/Props/PhysicalProps" unique_id=2081092279 instance=ExtResource("10_r6cmx")]
 transform = Transform3D(-0.9992251, 0, 0.03936069, 0, 1, 0, -0.03936069, 0, -0.9992251, 957.4627, 1.3065243, -502.69507)
 
-[node name="FreewayLamp5" parent="Env/Props/PhysicalProps" unique_id=709386016 instance=ExtResource("10_r6cmx")]
-transform = Transform3D(-0.9992251, 0, 0.03936069, 0, 1, 0, -0.03936069, 0, -0.9992251, 539.217, 1.3065243, -502.69507)
-
-[node name="FreewayLamp6" parent="Env/Props/PhysicalProps" unique_id=686202128 instance=ExtResource("10_r6cmx")]
-transform = Transform3D(-0.9992251, 0, 0.03936069, 0, 1, 0, -0.03936069, 0, -0.9992251, 544.5682, 1.3065243, -489.17722)
-
 [node name="TrafficCone12" parent="Env/Props/PhysicalProps" unique_id=1423047035 instance=ExtResource("25_jx36d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 734.8673, 3.517302, -419.03586)
 
@@ -669,9 +575,6 @@ transform = Transform3D(0.06501325, 0, -0.9978844, 0, 1, 0, 0.9978844, 0, 0.0650
 
 [node name="FireHydrant" parent="Env/Props/PhysicalProps" unique_id=1592777658 instance=ExtResource("9_fylfj")]
 transform = Transform3D(-0.9798284, 0, -0.19984052, 0, 1, 0, 0.19984052, 0, -0.9798284, 1034.9976, 3.5527654, -340)
-
-[node name="Sign4" parent="Env/Props/PhysicalProps" unique_id=915394456 instance=ExtResource("9_x6vjx")]
-transform = Transform3D(-3.697796, 0, -0.08023545, 0, 1.58, 0, 0.12768653, 0, -2.3236153, 600.9484, 10.198332, -578.1355)
 
 [node name="Sign5" parent="Env/Props" unique_id=826241993 instance=ExtResource("9_x6vjx")]
 transform = Transform3D(-3.697796, 0, -0.08023545, 0, 1.58, 0, 0.12768653, 0, -2.3236153, 933.26733, 10.198332, -180.74811)
@@ -740,27 +643,6 @@ transform = Transform3D(-0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, -0.
 [node name="CrumbledPaper4" parent="Env/Props/RigidProps" unique_id=1499317936 instance=ExtResource("20_jx36d")]
 transform = Transform3D(-0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, -0.64278764, 735.69037, 1.8088422, -455.75986)
 
-[node name="Trashcan3" parent="Env/Props/RigidProps" unique_id=869197950 instance=ExtResource("22_b2wxs")]
-transform = Transform3D(0.7662104, 0, -0.64258975, 0, 1, 0, 0.64258975, 0, 0.7662104, 673.73944, 5.0379167, -515.7471)
-
-[node name="TrashBagDouble4" parent="Env/Props/RigidProps" unique_id=1250685612 instance=ExtResource("17_pxw8r")]
-transform = Transform3D(0.7662104, 0, -0.64258975, 0, 1, 0, 0.64258975, 0, 0.7662104, 665.1631, 3.9879174, -511.77972)
-
-[node name="CrumbledPaper7" parent="Env/Props/RigidProps" unique_id=134148903 instance=ExtResource("20_jx36d")]
-transform = Transform3D(0.7662104, 0, -0.64258975, 0, 1, 0, 0.64258975, 0, 0.7662104, 684.6403, 1.8088422, -516.63696)
-
-[node name="CrumbledSoda5" parent="Env/Props/RigidProps" unique_id=1399718989 instance=ExtResource("19_kcj00")]
-transform = Transform3D(0.7662104, 0, -0.64258975, 0, 1, 0, 0.64258975, 0, 0.7662104, 672.67065, 2.1968741, -505.378)
-
-[node name="CrumbledPaper6" parent="Env/Props/RigidProps" unique_id=2052742960 instance=ExtResource("20_jx36d")]
-transform = Transform3D(0.7662104, 0, -0.64258975, 0, 1, 0, 0.64258975, 0, 0.7662104, 667.6157, 1.9689918, -501.96475)
-
-[node name="TrashBagSingle4" parent="Env/Props/RigidProps" unique_id=816839517 instance=ExtResource("18_g13yn")]
-transform = Transform3D(0.7662104, 0, -0.64258975, 0, 1, 0, 0.64258975, 0, 0.7662104, 652.3318, 4.8876004, -505.05737)
-
-[node name="TrashBox2" parent="Env/Props/RigidProps" unique_id=621823460 instance=ExtResource("11_ilafv")]
-transform = Transform3D(0.99832284, 0, 0.057891767, 0, 1, 0, -0.057891767, 0, 0.99832284, 670.3361, 2.8000894, -525.4273)
-
 [node name="TrashBagDouble3" parent="Env/Props/RigidProps" unique_id=1215929873 instance=ExtResource("17_pxw8r")]
 transform = Transform3D(-0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, -0.64278764, 730.8382, 3.9879174, -475.23837)
 
@@ -817,7 +699,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 851.6154, 2.2418256, -353.716
 [node name="Characters" type="Node" parent="." unique_id=615366342]
 
 [node name="Player" parent="Characters" unique_id=550118187 instance=ExtResource("5_lxfn4")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -42.12549, 0.9999999, 1.572815)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 220.24078, 0.9999999, -580.6366)
 
 [node name="Game" type="Node" parent="." unique_id=1443015514]
 

@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/characters/test_ambulance/crash_particle/exsplosion_white.png" id="4_2d4fy"]
 [ext_resource type="Script" uid="uid://djdlc0l4j52gu" path="res://scripts/env/props/rigid_props/detect_collision.gd" id="5_2d4fy"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w60f4"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2tcwy"]
 transparency = 1
 albedo_texture = ExtResource("1_phawo")
 metallic_specular = 0.0
@@ -17,7 +17,7 @@ billboard_mode = 1
 billboard_keep_scale = true
 
 [sub_resource type="QuadMesh" id="QuadMesh_sxx4y"]
-material = SubResource("StandardMaterial3D_w60f4")
+material = SubResource("StandardMaterial3D_2tcwy")
 size = Vector2(20, 15)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2d4fy"]
@@ -27,7 +27,7 @@ size = Vector3(17, 8.2, 8)
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_sxx4y"]
+[sub_resource type="CurveTexture" id="CurveTexture_viiuw"]
 curve = SubResource("Curve_s10hw")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x2gpd"]
@@ -38,9 +38,9 @@ spread = 180.0
 initial_velocity_min = 1.0
 initial_velocity_max = 5.0
 gravity = Vector3(0, 0, 0)
-scale_curve = SubResource("CurveTexture_sxx4y")
+scale_curve = SubResource("CurveTexture_viiuw")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2d4fy"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jcsvs"]
 transparency = 1
 albedo_texture = ExtResource("4_2d4fy")
 texture_filter = 0
@@ -48,7 +48,7 @@ billboard_mode = 1
 billboard_keep_scale = true
 
 [sub_resource type="QuadMesh" id="QuadMesh_t5ne4"]
-material = SubResource("StandardMaterial3D_2d4fy")
+material = SubResource("StandardMaterial3D_jcsvs")
 size = Vector2(2, 2)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sgjl6"]
@@ -59,7 +59,7 @@ spread = 180.0
 initial_velocity_min = 1.0
 initial_velocity_max = 5.0
 gravity = Vector3(0, 5, 0)
-scale_curve = SubResource("CurveTexture_sxx4y")
+scale_curve = SubResource("CurveTexture_viiuw")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_s10hw"]
 radius = 6.864
