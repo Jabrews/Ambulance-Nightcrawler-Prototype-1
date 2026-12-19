@@ -217,7 +217,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1920929e-07, 9.4887085, -0.
 shape = SubResource("BoxShape3D_46ob3")
 
 [node name="Lights" type="Node3D" parent="." unique_id=1749099636]
-visible = false
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=1479994727]
 transform = Transform3D(1, 0, 0, 0, -4.3711378e-08, 1, 0, -1, -4.3711378e-08, -8.4511795, 43.8, 0)

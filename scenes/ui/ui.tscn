@@ -3,7 +3,9 @@
 [ext_resource type="Shader" uid="uid://chgokeohcj3fd" path="res://scripts/ui/shaders/pixel_shader.gdshader" id="1_f5cxw"]
 [ext_resource type="PackedScene" uid="uid://b7nkkg7trby3k" path="res://scenes/ui/health_meter/health_meter.tscn" id="2_f5cxw"]
 [ext_resource type="PackedScene" uid="uid://d2tt4fq6ew15y" path="res://scenes/ui/boost_indicator/boost_indicator.tscn" id="3_aac20"]
+[ext_resource type="Script" uid="uid://hglar5ashxsf" path="res://scripts/ui/low_health_frame/low_health_frame.gd" id="4_7vp6q"]
 [ext_resource type="Texture2D" uid="uid://j8xx6e5tyhk7" path="res://models/ui/active_boost_frame/active_boost_frame.png" id="4_g5kmx"]
+[ext_resource type="Texture2D" uid="uid://de1mtf31tm225" path="res://models/ui/low_health_frame/low_health_frame.png" id="4_jcn1r"]
 [ext_resource type="PackedScene" uid="uid://cohgkxwjpcvs0" path="res://scenes/ui/point_tracker/point_tracker.tscn" id="4_pfayw"]
 [ext_resource type="Script" uid="uid://glixjlesmxnb" path="res://scripts/ui/boost_frame/boost_frame.gd" id="5_0dwhk"]
 
@@ -62,6 +64,19 @@ grow_vertical = 2
 texture = ExtResource("4_g5kmx")
 expand_mode = 1
 script = ExtResource("5_0dwhk")
+
+[node name="LowHealthFrame" type="TextureRect" parent="." unique_id=1940643518]
+modulate = Color(1, 0, 0, 0.94509804)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("4_jcn1r")
+script = ExtResource("4_7vp6q")
 
 [node name="CenterUi" type="Control" parent="." unique_id=1684629150]
 material = SubResource("ShaderMaterial_f5cxw")

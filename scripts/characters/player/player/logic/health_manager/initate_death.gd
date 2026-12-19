@@ -24,6 +24,8 @@ func _initate() :
 	# switch sprite to blackp
 	ambulance_sprite.material_override.albedo_texture = t_broken_ambulance
 	
+	#GLLowHealthFrameBus.emit_signal('toggle_low_health_frame', false)
+	
 	# stop lights
 	lights_parent_node.visible = false
 

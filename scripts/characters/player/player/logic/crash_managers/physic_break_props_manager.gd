@@ -31,11 +31,11 @@ func _handle_crash_detect_body_entered(body: Node3D) -> void:
 	
 	var ground_speed: float = parent_test_movement.cached_ground_speed
 	
-	if ground_speed >= 80 : 
-		GLPlayerBus.emit_signal('health_change_request', -15)
-	
-	elif ground_speed >= 60 : 
+	if ground_speed >= 90 : 
 		GLPlayerBus.emit_signal('health_change_request', -10)
+	
+	elif ground_speed >= 70 : 
+		GLPlayerBus.emit_signal('health_change_request', -5)
 	
 
 

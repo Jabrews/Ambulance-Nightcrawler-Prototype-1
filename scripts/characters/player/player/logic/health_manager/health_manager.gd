@@ -27,6 +27,10 @@ func _ready() -> void:
 		"health_change_request",
 		_handle_health_change_request
 	)
+	GLPlayerBus.connect(
+		'player_crash_fire_barrell',
+		_handle_player_crash_fire_barrell,
+	)
 
 	refresh_visuals()
 
@@ -57,6 +61,9 @@ func refresh_visuals() -> void:
 	var fire_enabled: bool = health <= fire_threshold
 	
 	if health <= fire_threshold:
+		
+		GLLowHealthFrameBus.emit_signal('toggle_low_health_frame', true)
+		
 		flying_smoke_particle.amount = tier_two_amount
 
 	elif health <= smoke_threshold:
@@ -74,6 +81,32 @@ func refresh_visuals() -> void:
 	if scale_enabled != fire_enabled:
 		scale_enabled = fire_enabled
 		helper_toggle_scale._toggle(scale_enabled)
+	
+func _handle_player_crash_fire_barrell() :
+	
+	## hack for timing of default physcial props damange
+	
+	var player_health : int = GLPlayerBus.player_health
+	
+	await get_tree().process_frame
+	
+	if player_health <= 0 : 
+		return
+	###################################################
+	
+	
+	if player_health <= fire_threshold :
+		initate_death._initate()
+	
+	else : 
+		if player_health >= fire_threshold : 
+			GLPlayerBus.player_health = fire_threshold - 1
+			
+			GLHealthMeterBus.emit_signal("refresh_health_meter")
+			
+			refresh_visuals()
+			
+			GLLowHealthFrameBus.emit_signal('toggle_low_health_frame', true)
 	
 	
 	

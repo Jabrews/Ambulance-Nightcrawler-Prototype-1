@@ -12,6 +12,8 @@ signal apply_camera_shake(shake_amount : int)
 ## health
 var player_health : int = 100
 signal health_change_request(amount : int)
+# hitting fire barrell
+signal player_crash_fire_barrell()
 
 ## boost 
 var player_boost : int = 0

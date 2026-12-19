@@ -1,0 +1,315 @@
+[gd_scene format=4 uid="uid://ddaxx7cjxfdar"]
+
+[ext_resource type="Script" uid="uid://d4dc44dr37pbi" path="res://scripts/env/props/physic_breaking_props/fire_barrell/fire_barrell.gd" id="1_o85nw"]
+[ext_resource type="Texture2D" uid="uid://otyddcymjmhx" path="res://models/env/props/physic_breaking_props/fire_barrell/m_fire_barrell_m_fire_barrell.png" id="1_s3kbf"]
+[ext_resource type="Shader" uid="uid://bm2daahvgbf0t" path="res://scripts/env/props/physic_breaking_props/fire_barrell/fire_plane.gdshader" id="2_2ao65"]
+[ext_resource type="Texture2D" uid="uid://b8ukm2h5k4hjf" path="res://models/env/props/physic_breaking_props/street_lamp/light_sprite.png" id="2_o85nw"]
+[ext_resource type="Texture2D" uid="uid://kxthhnum2lrn" path="res://models/characters/test_ambulance/crash_particle/exsplosion_white.png" id="4_t386n"]
+
+[sub_resource type="Shader" id="Shader_2ao65"]
+code = "shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled;
+
+uniform vec4 light_color : source_color = vec4(1.0, 0.9, 0.6, 1.0);
+
+uniform float brightness : hint_range(0.0, 20.0) = 4.0;
+uniform float opacity : hint_range(0.0, 1.0) = 0.8;
+
+uniform float core_size : hint_range(0.01, 0.5) = 0.08;
+uniform float halo_falloff : hint_range(1.0, 10.0) = 3.5;
+
+uniform float flicker_speed = 8.0;
+uniform float flicker_strength : hint_range(0.0, 1.0) = 0.05;
+
+
+void vertex() {
+	// Preserve global scale, including inherited parent scale
+	vec3 object_scale = vec3(
+		length(MODEL_MATRIX[0].xyz),
+		length(MODEL_MATRIX[1].xyz),
+		length(MODEL_MATRIX[2].xyz)
+	);
+
+	// Billboard towards camera while preserving scale
+	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(
+		INV_VIEW_MATRIX[0] * object_scale.x,
+		INV_VIEW_MATRIX[1] * object_scale.y,
+		INV_VIEW_MATRIX[2] * object_scale.z,
+		MODEL_MATRIX[3]
+	);
+}
+
+
+void fragment() {
+	vec2 uv = UV * 2.0 - 1.0;
+	float dist = length(uv);
+
+	// Irregular flickering
+	float t = TIME * flicker_speed;
+
+	float flicker = 1.0 + flicker_strength * (
+		sin(t) * 0.5 +
+		sin(t * 2.37) * 0.3 +
+		sin(t * 4.13) * 0.2
+	);
+
+	// Central light core
+	float core = exp(-pow(dist / core_size, 2.0));
+
+	// Surrounding light halo
+	float halo = pow(
+		max(1.0 - dist, 0.0),
+		halo_falloff
+	);
+
+	float glare = core + halo * 0.65;
+
+	vec3 color = mix(light_color.rgb, vec3(1.0), core);
+
+	ALBEDO = color * brightness * flicker;
+	ALPHA = clamp(glare * opacity, 0.0, 1.0);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t386n"]
+render_priority = 0
+shader = SubResource("Shader_2ao65")
+shader_parameter/light_color = Color(1, 0, 0, 1)
+shader_parameter/brightness = 0.70000003325
+shader_parameter/opacity = 0.8
+shader_parameter/core_size = 0.00999999977648
+shader_parameter/halo_falloff = 3.5
+shader_parameter/flicker_speed = 8.0
+shader_parameter/flicker_strength = 0.400000019
+
+[sub_resource type="QuadMesh" id="QuadMesh_2ao65"]
+size = Vector2(7, 5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ff45d"]
+render_priority = 0
+shader = ExtResource("2_2ao65")
+shader_parameter/pixel_resolution = Vector2(24, 32)
+shader_parameter/animation_speed = 3.0
+shader_parameter/emission_strength = 0.5
+shader_parameter/outer_color = Color(0.85, 0.12, 0.02, 1)
+shader_parameter/middle_color = Color(1, 0.45, 0.03, 1)
+shader_parameter/inner_color = Color(1, 0.9, 0.35, 1)
+
+[sub_resource type="Curve" id="Curve_pybch"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8145h"]
+curve = SubResource("Curve_pybch")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t386n"]
+emission_shape = 3
+emission_box_extents = Vector3(9, 1, 6)
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_8145h")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_t386n"]
+load_path = "res://.godot/imported/exsplosion_white.png-84c9e4cd1085efa45dca39913284c511.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pgr6x"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 1)
+albedo_texture = SubResource("CompressedTexture2D_t386n")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_t386n"]
+material = SubResource("StandardMaterial3D_pgr6x")
+size = Vector2(2, 2)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pybch"]
+emission_shape = 3
+emission_box_extents = Vector3(9, 1, 6)
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_8145h")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_47btv"]
+transparency = 1
+albedo_color = Color(0.8239794, 0.39762563, 0, 1)
+albedo_texture = ExtResource("4_t386n")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_pybch"]
+material = SubResource("StandardMaterial3D_47btv")
+size = Vector2(2, 2)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_47btv"]
+emission_shape = 3
+emission_box_extents = Vector3(9, 1, 6)
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_8145h")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yjkhd"]
+transparency = 1
+albedo_color = Color(1, 0.68333334, 0, 1)
+albedo_texture = ExtResource("4_t386n")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_47btv"]
+material = SubResource("StandardMaterial3D_yjkhd")
+size = Vector2(2, 2)
+
+[sub_resource type="Curve" id="Curve_t386n"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_14mrq"]
+curve = SubResource("Curve_t386n")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yjkhd"]
+emission_shape = 3
+emission_box_extents = Vector3(8.13, 1, 3.76)
+direction = Vector3(5, 5, 5)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 5, 0)
+scale_curve = SubResource("CurveTexture_14mrq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_06hvy"]
+transparency = 1
+albedo_texture = ExtResource("4_t386n")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_wbwee"]
+material = SubResource("StandardMaterial3D_06hvy")
+size = Vector2(2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gpjqn"]
+resource_name = "Material.001"
+cull_mode = 2
+albedo_texture = ExtResource("1_s3kbf")
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xwvyy"]
+_surfaces = [{
+"aabb": AABB(-4.9307323, 0, -4.9307323, 9.8614645, 13.8614645, 9.8614645),
+"format": 34896613377,
+"index_count": 372,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIABAADAAAABQACAAEAAwAGAAEABQABAAcABwABAAYAAwAIAAYABwAJAAUAAwAKAAgABAAKAAMACAALAAYACAAKAAsABwAGAAwADAAGAAsADAANAAcABwANAAkADAAOAA0ADgAJAA0ADAALAA8ADwAOAAwADwALABAACgAQAAsADwARAA4ACgASABAAEwARAA8ADwAQABMAEwAUABEAFAAOABEAEwAQABUAEgAVABAAFgAUABMAEwAVABYAFgAXABQAEgAYABUACgAYABIAFgAVABkAGAAZABUAGgAXABYAFgAZABoAGwAUABcAGgAbABcAGwAOABQAGAAcABkACgAdABgAGAAdABwAHAAeABkAGgAZAB4AHAAdAB4AGgAeAB8AHwAbABoAHwAeACAAHQAgAB4AHwAhABsABAAdAAoAIgAhAB8AHwAgACIAIwAbACEAIgAjACEAJAAbACMAJAAOABsAHQAlACAAJAAjACYAJwAjACIAJwAmACMAIgAgACgAIgAoACcAJQAoACAAKQAmACcAKQAkACYAJwAoACoAJwAqACkAJQArACgAKwAqACgAHQArACUAKwAsACoAHQAtACsAKwAtACwALAAuACoAKQAqAC4ALAAtAC4AKQAuAC8ALwAkACkALwAuADAALQAwAC4ALwAxACQAHQAEAC0AMgAxAC8ALwAwADIAMwAkADEAMgAzADEALQA0ADAANQAkADMADgAkADUADgA1AAkAMgAwADYANAA2ADAALQA3ADQANAA3ADYALQAEADcACQA1ADgABQAJADgABQA4ADkAOQA4ADUAOQACAAUANwAEADoABAACADsAOQA7AAIAOgAEADsANwA6ADwAOgA7ADwANwA8ADYAPQA7ADkAPQA8ADsAOQA1AD0APgA2ADwAPgA8AD0AMgA2AD4APQA1AD8APQA/AD4ANQAzAD8APgAzADIAPgA/ADMA"),
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 64,
+"vertex_data": PackedByteArray("/38AAAAAAAD7sP//vgkAAP9///8AAAAA+7AAAL4JAAADTwAAvgkAAP9///9xBQAAgdr//30lAADlrv//xQ4AAIHaAAB9JQAA/3/s73EFAABA9gAAA08AAED2//8DTwAAqNb//1YpAADlruzvxQ4AAKjW7O9WKQAAOfH//xlRAAD//////38AADnx7O8ZUQAA//8AAP9/AACN+v///38AAI367O//fwAAQPb///uwAAA58f//5a4AADnx7O/lrgAAQPYAAPuwAACB2v//gdoAAKjW//+o1gAAqNbs76jWAACB2gAAgdoAAPuwAABA9gAA+7D//0D2AADlrv//OfEAAP9//////wAA5a7s7znxAAD/f///jfoAAP9/7O+N+gAAVins76jWAAD/fwAA//8AABlR7O858QAAGVH//znxAAADT///QPYAAFYp//+o1gAAfSX//4HaAAADTwAAQPYAAH0lAACB2gAAvgkAAPuwAAC+Cf//+7AAAMUO///lrgAAAAD///9/AADFDuzv5a4AAHEF////fwAAcQXs7/9/AAAAAAAA/38AAFYp7O9WKQAAvgn//wNPAAC+CQAAA08AABlR7O/FDgAAGVH//8UOAAB9JQAAfSUAAANP//++CQAAfSX//30lAABWKf//VikAAMUO//8ZUQAAxQ7s7xlRAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ff45d"]
+resource_name = "m_fire_barrell_Cylinder"
+_surfaces = [{
+"aabb": AABB(-4.9307323, 0, -4.9307323, 9.8614645, 13.8614645, 9.8614645),
+"attribute_data": PackedByteArray("/3//n/93/1//f/9f/3f/n/93/5//b/9f/3f/X/9v/5//b/+f/2f/X/9v/1//Z/+f/2f/n/9f/1//Z/9f/1//n/9f/5//V/9f/1//X/9X/5//V/+f/0//X/9X/1//T/+f/0//n/9H/1//T/9f/0f/n/9H/5//P/9f/0f/X/8//5//P/+f/zf/X/8//1//N/+f/zf/n/8v/1//N/9f/y//n/8v/5//J/9f/y//X/8n/5//J/+f/x//X/8n/1//H/+f/x//n/8X/1//H/9f/xf/n/8X/5//D/9f/xf/X/8P/58WZK4bs2KrDnpnshF/Xp4a/w//n/8H/1//D/9f/wf/n/8H/58AAP9f/wf/XwAA/58q27bn0+S25//fwOao64vu7Ohy6qjrNPie7F/z0+QJ/+zoTPxV1IvuEtdy6lXUNPhf01/zKtsJ/xLXTPz/3///jditAaXnAAMB540EcfSNC43YAABB870MGcqNBP78WRh0yQADcfv9GNi9vQz//3EnqLyNC1H+cSeotf0Y/vyKNhu0WRhx++U1yLJxJ3H0VkMbsXEnQfMmQqi15TWl5+NLG7SKNgHnVkrYvSZCjdjjTqi8VkON2DZNGcpWSnTJ40tPOdUJkiEAAGsujgLVCdUJuRSOAgAAkiGOArkU1QlPOY4Cay4kQ5IhlkC5FE85TzmWQGsukiEkQ2sulkC5FJZA7pfIGXqdXSXjl00kep3HGAtkMyZ/Xp4aFmSuG39eNCfHkz8Qep3HGO6XyBl/mCENM2i9L39eNCcLZDMme2PbMkCMGAl/mCENx5M/EFmPYAS6b+Q2e2PbMjNovS+hbJw7aIKQBVmPYARAjBgJeoMAAJJ5azqhbJw7um/kNoB4/D/2d7MFeoMAAGiCkAXfdisAA4RJOoB4/D+SeWs6G4XRP4RuAwrfdisA9nezBVBrWQWAlEouqpCiOnWN+DVHmVExdY34NRuF0T8DhEk6qpCiOnpnshFQa1kFhG4DCrNiqw7jl00kR5lRMYCUSi56nV0l"),
+"format": 34896613399,
+"index_count": 372,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0AMAAxADIAMAAzADEANAA1ADYANAA3ADUAOAA5ADoAOAA7ADkAPAA9AD4APAA/AD0AQABBAEIAQABDAEEARABFAEYARQBHAEgARABHAEUARwBJAEoARwBLAEkARABLAEcASQBLAEwATQBEAE4ATwBEAE0ASwBEAE8ATwBNAFAASwBPAFEAUQBPAFIASwBRAFMAVABVAFYAVgBVAFcAVABYAFUAVgBXAFkAWgBYAFQAWQBXAFsAWgBcAFgAWQBbAF0AXgBcAFoAXQBbAF8AXgBgAFwAXQBfAGEAYgBgAF4AYQBfAGMAYgBkAGAAYQBjAGUAZgBkAGIAZQBjAGcAZgBoAGQAZQBnAGkAagBoAGYAaQBnAGsAagBsAGgAaQBrAG0AbgBsAGoAbQBrAG8AbgBwAGwAbQBvAHEAcgBwAG4AcQBvAHMAcgBzAHAAcQBzAHIAdAB1AHYAdQB3AHgAdAB3AHUAdwB5AHoAdwB7AHkAdAB7AHcAeQB7AHwAfQB0AH4AfwB0AH0AewB0AH8AfwB9AIAAewB/AIEAgQB/AIIAewCBAIMAhACFAIYAhACHAIUAiACJAIoAiACLAIkAjACNAI4AjACPAI0AkACRAJIAkACTAJEAlACVAJYAlACXAJUAmACZAJoAmACbAJkAnACdAJ4AnACfAJ0AoAChAKIAoACjAKEApAClAKYApACnAKUAqACpAKoAqACrAKkArACtAK4ArACvAK0AsACxALIAsACzALEAtAC1ALYAtAC3ALUAuAC5ALoAuAC7ALkAvAC9AL4AvAC/AL0A"),
+"material": SubResource("StandardMaterial3D_gpjqn"),
+"name": "Material.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 192,
+"vertex_data": PackedByteArray("/38AAAAA/vf7sP//vgn+9/9///8AAP73+7AAAL4J/vf7sAAAvgn/54Ha//99Jf/n+7D//74J/+eB2gAAfSX/54HaAAB9Jf/XQPb//wNP/9eB2v//fSX/10D2AAADT//XQPYAAANP/8f//////3//x0D2//8DT//H//8AAP9//8f//wAA/3//t0D2///7sP+3//////9//7dA9gAA+7D/t0D2AAD7sP+ngdr//4Ha/6dA9v//+7D/p4HaAACB2v+ngdoAAIHa/5f7sP//QPb/l4Ha//+B2v+X+7AAAED2/5f7sAAAQPb/h/9///////+H+7D//0D2/4f/fwAA////h/9/AAD///+HA0///0D2/4f/f///////hwNPAABA9v+HA08AAED2/5d9Jf//gdr/lwNP//9A9v+XfSUAAIHa/5d9JQAAgdr/p74J///7sP+nfSX//4Ha/6e+CQAA+7D/p74JAAD7sP+3AAD///9//7e+Cf//+7D/twAAAAD/f/+3AAAAAP9//8e+Cf//A0//xwAA////f//HvgkAAANP/8e+CQAAA0//130l//99Jf/Xvgn//wNP/9d9JQAAfSX/11Yp//+o1njyGVHs7znx1fIZUf//OfGd9FYp7O+o1s7wfSUAAH0l/+cDT///vgn/530l//99Jf/nA08AAL4J/+cDTwAAvgn+9/9///8AAP73A0///74J/vf/fwAAAAD+9wNPAAC+Cf8/+7AAAL4J/z//fwAAAAD/P0D2AAADT/8/gdoAAH0l/z9A9gAA+7D/P///AAD/f/8/+7AAAED2/z+B2gAAgdr/P74JAAADT/8/fSUAAH0l/z++CQAA+7D/PwAAAAD/f/8/A08AAED2/z99JQAAgdr/P/9/AAD///8//3///3EF/7/7sP//vgn/v+Wu///FDv+/gdr//30l/7//f///AAD/v6jW//9WKf+/GVH//8UO/79A9v//A0//vwNP//++Cf+/OfH//xlR/79WKf//Vin/v///////f/+/fSX//30l/7+N+v///3//v8UO//8ZUf+/QPb///uw/7++Cf//A0//vznx///lrv+/cQX///9//7+B2v//gdr/vwAA////f/+/qNb//6jW/7/FDv//5a7/v/uw//9A9v+/vgn///uw/7/lrv//OfH/v1Yp//+o1v+//3///////799Jf//gdr/v/9///+N+v+/GVH//znx/78DT///QPb/v6jW7O9WKf+//3/s73EF/7/lruzvxQ7/v1Yp7O9WKf+/GVHs78UO/79xBezv/3//v8UO7O8ZUf+/Vins76jW/7/FDuzv5a7/v4367O//f/+/OfHs7xlR/7+o1uzvqNb/vznx7O/lrv+//3/s7436/7/lruzvOfH/vxlR7O858f+/OfH//xlRAsmo1uzvVinXx6jW//9WKW3COfHs7xlRpM7FDv//5a5b5FYp7O+o1uHkVin//6jWeOfFDuzv5a784Y36////f3/bOfHs7xlRr9o58f//GVHg1o367O//f2rfcQX///9/6dLFDuzv5a5k08UO///lrszVcQXs7/9/utA58f//5a5z7I367O//fzPsjfr///9/Bes58ezv5a6j7cUO//8ZUeC+cQXs7/9/DL9xBf///3/jv8UO7O8ZURW+qNb//6jWVPk58ezv5a5c+Tnx///lrn/5qNbs76jWMflWKf//Vik/qsUO7O8ZUTqqxQ7//xlRI6pWKezvVilWquWu//858df/qNbs76jW2P+o1v//qNbc/+Wu7O858dP/GVH//8UOAJhWKezvVikAmFYp//9WKQCYGVHs78UOAZj/f///jfpQ/uWu7O858Vz+5a7//znxl/7/f+zvjfoV/uWu///FDqqi/3/s73EFg6H/f///cQUNnOWu7O/FDjCo/3///3EFBZMZUezvxQ6RkhlR///FDm+Q/3/s73EFOJUZUf//OfHH/P9/7O+N+uL8/3///436Z/0ZUezvOfFG/KjW//9WKTG25a7s78UO4bTlrv//xQ7FrqjW7O9WKYa8/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9///9lLCRAQisEQc8lMkXGMQQ8/3////9/////f////3////9/////f////3////9///8AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAACAAAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9//v//f/7//3////9//v//f////3/+//9//v//f/7//3////9//v//f/7//3/+//9//v//f/7//3/+//9//v//f/7//3/+//9//v//f/7//3/+//9//v//f/7//3////9//v//f/7//3/+//9/////f/7//3/+//9/////f/7//3////9/////f////3////9/////f////3/+//9/////f/7//3////9//v//f////3/+//9/////f////3////9/9l4noUVfC6LVYIemjV0cnWQykzJLMUkzLSyfNrk3GS/IU+edGFSZnp1V+KFOUqGaXDnMJmg4UScLNLcpGT4yJHVGPJecRoKXVEfSmLxF65WBQ0QbDEN4G+lAbxzERT8aKjUqjSI1HY34NN2MVDVrjQlV9w4pVesOxlW1Dm5ULA9b/0eeXv9Fnm//OJ5K/1Sez4B/A8uAbAO2gBQD5IDXAwPrk56K6xieHe7Am4vo0qB2dqiVh3ZkluZ2hJoxdqSSGYhfWgeIkFmihy1VaYjZXZ0kMFOTIyJUdx7JWHApzE60aTWg7WkroRtrO6a8aAuc")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_xwvyy")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s3kbf"]
+height = 13.840287
+radius = 5.0
+
+[node name="FireBarrell" type="RigidBody3D" unique_id=1662952049 groups=["physic_breaking_prop"]]
+collision_layer = 8
+collision_mask = 13
+freeze = true
+script = ExtResource("1_o85nw")
+
+[node name="Fire" type="Node3D" parent="." unique_id=742924615]
+
+[node name="LightSprite" type="Sprite3D" parent="Fire" unique_id=1434245212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4293137, 0)
+material_overlay = SubResource("ShaderMaterial_t386n")
+modulate = Color(1, 1, 1, 0.09803922)
+pixel_size = 0.4
+billboard = 1
+texture_filter = 0
+texture = ExtResource("2_o85nw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Fire" unique_id=1968039096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0924148, 8.314148, -0.075437486)
+mesh = SubResource("QuadMesh_2ao65")
+surface_material_override/0 = SubResource("ShaderMaterial_ff45d")
+
+[node name="BreakingParticles" type="Node3D" parent="." unique_id=460751377]
+
+[node name="BreakParticle1" type="GPUParticles3D" parent="BreakingParticles" unique_id=1931554770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.282468, 0)
+emitting = false
+amount = 15
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_t386n")
+draw_pass_1 = SubResource("QuadMesh_t386n")
+
+[node name="BreakParticle2" type="GPUParticles3D" parent="BreakingParticles" unique_id=1413047683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.282468, 0)
+emitting = false
+amount = 15
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_pybch")
+draw_pass_1 = SubResource("QuadMesh_pybch")
+
+[node name="BreakParticle3" type="GPUParticles3D" parent="BreakingParticles" unique_id=817561328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.282468, 0)
+emitting = false
+amount = 10
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_47btv")
+draw_pass_1 = SubResource("QuadMesh_47btv")
+
+[node name="BreakParticle4" type="GPUParticles3D" parent="BreakingParticles" unique_id=1254786561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4203463, 0)
+emitting = false
+amount = 20
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_yjkhd")
+draw_pass_1 = SubResource("QuadMesh_wbwee")
+
+[node name="FireBarrell" type="MeshInstance3D" parent="." unique_id=868651109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.9307323, 0)
+mesh = SubResource("ArrayMesh_ff45d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=285716202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.019264698, 0)
+shape = SubResource("CylinderShape3D_s3kbf")

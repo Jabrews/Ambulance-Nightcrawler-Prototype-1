@@ -474,7 +474,7 @@ stencil_flags = 2
 
 [node name="Player" type="CharacterBody3D" unique_id=550118187 groups=["player"]]
 collision_layer = 2
-collision_mask = 25
+collision_mask = 17
 wall_min_slide_angle = 1.5707964
 script = ExtResource("1_7uws0")
 
